@@ -49,8 +49,9 @@ BOUNDS = {"held_s": (0.1, 5.0), "gap_s": (0.25, 5.0), "smooth_s": (0.0, 3.0),
           "speed_window_s": (0.4, 5.0), "max_speed_mps": (2.0, 20.0),
           "held_settle_m": (0.0, 2.0)}
 # A speed window's two end samples must span at least this share of it (with
-# 0.2 s frames a 1.0 s window spans 0.8 s: ends at t-0.4 and t+0.4).
-_MIN_SPAN = 0.7
+# 0.2 s frames a 1.0 s window spans 0.8 s: ends at t-0.4 and t+0.4; with 3 fps
+# tracking, the practical rate on a Mac, it spans 0.667 s).
+_MIN_SPAN = 0.65
 
 
 @dataclass
