@@ -1,0 +1,40 @@
+# Changes for Apple Silicon Macs
+
+This is a modified version of [Paradox2102/frc-vision-scorer](https://github.com/Paradox2102/frc-vision-scorer)
+("Parallax", Copyright (C) 2026 Nick Foote, FRC Team 2102 "Team Paradox"), at upstream commit
+`48bc9ca204dddcdb2517d7eb4833eefce9d04d26`. It's still under the AGPL-3.0 (see `LICENSE`).
+
+Modified 2026-12-12 so the app runs on Apple Silicon (MPS). CUDA machines behave as before.
+
+## New files
+
+- `web/devices.py`: one place that picks the torch device (CUDA, then MPS, then CPU; `FRC_DEVICE` overrides it),
+  plus a patch that makes the ultralytics detectors default to MPS.
+- `scripts/mac/install.sh`, `start.sh`, `stop.sh`: Mac setup and launch.
+- `scripts/mac/doctor.py`: checks the machine and times each model on its device.
+- `tests/test_devices.py`: tests for `web/devices.py`.
+- `docs/MAC.md`: the Mac guide.
+
+## Changed files
+
+- `web/app.py`: sets `PYTORCH_ENABLE_MPS_FALLBACK`; installs the ultralytics MPS default; the tracking device comes
+  from `web/devices.py`; SAM 3 selected without CUDA switches to SAM 2 when its checkpoint is present
+  (`SAM3_NO_SAM2_FALLBACK=1` turns that off); the local reader also pauses during tracking on MPS.
+- `web/students/digit_reader.py`, `web/students/s4_embedder.py`, `web/students/field_keypoints.py`,
+  `web/field/fuel_launch.py`, `web/embedder.py`, `web/field/window_student.py`: device from `web/devices.py`
+  (MPS counts as a GPU).
+- `web/field/sam3_tracker.py`: the "needs CUDA" error says to use SAM 2 on a Mac.
+- `web/frc_judge/server.py`: `--device` defaults to the best device (was `cuda`); `--4bit` without CUDA is refused
+  with a clear message.
+- `web/start_judge.sh`: works without `setsid` and GNU `date` (macOS has neither).
+- `README.md`: a pointer to `docs/MAC.md`.
+- `.lfsconfig`: moved to the root of this repo, pointed at 2102's Git LFS storage, so the weight pointers here
+  download 2102's files.
+
+## Testing
+
+On Linux (CPU only, no GPU): the whole test suite was run before and after. Results were identical apart from the new tests
+(4908 passed; the same 25 failures as unmodified upstream in that environment, all from LFS weight files that
+weren't downloaded there). The app was started and served its UI. Every pinned package was resolved for macOS arm64.
+
+**Not yet tested on a real Mac.** Run `scripts/mac/doctor.py` and one match there.

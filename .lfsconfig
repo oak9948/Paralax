@@ -1,0 +1,14 @@
+# Git LFS settings for the whole repo.
+#
+# parallax-mac/ keeps Team 2102's model weights as Git LFS pointer files. The
+# files themselves stay on 2102's GitHub repo, and Git LFS downloads them
+# from there (url below), so this repo doesn't store hundreds of MB of models.
+# Pointers are content-addressed (sha256), so they match 2102's files exactly.
+#
+# fetchexclude: 2102's archival / ablation models that the pipeline never loads
+# (same list as upstream's .lfsconfig, under parallax-mac/). To get those too:
+#   git lfs pull -I "*" -X ""
+[lfs]
+	url = https://github.com/Paradox2102/frc-vision-scorer.git/info/lfs
+	pushurl = https://github.com/oak9948/claude-do-whatever-you-want.git/info/lfs
+	fetchexclude = parallax-mac/runs/train/corner_robot_*/**,parallax-mac/runs/train/det_v4_yolo26l_1280/**,parallax-mac/runs/train/det_v4_yolo26m_1280/**,parallax-mac/runs/train/frc_bumpers_hardneg/**,parallax-mac/runs/train/frc_bumpers_2026cur_hardneg/**,parallax-mac/runs/train/frc_bumpers_2026cur_hardneg_v2/**,parallax-mac/runs/train/hub_zone_gapfill_v1/**,parallax-mac/runs/train/hub_zone_yolo26s_2026cur/**,parallax-mac/runs/train/hub_zone_yolo26s/weights/best_pre_roboflow.pt,parallax-mac/runs/detect/**,parallax-mac/data/calib_kp/**,parallax-mac/data/teacher/models/s1_nosynth.pt,parallax-mac/data/teacher/models/s1_notrim.pt,parallax-mac/data/teacher/models/s1_trim*.pt,parallax-mac/data/teacher/models/s4_embedder_v1.pt,parallax-mac/data/teacher/models/s4_r*.pt,parallax-mac/data/teacher/models/s4_v2_*.pt,parallax-mac/data/teacher/models/frc_judge_e4b_v1.tar,parallax-mac/data/teacher/models/frc_judge_e4b_v2_polish.tar
