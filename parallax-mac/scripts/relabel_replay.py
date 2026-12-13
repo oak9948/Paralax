@@ -393,7 +393,7 @@ def main(argv=None) -> None:
     if not red and not blue:
         raise SystemExit(f"no roster rows in match_robots for {row['match_key']}")
     session = jev_reader.JevSession(jev_reader.DEFAULT_MODEL, timeout_s=30.0, retries=1)
-    if not session.available:
+    if not session.available and args.reader != "student_only":   # student_only: no lineup pass
         raise SystemExit(f"Jev unavailable: {session.disabled_reason}")
     if args.store_write and args.namespace == ea.LIVE:
         print("WARNING: writing the live namespace")

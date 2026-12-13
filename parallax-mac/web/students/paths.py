@@ -1,7 +1,8 @@
 """Where the student checkpoints and the bumper detector weights live.
 
 Data and weights sit in the main checkout even when this code runs from a git
-worktree, so paths resolve against the parent of the git common dir."""
+worktree, so paths resolve against the parent of the git common dir, plus this
+project's folder when it is a subfolder of the repo (parallax-mac/ here)."""
 from __future__ import annotations
 
 import subprocess
@@ -19,7 +20,9 @@ def main_checkout(repo: Path = REPO) -> Path:
         p = Path(common)
         if not p.is_absolute():
             p = (repo / p).resolve()
-        return p.parent
+        prefix = subprocess.run(["git", "-C", str(repo), "rev-parse", "--show-prefix"],
+                                capture_output=True, text=True, check=True).stdout.strip()
+        return p.parent / prefix if prefix else p.parent
     except Exception:
         return repo
 

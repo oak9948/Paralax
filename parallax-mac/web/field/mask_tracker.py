@@ -1012,8 +1012,9 @@ def _maybe_autocast(device: str):
     """
     try:
         import torch
-        ctx = torch.autocast(device if device.startswith("cuda") else "cpu",
-                             dtype=torch.bfloat16)
+        # "cuda:0" -> "cuda"; MPS needs its own autocast: under CPU autocast SAM 2's
+        # bf16 memories meet fp32 weights on the GPU and Metal aborts the process.
+        ctx = torch.autocast(device.split(":")[0], dtype=torch.bfloat16)
         with ctx:
             yield
     except ImportError:
@@ -1111,9 +1112,19 @@ class MaskFieldTracker:
                 category=UserWarning,
             )
 
+            if not str(device).startswith("cuda"):   # unified / system memory: don't preload
+                from web.field.sam2_frames import install_lazy_frames
+                install_lazy_frames()
+            if str(device).startswith("mps"):
+                from web.field.sam2_mps import install_mps_attention
+                install_mps_attention()
+
             self._predictor = build_sam2_video_predictor(
                 config, checkpoint, device=device, vos_optimized=vos_optimized
             )
+            if os.environ.get("SAM2_MEMORY_FRAMES"):
+                from web.field.sam2_mps import limit_memory_frames
+                limit_memory_frames(self._predictor, int(os.environ["SAM2_MEMORY_FRAMES"]))
             self._device = device
             self._real_torch = True
 

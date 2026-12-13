@@ -1304,7 +1304,10 @@ def _run_stage(frames, video_path, cal, session, params, frame_source, clock, st
     stats["windows"] = len(windows)
     if not windows:
         raise StageAbort("no windows")
-    if not session.available:                    # e.g. no token: fail before decoding video
+    # "student_only" reads digits locally, so without a Jev session (no token) it
+    # still names windows; only the lineup pass below is skipped. Every other
+    # reader needs Jev: fail before decoding video.
+    if not session.available and reader != "student_only":
         raise StageAbort(f"reader unavailable: {session.disabled_reason}")
     if not roster:                               # only escape options: nothing could be named
         raise StageAbort("no roster: the match has no red or blue teams")
@@ -1387,6 +1390,9 @@ def _run_stage(frames, video_path, cal, session, params, frame_source, clock, st
     note = params.ball_note if params.ball_note is not None else jev_reader.BALL_NOTE_2026
     lineup, jpegs, lettered = {}, {}, []
     lineup_failed = None
+    if not session.available:                    # student_only without a token
+        lineup_failed = f"reader unavailable: {session.disabled_reason}"
+        stats["lineup_failed"] = lineup_failed
     for name, teams in cards:
         order = [t for t in teams if t in rows]
         random.Random(params.seed).shuffle(order)

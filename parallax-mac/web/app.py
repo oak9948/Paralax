@@ -19,6 +19,10 @@ os.environ.setdefault("PYTORCH_MIOPEN_SUGGEST_NHWC", "0")
 # Apple Silicon (MPS): run ops MPS doesn't implement on the CPU instead of
 # raising. Must be set before torch is imported. Harmless elsewhere.
 os.environ.setdefault("PYTORCH_ENABLE_MPS_FALLBACK", "1")
+# PyTorch lets its Metal buffer cache grow to 1.4x the recommended GPU memory (18 GB
+# on a 16 GB Mac) before trimming it, which swaps. Trim at half: SAM 2 tracking held
+# 7 GB instead of 18-20 and ran no slower. Only read on MPS.
+os.environ.setdefault("PYTORCH_MPS_LOW_WATERMARK_RATIO", "0.5")
 # ultralytics/__init__.py sets OMP_NUM_THREADS=1 when unset, pinning torch's CPU
 # ops to one thread for the whole server; seed it (cgroup-aware) first.
 import sys  # noqa: E402

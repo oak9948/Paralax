@@ -77,7 +77,7 @@ def score_batch(model, X, rosters: Sequence, with_read: bool = False):
         mem = model.encode(X)
         lp = model.score_strings(mem, cands).masked_fill(~valid, -1e9)
         reads = model.greedy(mem)[0] if with_read else None
-    return teams, lp.double().cpu().numpy(), reads
+    return teams, lp.cpu().double().numpy(), reads   # MPS has no float64
 
 
 def colour_logprior(teams, rosters, colours, eps: Optional[float]) -> np.ndarray:

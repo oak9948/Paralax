@@ -141,6 +141,51 @@ def extract_hub_scores(score_breakdown: Dict, alliance: str) -> Dict:
     }
 
 
+async def video_channel(video_key: str) -> Optional[str]:
+    """The YouTube channel a video is on (public oEmbed, no key), None if unknown."""
+    try:
+        async with httpx.AsyncClient(timeout=10) as client:
+            r = await client.get("https://www.youtube.com/oembed", params={
+                "format": "json", "url": f"https://www.youtube.com/watch?v={video_key}"})
+            return r.json().get("author_url") if r.status_code == 200 else None
+    except Exception:
+        return None
+
+
+async def _no_channel(video_key: str) -> Optional[str]:
+    return None
+
+
+async def pick_match_videos(matches_raw: List[Dict], channel_fn=video_channel,
+                            sample: int = 7) -> Dict[str, Optional[str]]:
+    """{match key: YouTube key or None}. TBA lists a match's videos in any order,
+    and teams add their own (driver-station POV, single-robot) clips, which can't
+    be calibrated. With several videos, take the one on the event's usual channel:
+    the most common channel over a sample of the single-video matches. Without
+    channel data: the first video, as before."""
+    keys: Dict[str, List[str]] = {}
+    for m in matches_raw:
+        ks = [re.split(r"[?&]", v["key"])[0] for v in m.get("videos") or []
+              if v.get("type") == "youtube" and v.get("key")]
+        keys[m["key"]] = list(dict.fromkeys(ks))
+    picked = {k: (ks[0] if ks else None) for k, ks in keys.items()}
+    multi = [k for k, ks in keys.items() if len(ks) > 1]
+    single = [ks[0] for ks in keys.values() if len(ks) == 1]
+    if not multi or not single:
+        return picked
+    step = max(1, len(single) // sample)
+    channels = [c for c in [await channel_fn(v) for v in single[::step][:sample]] if c]
+    if not channels:
+        return picked
+    usual = max(set(channels), key=channels.count)
+    for mk in multi:
+        for v in keys[mk]:
+            if await channel_fn(v) == usual:
+                picked[mk] = v
+                break
+    return picked
+
+
 async def load_event_data(url_or_key: str) -> Dict:
     """Load complete event data: info, teams, and matches.
 
@@ -166,6 +211,9 @@ async def load_event_data(url_or_key: str) -> Dict:
             'key': team['key'],
         }
 
+    # One YouTube video per match (local events carry their own single video)
+    video_keys = await pick_match_videos(matches_raw, _no_channel if local else video_channel)
+
     # Build match list
     matches = []
     for m in sorted(matches_raw, key=lambda x: (
@@ -179,12 +227,7 @@ async def load_event_data(url_or_key: str) -> Dict:
         blue_hub = extract_hub_scores(m.get('score_breakdown'), 'blue')
         red_hub = extract_hub_scores(m.get('score_breakdown'), 'red')
 
-        # Get YouTube video key if available
-        video_key = None
-        for v in m.get('videos', []):
-            if v.get('type') == 'youtube':
-                video_key = v['key']
-                break
+        video_key = video_keys.get(m['key'])
 
         matches.append({
             'key': m['key'],

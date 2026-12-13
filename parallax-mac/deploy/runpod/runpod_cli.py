@@ -224,7 +224,9 @@ def main_checkout(repo: Path = REPO) -> Path:
         p = Path(common)
         if not p.is_absolute():
             p = (repo / p).resolve()
-        return p.parent
+        prefix = subprocess.run(["git", "-C", str(repo), "rev-parse", "--show-prefix"],
+                                capture_output=True, text=True, check=True).stdout.strip()
+        return p.parent / prefix if prefix else p.parent
     except Exception:
         return repo
 

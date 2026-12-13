@@ -347,3 +347,14 @@ def test_stage_elimination_names_the_third_blue_robot_from_s1_reads():
     # a red bumper on B1's robot: a blue slot following a red robot is never eliminated
     red = _run(_three_slots(), Counting(), student=ThreeBlue({"B1": "red"}), eliminate=True, **kw)
     assert (0, "B1") not in red["labels"] and red["stats"]["elim_chains_colour_skipped"] == 1
+
+
+def test_student_only_names_windows_without_a_jev_session():
+    """No Jev token: the local digit reads still name windows; only the
+    lineup pass is skipped, and nothing is sent."""
+    session = Counting(available=False)
+    res = _run(_two_slots(), session, reader="student_only", student=FakeStudent())
+    assert res["aborted"] is None
+    assert _team(res, "B1") == "3128" and _team(res, "B2") == "6773"
+    assert "reader unavailable" in res["stats"]["lineup_failed"]
+    assert res["stats"]["requests"] == 0

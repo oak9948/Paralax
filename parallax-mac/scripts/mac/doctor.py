@@ -165,6 +165,7 @@ def c_students():
     e = S4Embedder()
     v = e.embed([crop] * 8) if hasattr(e, "embed") else None
     r = DigitReader()
+    r.read([crop] * 2, [{"red": ["1", "2", "3"], "blue": ["4", "5", "6"]}] * 2, [None] * 2)
     return f"embedder on {e.device}" + (f" -> {tuple(v.shape)}" if v is not None else "") + f"; digits on {r.device}"
 
 
