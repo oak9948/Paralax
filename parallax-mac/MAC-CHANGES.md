@@ -37,4 +37,5 @@ On Linux (CPU only, no GPU): the whole test suite was run before and after. Resu
 (4908 passed; the same 25 failures as unmodified upstream in that environment, all from LFS weight files that
 weren't downloaded there). The app was started and served its UI. Every pinned package was resolved for macOS arm64.
 
-**Not yet tested on a real Mac.** Run `scripts/mac/doctor.py` and one match there.
+On a Mac mini M4 (16 GB, macOS 27.2.1), 2026-12-13: installed, calibrated and run on 2026arc. What broke, the fixes and the
+results are in [`docs/ARC-RESULTS.md`](docs/ARC-RESULTS.md).

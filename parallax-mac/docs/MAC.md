@@ -15,14 +15,14 @@ changes: CUDA is still picked first.
 | Bumper reader | Local Gemma 4 FRC Judge, 4-bit or bf16 | Local FRC Judge in bf16 on MPS (about 15 GB, so 24 GB+ Macs), **or** hosted TypeSafe Jev |
 | Tracking frame rate | 10 fps | 5 fps (`MAC_TRACK_FPS` to change) |
 
-How fast this runs on an M4 hasn't been measured yet. Run `doctor.py` (below) and one match,
-then fill in the table at the bottom.
+Measured on a 16 GB M4: about 22 minutes a match. See the table at the bottom and [`ARC-RESULTS.md`](ARC-RESULTS.md).
 
 ## Memory: which Mac mini M4 you have matters
 
 The GPU and CPU share the same memory.
 
-- **16 GB:** runs the app with the **hosted Jev reader** (needs a `JEV_TYPESAFE_API_TOKEN`; about $8 per whole
+- **16 GB:** works. Without any token, 2102's local digit reader still names most robots (about 80% of tracked time).
+  For best results add the **hosted Jev reader** (needs a `JEV_TYPESAFE_API_TOKEN`; about $8 per whole
   event in 2102's numbers). The local reader (about 15 GB) won't fit next to the app.
 - **24 GB:** the local reader fits if nothing else big is open. The app pauses it while tracking (`JUDGE_PHASE_EXCLUSIVE=1`).
 - **32 GB:** local reader, no API costs for bumper reads.
@@ -84,13 +84,16 @@ Export any of these before `scripts/mac/start.sh`:
 | `FRC_DEVICE` | auto | `cpu` forces the CPU (to compare); `mps` forces the GPU |
 | `FRC_YOLO_DEVICE` | auto | `cpu` if a detector misbehaves on MPS |
 | `PYTORCH_ENABLE_MPS_FALLBACK` | `1` | Ops MPS lacks run on the CPU instead of erroring |
+| `SAM2_MEMORY_FRAMES` | `7` | Past frames SAM 2 looks back at. `4` is about 25% faster with nearly the same boxes |
+| `SELECTIVE_CORNER_BUDGET_FRAC` | `0` (off) | Share of the corner cameras' frames that get SAM 2. `0.35` cut a match from 38 to 22 min |
 | `TRACKING_BACKEND` | `sam2` | Leave it: `sam3` needs CUDA |
 
 ## If something goes wrong
 
 - **A model errors on MPS:** rerun with `FRC_DEVICE=cpu` to confirm it's an MPS problem, then try
   `FRC_YOLO_DEVICE=cpu` (detectors only on the CPU) before falling back entirely.
-- **Robots never get team numbers:** no reader is configured. Set `JEV_TYPESAFE_API_TOKEN`, or install the local
+- **Memory or swap keeps growing:** restart the app between matches, and keep 10 GB+ of disk free for swap.
+- **Few robots get team numbers:** only the local digit reader is running. Set `JEV_TYPESAFE_API_TOKEN`, or install the local
   reader with `scripts/mac/install.sh --judge`.
 - **Tracking says "falling back to Kalman":** the SAM 2.1 checkpoint is missing (`checkpoints/`); rerun the installer.
 - **YouTube downloads fail:** set `YTDLP_COOKIES_FILE` in `.env` (see `.env.example`). Downloads at only 360p
@@ -102,11 +105,12 @@ Export any of these before `scripts/mac/start.sh`:
 
 See [`MAC-CHANGES.md`](../MAC-CHANGES.md).
 
-## Timings (fill in)
+## Timings
 
-| Mac | Memory | Reader | SAM 2 size | fps | qm8 wall time |
+| Mac | Memory | Reader | SAM 2 size | fps | Wall time per match |
 |---|---|---|---|---|---|
-| Mac mini M4 | | | small | 5 | |
-| Mac mini M4 | | | tiny | 5 | |
+| Mac mini M4 | 16 GB | local digits | small | 3 | 52 min (2026arc qm1) |
+| Mac mini M4, `SAM2_MEMORY_FRAMES=4` | 16 GB | local digits | small | 3 | 19-38 min (qm2, qm3) |
+| Mac mini M4, also `SELECTIVE_CORNER_BUDGET_FRAC=0.35` | 16 GB | local digits | small | 3 | 22 min (qm4) |
 | 2102: RTX 3090 (SAM 3) | | | | 10 | 7-9 min |
 | 2102: RTX 5090 (SAM 3) | | | | 10 | ~5 min |
