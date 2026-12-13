@@ -4,10 +4,41 @@
   "qm1",
   "qm2",
   "qm3",
-  "qm4"
+  "qm4",
+  "qm5",
+  "qm6",
+  "qm8",
+  "qm9",
+  "qm10",
+  "qm11",
+  "qm12"
  ],
  "note": "1 match per team unless \"matches\" says more; not a reliable ranking yet",
  "teams": [
+  {
+   "team": 4096,
+   "matches": 1,
+   "coverage": 0.799,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 3.22,
+   "opp_side_s": 7.9,
+   "defense_s": 4.2,
+   "moving_frac": 0.568,
+   "avg_speed_mps": 0.968,
+   "max_sustained_mps": 2.37
+  },
+  {
+   "team": 3045,
+   "matches": 1,
+   "coverage": 0.681,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 3.15,
+   "opp_side_s": 4.6,
+   "defense_s": 0.0,
+   "moving_frac": 0.701,
+   "avg_speed_mps": 1.368,
+   "max_sustained_mps": 2.34
+  },
   {
    "team": 2106,
    "matches": 1,
@@ -21,6 +52,18 @@
    "max_sustained_mps": 2.13
   },
   {
+   "team": 2539,
+   "matches": 1,
+   "coverage": 0.898,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 2.87,
+   "opp_side_s": 0.0,
+   "defense_s": 0.0,
+   "moving_frac": 0.674,
+   "avg_speed_mps": 1.22,
+   "max_sustained_mps": 3.19
+  },
+  {
    "team": 9470,
    "matches": 1,
    "coverage": 0.801,
@@ -31,6 +74,18 @@
    "moving_frac": 0.732,
    "avg_speed_mps": 1.314,
    "max_sustained_mps": 2.49
+  },
+  {
+   "team": 9401,
+   "matches": 1,
+   "coverage": 0.804,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 2.67,
+   "opp_side_s": 4.0,
+   "defense_s": 1.8,
+   "moving_frac": 0.626,
+   "avg_speed_mps": 0.968,
+   "max_sustained_mps": 2.58
   },
   {
    "team": 5338,
@@ -69,6 +124,18 @@
    "max_sustained_mps": 3.25
   },
   {
+   "team": 7166,
+   "matches": 1,
+   "coverage": 0.827,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 2.07,
+   "opp_side_s": 7.9,
+   "defense_s": 11.2,
+   "moving_frac": 0.704,
+   "avg_speed_mps": 1.207,
+   "max_sustained_mps": 2.58
+  },
+  {
    "team": 5066,
    "matches": 1,
    "coverage": 0.624,
@@ -81,6 +148,42 @@
    "max_sustained_mps": 2.57
   },
   {
+   "team": 9084,
+   "matches": 1,
+   "coverage": 0.832,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 2.06,
+   "opp_side_s": 11.6,
+   "defense_s": 2.8,
+   "moving_frac": 0.634,
+   "avg_speed_mps": 1.181,
+   "max_sustained_mps": 3.02
+  },
+  {
+   "team": 7407,
+   "matches": 1,
+   "coverage": 0.836,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 2.05,
+   "opp_side_s": 3.6,
+   "defense_s": 1.0,
+   "moving_frac": 0.567,
+   "avg_speed_mps": 1.088,
+   "max_sustained_mps": 3.15
+  },
+  {
+   "team": 548,
+   "matches": 1,
+   "coverage": 0.865,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.98,
+   "opp_side_s": 28.5,
+   "defense_s": 9.4,
+   "moving_frac": 0.648,
+   "avg_speed_mps": 1.094,
+   "max_sustained_mps": 2.59
+  },
+  {
    "team": 167,
    "matches": 1,
    "coverage": 0.938,
@@ -90,6 +193,18 @@
    "defense_s": 0.0,
    "moving_frac": 0.506,
    "avg_speed_mps": 0.863,
+   "max_sustained_mps": 2.44
+  },
+  {
+   "team": 2075,
+   "matches": 1,
+   "coverage": 0.953,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 1.8,
+   "opp_side_s": 11.9,
+   "defense_s": 22.4,
+   "moving_frac": 0.703,
+   "avg_speed_mps": 1.152,
    "max_sustained_mps": 2.44
   },
   {
@@ -105,6 +220,30 @@
    "max_sustained_mps": 2.7
   },
   {
+   "team": 1868,
+   "matches": 1,
+   "coverage": 0.754,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 1.7,
+   "opp_side_s": 3.6,
+   "defense_s": 3.8,
+   "moving_frac": 0.649,
+   "avg_speed_mps": 1.039,
+   "max_sustained_mps": 3.42
+  },
+  {
+   "team": 4272,
+   "matches": 1,
+   "coverage": 0.761,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 1.69,
+   "opp_side_s": 0.0,
+   "defense_s": 1.0,
+   "moving_frac": 0.638,
+   "avg_speed_mps": 0.994,
+   "max_sustained_mps": 2.03
+  },
+  {
    "team": 1218,
    "matches": 1,
    "coverage": 0.516,
@@ -115,6 +254,30 @@
    "moving_frac": 0.604,
    "avg_speed_mps": 1.099,
    "max_sustained_mps": 2.61
+  },
+  {
+   "team": 8608,
+   "matches": 1,
+   "coverage": 0.818,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.57,
+   "opp_side_s": 0.7,
+   "defense_s": 0.0,
+   "moving_frac": 0.647,
+   "avg_speed_mps": 0.921,
+   "max_sustained_mps": 1.72
+  },
+  {
+   "team": 5468,
+   "matches": 1,
+   "coverage": 0.839,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.53,
+   "opp_side_s": 4.6,
+   "defense_s": 5.9,
+   "moving_frac": 0.767,
+   "avg_speed_mps": 1.126,
+   "max_sustained_mps": 2.11
   },
   {
    "team": 971,
@@ -141,6 +304,66 @@
    "max_sustained_mps": 4.17
   },
   {
+   "team": 5940,
+   "matches": 1,
+   "coverage": 0.853,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 1.51,
+   "opp_side_s": 0.0,
+   "defense_s": 0.0,
+   "moving_frac": 0.673,
+   "avg_speed_mps": 1.172,
+   "max_sustained_mps": 2.55
+  },
+  {
+   "team": 1646,
+   "matches": 1,
+   "coverage": 0.862,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.49,
+   "opp_side_s": 63.7,
+   "defense_s": 14.3,
+   "moving_frac": 0.644,
+   "avg_speed_mps": 0.987,
+   "max_sustained_mps": 1.97
+  },
+  {
+   "team": 3006,
+   "matches": 1,
+   "coverage": 0.863,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.49,
+   "opp_side_s": 3.6,
+   "defense_s": 2.8,
+   "moving_frac": 0.771,
+   "avg_speed_mps": 1.306,
+   "max_sustained_mps": 2.07
+  },
+  {
+   "team": 4728,
+   "matches": 1,
+   "coverage": 0.893,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.44,
+   "opp_side_s": 24.7,
+   "defense_s": 4.5,
+   "moving_frac": 0.614,
+   "avg_speed_mps": 0.984,
+   "max_sustained_mps": 2.73
+  },
+  {
+   "team": 5010,
+   "matches": 1,
+   "coverage": 0.894,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 1.44,
+   "opp_side_s": 4.3,
+   "defense_s": 0.0,
+   "moving_frac": 0.713,
+   "avg_speed_mps": 1.288,
+   "max_sustained_mps": 2.6
+  },
+  {
    "team": 27,
    "matches": 1,
    "coverage": 0.921,
@@ -163,6 +386,54 @@
    "moving_frac": 0.586,
    "avg_speed_mps": 0.967,
    "max_sustained_mps": 2.59
+  },
+  {
+   "team": 2851,
+   "matches": 1,
+   "coverage": 0.946,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.36,
+   "opp_side_s": 11.6,
+   "defense_s": 7.7,
+   "moving_frac": 0.588,
+   "avg_speed_mps": 0.908,
+   "max_sustained_mps": 2.34
+  },
+  {
+   "team": 1731,
+   "matches": 1,
+   "coverage": 0.942,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 1.36,
+   "opp_side_s": 0.0,
+   "defense_s": 1.0,
+   "moving_frac": 0.571,
+   "avg_speed_mps": 0.812,
+   "max_sustained_mps": 2.22
+  },
+  {
+   "team": 4646,
+   "matches": 1,
+   "coverage": 0.967,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.33,
+   "opp_side_s": 23.8,
+   "defense_s": 9.1,
+   "moving_frac": 0.655,
+   "avg_speed_mps": 0.981,
+   "max_sustained_mps": 2.74
+  },
+  {
+   "team": 2847,
+   "matches": 1,
+   "coverage": 0.652,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 1.31,
+   "opp_side_s": 2.3,
+   "defense_s": 3.5,
+   "moving_frac": 0.737,
+   "avg_speed_mps": 1.178,
+   "max_sustained_mps": 2.12
   },
   {
    "team": 2881,
@@ -189,6 +460,30 @@
    "max_sustained_mps": 2.26
   },
   {
+   "team": 5829,
+   "matches": 1,
+   "coverage": 0.742,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 1.15,
+   "opp_side_s": 0.0,
+   "defense_s": 2.1,
+   "moving_frac": 0.489,
+   "avg_speed_mps": 0.864,
+   "max_sustained_mps": 2.98
+  },
+  {
+   "team": 1511,
+   "matches": 1,
+   "coverage": 0.785,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 1.09,
+   "opp_side_s": 7.9,
+   "defense_s": 4.2,
+   "moving_frac": 0.506,
+   "avg_speed_mps": 0.837,
+   "max_sustained_mps": 2.19
+  },
+  {
    "team": 11297,
    "matches": 1,
    "coverage": 0.794,
@@ -199,6 +494,126 @@
    "moving_frac": 0.602,
    "avg_speed_mps": 0.958,
    "max_sustained_mps": 2.61
+  },
+  {
+   "team": 131,
+   "matches": 1,
+   "coverage": 0.399,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 1.07,
+   "opp_side_s": 0.0,
+   "defense_s": 1.4,
+   "moving_frac": 0.752,
+   "avg_speed_mps": 1.446,
+   "max_sustained_mps": 2.63
+  },
+  {
+   "team": 1501,
+   "matches": 1,
+   "coverage": 0.811,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 1.06,
+   "opp_side_s": 36.1,
+   "defense_s": 13.7,
+   "moving_frac": 0.586,
+   "avg_speed_mps": 0.915,
+   "max_sustained_mps": 1.93
+  },
+  {
+   "team": 2767,
+   "matches": 1,
+   "coverage": 0.825,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.04,
+   "opp_side_s": 0.0,
+   "defense_s": 4.5,
+   "moving_frac": 0.764,
+   "avg_speed_mps": 1.104,
+   "max_sustained_mps": 2.05
+  },
+  {
+   "team": 7598,
+   "matches": 1,
+   "coverage": 0.823,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 1.04,
+   "opp_side_s": 24.8,
+   "defense_s": 12.6,
+   "moving_frac": 0.5,
+   "avg_speed_mps": 0.889,
+   "max_sustained_mps": 3.01
+  },
+  {
+   "team": 11387,
+   "matches": 1,
+   "coverage": 0.83,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 1.03,
+   "opp_side_s": 1.7,
+   "defense_s": 1.4,
+   "moving_frac": 0.556,
+   "avg_speed_mps": 0.829,
+   "max_sustained_mps": 2.2
+  },
+  {
+   "team": 9126,
+   "matches": 1,
+   "coverage": 0.846,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 1.01,
+   "opp_side_s": 51.3,
+   "defense_s": 23.4,
+   "moving_frac": 0.811,
+   "avg_speed_mps": 1.408,
+   "max_sustained_mps": 2.86
+  },
+  {
+   "team": 9032,
+   "matches": 1,
+   "coverage": 0.856,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 1.0,
+   "opp_side_s": 0.0,
+   "defense_s": 0.0,
+   "moving_frac": 0.652,
+   "avg_speed_mps": 1.018,
+   "max_sustained_mps": 2.33
+  },
+  {
+   "team": 2960,
+   "matches": 1,
+   "coverage": 0.886,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 0.97,
+   "opp_side_s": 29.8,
+   "defense_s": 12.9,
+   "moving_frac": 0.834,
+   "avg_speed_mps": 1.603,
+   "max_sustained_mps": 2.56
+  },
+  {
+   "team": 3476,
+   "matches": 1,
+   "coverage": 0.461,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 0.93,
+   "opp_side_s": 0.0,
+   "defense_s": 2.1,
+   "moving_frac": 0.768,
+   "avg_speed_mps": 1.326,
+   "max_sustained_mps": 2.83
+  },
+  {
+   "team": 587,
+   "matches": 1,
+   "coverage": 0.961,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 0.89,
+   "opp_side_s": 14.2,
+   "defense_s": 2.4,
+   "moving_frac": 0.473,
+   "avg_speed_mps": 0.636,
+   "max_sustained_mps": 2.31
   },
   {
    "team": 4403,
@@ -237,6 +652,54 @@
    "max_sustained_mps": 2.35
   },
   {
+   "team": 8817,
+   "matches": 1,
+   "coverage": 0.888,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 0.48,
+   "opp_side_s": 54.4,
+   "defense_s": 7.0,
+   "moving_frac": 0.648,
+   "avg_speed_mps": 1.05,
+   "max_sustained_mps": 2.88
+  },
+  {
+   "team": 2826,
+   "matches": 1,
+   "coverage": 0.91,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 0.47,
+   "opp_side_s": 0.0,
+   "defense_s": 0.0,
+   "moving_frac": 0.742,
+   "avg_speed_mps": 1.237,
+   "max_sustained_mps": 2.03
+  },
+  {
+   "team": 3284,
+   "matches": 1,
+   "coverage": 0.931,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 0.46,
+   "opp_side_s": 76.8,
+   "defense_s": 35.3,
+   "moving_frac": 0.72,
+   "avg_speed_mps": 1.21,
+   "max_sustained_mps": 3.62
+  },
+  {
+   "team": 8884,
+   "matches": 1,
+   "coverage": 0.948,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 0.45,
+   "opp_side_s": 100.3,
+   "defense_s": 19.9,
+   "moving_frac": 0.691,
+   "avg_speed_mps": 1.081,
+   "max_sustained_mps": 2.41
+  },
+  {
    "team": 2583,
    "matches": 1,
    "coverage": 0.619,
@@ -259,6 +722,42 @@
    "moving_frac": 0.677,
    "avg_speed_mps": 0.986,
    "max_sustained_mps": 2.2
+  },
+  {
+   "team": 9001,
+   "matches": 1,
+   "coverage": 0.203,
+   "auto_cycles": null,
+   "cycles_per_min": null,
+   "opp_side_s": null,
+   "defense_s": null,
+   "moving_frac": 0.253,
+   "avg_speed_mps": 0.407,
+   "max_sustained_mps": 0.19
+  },
+  {
+   "team": 3572,
+   "matches": 1,
+   "coverage": 0.756,
+   "auto_cycles": 2.0,
+   "cycles_per_min": 0.0,
+   "opp_side_s": 19.9,
+   "defense_s": 1.8,
+   "moving_frac": 0.781,
+   "avg_speed_mps": 1.287,
+   "max_sustained_mps": 2.46
+  },
+  {
+   "team": 6459,
+   "matches": 1,
+   "coverage": 0.839,
+   "auto_cycles": 1.0,
+   "cycles_per_min": 0.0,
+   "opp_side_s": 0.0,
+   "defense_s": 0.0,
+   "moving_frac": 0.195,
+   "avg_speed_mps": 0.315,
+   "max_sustained_mps": 1.81
   },
   {
    "team": 10021,
@@ -295,6 +794,18 @@
    "moving_frac": 0.564,
    "avg_speed_mps": 0.805,
    "max_sustained_mps": 1.55
+  },
+  {
+   "team": 1189,
+   "matches": 1,
+   "coverage": 0.73,
+   "auto_cycles": 0.0,
+   "cycles_per_min": 0.0,
+   "opp_side_s": 45.2,
+   "defense_s": 2.4,
+   "moving_frac": 0.805,
+   "avg_speed_mps": 1.114,
+   "max_sustained_mps": 2.03
   }
  ]
 }

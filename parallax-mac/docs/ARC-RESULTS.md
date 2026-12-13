@@ -1,13 +1,13 @@
 # Archimedes 2026 on a Mac mini M4: results
 
-Run overnight on 2026-12-13: **4 of 125 quals** (qm1, qm2, qm3, qm4). Each team has played about one
+Run overnight on 2026-12-13: **11 of 125 quals** (qm1, qm2, qm3, qm4, qm5, qm6, qm8, qm9, qm10, qm11, qm12). Each team has played about one
 of them, so treat the rankings as a working demo, not a pick list.
 
 ## In short
 
 - Parallax works on a 16 GB M4 with SAM 2.1 on the GPU, after the fixes below.
 - A match takes about **22 minutes** with the final settings (qm1-qm3 were slower: settings were still changing).
-- It tracked 93% of all robot time and put a team number on 82% of that, with no Jev token.
+- It tracked 94% of all robot time and put a team number on 83% of that, with no Jev token.
 - In a blind check of 164 random moments from qm1, qm2 and qm4, a judge (Claude, reading bumpers without seeing
   Parallax's label) could read 96 of the named ones. Parallax had **94 of 96 right (98%)**.
 
@@ -31,6 +31,13 @@ Mac mini, Apple M4 (10 cores), 16 GB memory, macOS 27.2.1, 15 GB of disk free at
 | qm2 | 19.1 | 13.2 | 4.7 | 92% | 79% |
 | qm3 | 38.3 | 31.5 | 5.6 | 93% | 83% |
 | qm4 | 21.9 | 15.0 | 5.8 | 95% | 82% |
+| qm5 | 18.8 | 11.8 | 5.7 | 94% | 83% |
+| qm6 | 23.8 | 16.6 | 5.7 | 96% | 87% |
+| qm8 | 24.1 | 17.1 | 5.6 | 97% | 87% |
+| qm9 | 20.3 | 13.3 | 5.8 | 98% | 77% |
+| qm10 | 19.1 | 11.9 | 5.7 | 94% | 86% |
+| qm11 | 15.6 | 8.3 | 5.7 | 90% | 88% |
+| qm12 | 20.1 | 12.8 | 5.9 | 97% | 80% |
 
 "Tracked" is robot positions per frame out of 6. qm1 was relabelled afterwards, because a Mac bug had stopped its naming step.
 
@@ -66,12 +73,12 @@ stand-ins, with about one vision match per team against a season or a full event
 
 | Parallax | Compared with | Teams | Correlation |
 |---|---|---|---|
-| Average speed | BREAD driving rating | 24 | -0.01 |
-| Share of time moving | BREAD driving rating | 24 | -0.20 |
-| Defense time | BREAD defense rating | 15 | -0.10 |
-| Time on the opponent side | BREAD defense rating | 15 | +0.03 |
-| Auto cycles | Statbotics auto EPA | 24 | +0.33 |
-| Teleop cycles per minute | Statbotics auto EPA (weak proxy) | 24 | +0.19 |
+| Average speed | BREAD driving rating | 66 | +0.19 |
+| Share of time moving | BREAD driving rating | 66 | +0.08 |
+| Defense time | BREAD defense rating | 43 | -0.25 |
+| Time on the opponent side | BREAD defense rating | 43 | -0.19 |
+| Auto cycles | Statbotics auto EPA | 65 | +0.31 |
+| Teleop cycles per minute | Statbotics auto EPA (weak proxy) | 65 | +0.24 |
 
 With this little data, anything between about -0.3 and +0.3 can't be told apart from no relationship.
 
