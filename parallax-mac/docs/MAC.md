@@ -111,6 +111,6 @@ See [`MAC-CHANGES.md`](../MAC-CHANGES.md).
 |---|---|---|---|---|---|
 | Mac mini M4 | 16 GB | local digits | small | 3 | 52 min (2026arc qm1) |
 | Mac mini M4, `SAM2_MEMORY_FRAMES=4` | 16 GB | local digits | small | 3 | 19-38 min (qm2, qm3) |
-| Mac mini M4, also `SELECTIVE_CORNER_BUDGET_FRAC=0.35` | 16 GB | local digits | small | 3 | 22 min (qm4) |
+| Mac mini M4, also `SELECTIVE_CORNER_BUDGET_FRAC=0.35` | 16 GB | local digits | small | 3 | 16-24 min, average 20 (qm4-qm12) |
 | 2102: RTX 3090 (SAM 3) | | | | 10 | 7-9 min |
 | 2102: RTX 5090 (SAM 3) | | | | 10 | ~5 min |

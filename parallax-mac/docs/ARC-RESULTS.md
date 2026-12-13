@@ -1,12 +1,12 @@
 # Archimedes 2026 on a Mac mini M4: results
 
-Run overnight on 2026-12-13: **11 of 125 quals** (qm1, qm2, qm3, qm4, qm5, qm6, qm8, qm9, qm10, qm11, qm12). Each team has played about one
-of them, so treat the rankings as a working demo, not a pick list.
+Run overnight on 2026-12-13: **11 of 125 quals** (qm1 to qm12 without qm7, whose video YouTube refused three times). 66 teams appear, once each, so treat the rankings as a working demo, not a pick list.
 
 ## In short
 
 - Parallax works on a 16 GB M4 with SAM 2.1 on the GPU, after the fixes below.
-- A match takes about **22 minutes** with the final settings (qm1-qm3 were slower: settings were still changing).
+- A match takes about **20 minutes** with the final settings (16 to 24 over the 8 matches from qm4 on; settings were still
+  changing during qm1 to qm3).
 - It tracked 94% of all robot time and put a team number on 83% of that, with no Jev token.
 - In a blind check of 164 random moments from qm1, qm2 and qm4, a judge (Claude, reading bumpers without seeing
   Parallax's label) could read 96 of the named ones. Parallax had **94 of 96 right (98%)**.
@@ -96,15 +96,19 @@ With this little data, anything between about -0.3 and +0.3 can't be told apart 
 | Robot speeds were empty at 3 fps | Speed window limit in `web/scouting/motion.py` |
 | The corner cameras took more tracking time than the main one | New `SELECTIVE_CORNER_BUDGET_FRAC` |
 
-YouTube sometimes answers "confirm you're not a bot". Plain retries worked; no cookies were used.
+YouTube sometimes answers "confirm you're not a bot". A plain retry worked for qm12 but not for qm7, which was skipped. No cookies were used.
 
 ## Checks
 
-- `doctor.py`: 7 pass, 2 warnings (16 GB memory, no reader token), 0 fail. Detector 192 ms/frame, SAM 2 image encoder
-  442 ms/frame.
-- `pytest`: first run 28 failed, 4893 passed. Two came from this port and are fixed. The other 26 fail for other reasons:
-  one known upstream (`test_sam2_precomputation_and_lookup`), 8 need CUDA-only `triton`, and the rest need Linux
-  (`/proc`), fonts or exact pixels, a faster CPU, or don't match the current code.
+Run again on the final code:
+
+- `doctor.py`: 7 pass, 2 warnings (16 GB memory, no reader token), 0 fail. Detector 127 ms/frame, SAM 2 image encoder
+  329 ms/frame on an idle machine.
+- `pytest`: 27 failed, 4899 passed, 44 skipped (first run: 28 failed, 4893 passed, 45 skipped). Two of the first 28 came from
+  this port and are fixed. The other 26 still fail: one known upstream (`test_sam2_precomputation_and_lookup`), 8 need
+  CUDA-only `triton`, and the rest need Linux (`/proc`), fonts or exact pixels, a faster CPU, or don't match the current
+  code. The new one, `test_promoted_v2_and_backup_v1_checkpoints_load_on_cpu`, was skipped before the weights path was fixed;
+  it needs the backup model `s4_embedder_v1.pt`, which the installer doesn't download.
 
 ## Files
 
