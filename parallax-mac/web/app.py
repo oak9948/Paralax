@@ -46,6 +46,7 @@ if _install_rocm_sdpa():
 import asyncio
 import base64
 import cv2
+import dataclasses
 import datetime
 import hashlib
 import io
@@ -3257,6 +3258,10 @@ class InferenceJob:
         if self.config.selective_mask_prop:
             try:
                 cfg = self._selective_config()
+                corner_budget = self.config.selective_corner_budget_frac
+                if view.name != "main" and corner_budget > 0.0:
+                    cfg = dataclasses.replace(
+                        cfg, sam_budget_frac=min(cfg.sam_budget_frac, corner_budget))
                 view_tracks = await _in_thread(
                     mask_tracker.track_selective,
                     frames_dir=track_kwargs["frames_dir"],

@@ -385,6 +385,11 @@ KNOBS = [
     # those frames); a later, smaller episode may still fit.
     Knob("selective_sam_budget_frac", "SELECTIVE_SAM_BUDGET_FRAC", float, 1.0,
          min=0.1, max=10.0, section="Tracking backend"),
+    # The same budget for the corner views only (0 = use the one above). On a Mac
+    # the two corners cost more SAM 2 time than main (2026arc qm3: 20 of 31 min);
+    # past the budget a corner keeps its detector-based tracks.
+    Knob("selective_corner_budget_frac", "SELECTIVE_CORNER_BUDGET_FRAC", float, 0.0,
+         min=0.0, max=10.0, section="Tracking backend"),
     # DINOv3 appearance term in the selective TBD tracker's assignment cost
     # (blue-gap fix #3, docs/selective-mask-prop-blue-gap.md; spec in
     # docs/superpowers/specs/2026-07-20-selective-appearance-term-design.md).
