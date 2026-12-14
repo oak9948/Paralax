@@ -46,7 +46,10 @@ New, used for events whose key starts with `2023` ([guide](docs/CHARGED-UP-2023.
   the field drawing.
 - `web/app.py`: reads the 2023 clock, runs the analysis after tracking, serves the page. `web/field/season.py`,
   `web/hud_draw.py`: the 2023 drawing and its colors.
-- `tests/test_chargedup.py`.
+- `web/static/explorer/` and `scripts/explorer.py`: a site for browsing accuracy and data by match and robot, for 2023 and
+  2026 events, at `/explorer`. Build its data and pictures with
+  `.venv/bin/python scripts/explorer.py 2023cur 2026arc` (they are not committed).
+- `tests/test_chargedup.py`, `tests/test_explorer.py`.
 
 ## Testing
 

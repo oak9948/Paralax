@@ -75,7 +75,7 @@ from typing import Any, Dict, List, Optional, Tuple
 import yt_dlp
 from fastapi import (FastAPI, File, Form, HTTPException, Request, UploadFile,
                      WebSocket, WebSocketDisconnect)
-from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from ultralytics import YOLO
 import supervision as sv
@@ -14267,6 +14267,12 @@ async def calibrate_page():
 async def serve_chargedup():
     """2023 CHARGED UP: scoring and balancing, per match and per team."""
     return FileResponse(STATIC_DIR / "chargedup.html")
+
+
+@app.get("/explorer")
+async def serve_explorer():
+    """Accuracy and data per match and robot, built by scripts/explorer.py."""
+    return RedirectResponse("/static/explorer/index.html")
 
 
 @app.get("/api/chargedup/{event_key}")

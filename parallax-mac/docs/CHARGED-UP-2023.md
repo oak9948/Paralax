@@ -20,7 +20,7 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 | Floor spots | 60 / 72 (83%) | 282 / 324 (87%) |
 | Charge station level or not | 14 / 14 | 67 / 68 |
 | Each robot docked or not | 43 / 48 (90%) | 201 / 216 (93%) |
-| Scored pieces that got a team | 137 / 154 (89%) | 641 / 699 (92%) |
+| Scored pieces that got a team | 138 / 154 (90%) | 645 / 699 (92%) |
 
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
