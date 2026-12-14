@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charged Up 2023 — Parallax</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/static/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css?v=20261203a">
+<style>
+  :root { --cone:#f5b81c; --cube:#8b6cf0; --red:#d1434b; --blue:#3c78d8; }
+  * { box-sizing:border-box; }
+  a.nav-btn { text-decoration:none; display:inline-block; }
+  .wrap { max-width:1280px; margin:0 auto; padding:1rem; display:grid; gap:1rem; }
+  .bar { display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; }
+  .bar select, .bar input { background:var(--bg-tertiary); color:var(--foreground); border:1px solid var(--input);
+    border-radius:6px; padding:.45rem .6rem; font-size:1rem; min-height:40px; }
+  .note { color:var(--text-secondary); font-size:.88rem; margin:0; }
+  .panel { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:.9rem; min-width:0; }
+  .panel h2 { font-size:1.05rem; margin:0 0 .6rem; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr)); gap:1rem; }
+  .grid { display:grid; grid-template-columns:3rem repeat(9,minmax(0,1fr)); gap:4px; align-items:center; }
+  .grid span { color:var(--text-secondary); font-size:.82rem; }
+  .node { border:1px solid var(--border); border-radius:5px; min-height:44px; padding:3px 1px; text-align:center;
+    font-size:.78rem; font-variant-numeric:tabular-nums; background:var(--bg-tertiary); line-height:1.2; overflow:hidden; }
+  .node.cone { background:var(--cone); color:#1b1400; border-color:var(--cone); }
+  .node.cube { background:var(--cube); color:#fff; border-color:var(--cube); }
+  .node.auto { box-shadow:inset 0 0 0 2px #fff; }
+  .node b { display:block; font-size:.84rem; }
+  .node.dim { opacity:.25; }
+  .side { display:inline-block; width:.8rem; height:.8rem; border-radius:2px; margin-right:.4rem; vertical-align:-1px; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:.9rem; font-variant-numeric:tabular-nums; }
+  th, td { padding:.4rem .55rem; text-align:right; border-bottom:1px solid var(--border); white-space:nowrap; }
+  th:first-child, td:first-child { text-align:left; }
+  th button { all:unset; cursor:pointer; color:var(--text-secondary); }
+  th button:focus-visible { outline:2px solid var(--ring); }
+  tr.pick td { background:var(--accent); }
+  td button { all:unset; cursor:pointer; font-weight:600; }
+  ul.bal { list-style:none; margin:.7rem 0 0; padding:0; display:grid; gap:.3rem; font-size:.9rem; }
+</style>
+</head>
+<body>
+<header class="wrap" style="padding-bottom:0">
+  <div class="bar">
+    <h1 style="font-size:1.3rem;margin:0">Charged Up 2023</h1>
+    <label>Event <input id="event" size="9" value="2023cur"></label>
+    <label>Match <select id="match"></select></label>
+    <a class="nav-btn" href="/">Home</a>
+  </div>
+  <p class="note" id="status" role="status">Loading…</p>
+</header>
+<main class="wrap">
+  <div class="two" id="grids"></div>
+  <section class="panel">
+    <h2>Teams</h2>
+    <p class="note" id="tnote">Averages per match. Pick a team to highlight what it scored.</p>
+    <div class="scroll"><table id="teams"></table></div>
+  </section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id), ROWS = ['high', 'mid', 'low'];
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let data = null, team = null, sort = 'points_per_match';
+const COLS = [['matches', 'Matches'], ['pieces_per_match', 'Pieces'], ['points_per_match', 'Piece points'],
+  ['auto_per_match', 'In auto'], ['high_per_match', 'High'], ['mid_per_match', 'Mid'], ['low_per_match', 'Low'],
+  ['cones_per_match', 'Cones'], ['cubes_per_match', 'Cubes'], ['cycle_s', 'Seconds per cycle'],
+  ['a', 'Auto balances'], ['e', 'End balances']];
+const name = key => key.split('_')[1].replace(/^qm/, 'Qual ').replace(/^sf(\d+)m\d+/, 'Playoff $1').replace(/^f\d+m/, 'Final ');
+
+function board(al, m) {
+  const p = el('section', 'panel'), h = el('h2'), s = el('i', 'side');
+  s.style.background = `var(--${al})`;
+  h.append(s, `${al === 'red' ? 'Red' : 'Blue'} grid`);
+  const g = el('div', 'grid');
+  for (const r of ROWS) {
+    g.append(el('span', '', r[0].toUpperCase() + r.slice(1)));
+    for (let c = 1; c <= 9; c++) {
+      const x = m.pieces.find(q => q.alliance === al && q.row === r && q.column === c);
+      const n = el('div', 'node' + (x ? ` ${x.piece}${x.period === 'auto' ? ' auto' : ''}` : '') + (team && (!x || x.team !== team) ? ' dim' : ''));
+      if (x) {
+        n.append(el('b', '', x.team || '?'), `${Math.max(0, Math.round(x.match_s))}s`);
+        n.title = `${x.piece}, ${r} ${c}, ${x.team || 'team not seen'}, ${x.points} points in ${x.period}`;
+      }
+      g.append(n);
+    }
+  }
+  const b = el('ul', 'bal');
+  for (const z of m.balance.filter(q => q.alliance === al)) {
+    const who = z.docked.length ? z.docked.join(', ') : 'nobody on it';
+    const how = !z.docked.length ? '' : z.state === 'level' ? ', balanced' : z.state === 'tilted' ? ', not level' : ', level not seen';
+    b.append(el('li', '', `${z.period === 'auto' ? 'End of auto' : 'End of match'}: ${who}${how}`));
+  }
+  p.append(h, g, b);
+  return p;
+}
+function table() {
+  const t = $('teams'), head = el('tr');
+  t.replaceChildren(head);
+  head.append(el('th', '', 'Team'));
+  for (const [k, label] of COLS) {
+    const th = el('th'), b = el('button', '', label + (sort === k ? ' ▾' : ''));
+    b.onclick = () => { sort = k; table(); };
+    th.append(b); head.append(th);
+  }
+  const val = (r, k) => k === 'a' ? r.auto_balance.engaged : k === 'e' ? r.endgame_balance.engaged : r[k];
+  const low = sort === 'cycle_s' ? 1 : -1;
+  for (const r of [...data.teams].sort((a, b) => low * ((val(a, sort) ?? 999) - (val(b, sort) ?? 999)))) {
+    const tr = el('tr', r.team === team ? 'pick' : ''), td = el('td'), b = el('button', '', r.team);
+    b.onclick = () => { team = team === r.team ? null : r.team; draw(); };
+    td.append(b); tr.append(td);
+    for (const [k] of COLS) tr.append(el('td', '', val(r, k) ?? '–'));
+    t.append(tr);
+  }
+}
+function draw() {
+  const m = data.matches.find(x => x.match_key === $('match').value);
+  $('grids').replaceChildren(...(m ? ['red', 'blue'].map(a => board(a, m)) : []));
+  table();
+}
+async function load() {
+  const ev = $('event').value.trim();
+  $('status').textContent = 'Loading…';
+  try {
+    const r = await fetch('/api/chargedup/' + encodeURIComponent(ev));
+    if (!r.ok) throw new Error(r.status);
+    data = await r.json();
+  } catch { $('status').textContent = "The results couldn't be loaded. Check that the app is running."; return; }
+  $('match').replaceChildren(...data.matches.map(m => new Option(name(m.match_key), m.match_key)));
+  team = null;
+  const a = data.accuracy, n = data.matches.length;
+  $('status').textContent = !n ? `No analysed matches for ${ev} yet. Track a match of this event first.`
+    : `${n} ${n === 1 ? 'match' : 'matches'} analysed.` + (a ? ` Against the official record: ${a.node[0]} of ${a.node[1]} grid spots, ` +
+      `${a.dock[0]} of ${a.dock[1]} docked or not, ${a.level[0]} of ${a.level[1]} level or not.` : '') + ' White outline: scored in auto.';
+  draw();
+}
+$('event').onchange = load;
+$('match').onchange = draw;
+load();
+}
+</script>
+</body>
+</html>

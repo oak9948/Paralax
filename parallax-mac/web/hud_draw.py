@@ -248,6 +248,11 @@ WIREFRAME_GROUP_COLORS = {
     "processor": (180, 80, 255),
     "perimeter": (200, 200, 200),
     "tape": (255, 255, 255),
+    # 2023: alliance-coloured tape and charge stations, cone poles, cube shelves
+    "red": (60, 60, 255),
+    "blue": (255, 140, 60),
+    "black": (90, 90, 90),
+    "white": (255, 255, 255),
 }
 WIREFRAME_DEFAULT_COLOR = (160, 160, 160)
 # BGR colours of the field outline / 2 m carpet grid (every season) and the 2026

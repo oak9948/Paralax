@@ -94,7 +94,9 @@ SEASONS: dict = {
     2024: Season(2024, "2024 CRESCENDO", "2024-crescendo", None, None,
                  auto_s=15.0, teleop_s=135.0, endgame_s=20.0, structures=None,
                  field_m=(16.541, 8.211)),
-    2023: Season(2023, "2023 CHARGED UP", "2023-chargedup", None, None,
+    # Scoring and balancing: web/chargedup. The grids are no structure prisms:
+    # robots work with their bumpers against them.
+    2023: Season(2023, "2023 CHARGED UP", "2023-chargedup", None, "2023-chargedup",
                  auto_s=15.0, teleop_s=135.0, endgame_s=30.0, structures=None,
                  field_m=(16.54175, 8.0137)),
 }

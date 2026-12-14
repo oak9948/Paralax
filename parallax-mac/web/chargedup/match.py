@@ -1,0 +1,228 @@
+"""Analyse one 2023 match: every scored piece (what, where, when, who), both
+charge stations at the end of auto and of the match, and a summary per team.
+
+    result = analyse("2023cur_qm4", video, roster)
+
+``official`` (The Blue Alliance's score breakdown) is only ever compared with
+the result, never used to make it."""
+from __future__ import annotations
+
+import time
+from collections import defaultdict
+from typing import Optional
+
+import numpy as np
+
+from web.chargedup import balance, calibrate, nodes, robots, scorebox, scoring
+from web.chargedup import field as F
+
+AUTO_S, TELEOP_S = 15.0, 135.0
+VERSION = 1
+
+
+def match_clock(readings: list) -> Optional[dict]:
+    """{"start", "auto_end", "teleop", "end"} in video seconds from the score
+    box's clock, which counts 15..0, then 135..0. None when it was not read."""
+    auto, tele = [], []
+    for r in readings:
+        if r.clock is None:
+            continue
+        if 1 <= r.clock <= 15:
+            auto.append(r.t - (AUTO_S - r.clock))
+        elif 16 <= r.clock <= 135:
+            tele.append(r.t - (TELEOP_S - r.clock))
+    if len(tele) < 10:
+        return None
+    teleop = float(np.median(tele))
+    near = [a for a in auto if 10 <= teleop - a <= 25]     # not the last 15 s of teleop
+    start = float(np.median(near)) if near else teleop - AUTO_S - 3.0
+    return {"start": round(start, 2), "auto_end": round(start + AUTO_S, 2),
+            "teleop": round(teleop, 2), "end": round(teleop + TELEOP_S, 2)}
+
+
+def tracker_rows(meta: Optional[dict], fps: float) -> list:
+    """[(video s, team, (x, y))] of the named robots in a replay's meta.json."""
+    out = []
+    for f in (meta or {}).get("frames") or []:
+        n = f.get("frame_num")
+        for r in f.get("robots") or []:
+            p = r.get("field_pos")
+            if n is not None and r.get("team_number") and p and p[0] is not None:
+                out.append((n / fps, str(r["team_number"]), (float(p[0]), float(p[1]))))
+    return out
+
+
+def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
+            corner_pass=None, log=print) -> dict:
+    """Everything that is seen in the video itself: the clock, the pieces on the
+    grids, the robots in the corner views and the charge stations.
+    ``roster``: {"red": [teams], "blue": [teams]} (numbers as strings);
+    ``corner_pass``: a robots.CornerPass to reuse."""
+    from web.field import store
+    from web.field.match_order import select_epoch
+    event, t_begin = match_key.split("_")[0], time.time()
+    ev = calibrate.load_event(event)
+    crops = {n: tuple(c["crop"]) for n, c in ev["cameras"].items()}
+    masks = {n: [tuple(m) for m in c["masks"]] for n, c in ev["cameras"].items()}
+
+    box = scorebox.read_match(video)
+    clock = match_clock(box["readings"])
+    if clock is None:
+        raise RuntimeError(f"{match_key}: the score box's clock was not found")
+    t0, t1 = max(0.0, clock["start"] - 2), clock["end"] + 5
+    log(f"[chargedup] {match_key}: match {clock['start']:.1f}-{clock['end']:.1f} s")
+
+    segs, looks, tags = {}, {}, {}
+    for cam in (*nodes.VIEW.values(), "main"):
+        versions = [v for v in store.load_versions(event, cam)
+                    if (v.get("source") or {}).get("method") == "chargedup"]
+        base = select_epoch(versions, match_key) if versions else None
+        if base is None:
+            raise RuntimeError(f"no 2023 calibration for {event}/{cam}: run "
+                               f"scripts/chargedup.py calibrate {event} <video>")
+        if cam == "main":                # no tag is big enough to decode there
+            segs[cam] = [calibrate.Segment(0.0, 1e9, base["calibration"], 0)]
+            continue
+        segs[cam] = calibrate.follow(video, crops[cam], base["calibration"], t0, t1)
+        looks[cam] = [calibrate.empty_field(video, crops[cam], max(s.t0, clock["start"]), min(s.t1, clock["end"]))
+                      for s in segs[cam]]
+        tags[cam] = [s.tags for s in segs[cam]]
+    log(f"[chargedup] grid tags decoded: {tags}")
+    if any(len(v) > 1 for v in tags.values()):
+        log("[chargedup] a corner camera was knocked during the match: calibrated before and after")
+
+    fills = nodes.fills(nodes.watch_segments(video, segs, crops, t0, clock["end"] + 2))
+    stations = balance.watch_segments(video, segs, crops, masks, looks, t0, t1)
+    log(f"[chargedup] {len(fills)} pieces on the grids; reading robots in the corner views")
+    cp = corner_pass or robots.CornerPass(device)
+    seen = cp.run(video, segs, crops, roster, t0, t1, masks=masks)
+    close = []
+    for k, p in (("auto_end", "auto"), ("end", "endgame")):
+        now = {cam: calibrate.at(seg, clock[k]) for cam, seg in segs.items()}
+        close += cp.close_ups(video, now, crops, roster, [clock[k] + d for d in balance.CLOSE_UP_S[p]])
+    return {"match_key": match_key, "roster": roster, "clock": clock, "fills": fills, "close": close,
+            "stations": stations, "tracks": scoring.link(seen), "grid_tags": tags,
+            "corner_pictures": len(seen), "seconds": time.time() - t_begin,
+            "score_box": {al: scorebox.steps(box["readings"], al) for al in ("red", "blue")}}
+
+
+def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = None) -> dict:
+    """The match's result (JSON-ready). ``rows``: tracker_rows() of the main
+    tracker, which also sees the robots the corner views miss."""
+    clock, tracks, roster, rows = obs["clock"], obs["tracks"], obs["roster"], rows or []
+    pieces = scoring.score_pieces(obs["fills"], tracks, clock["start"], clock["teleop"], rows)
+    balances = [balance.assess(obs["stations"][al], period, clock[k], tracks, rows,
+                               obs.get("close"), roster[al])
+                for al in ("red", "blue") for period, k in (("auto", "auto_end"), ("endgame", "end"))]
+    out = {"version": VERSION, "match_key": obs["match_key"], "clock": clock, "roster": roster,
+           "pieces": [p.public() for p in pieces], "balance": [b.public() for b in balances],
+           "left_community": mobility(tracks, rows, roster, clock),
+           "links": {al: links_of(pieces, al) for al in ("red", "blue")},
+           "score_box": obs["score_box"], "grid_tags": obs["grid_tags"],
+           "corner_pictures": obs["corner_pictures"], "tracker_used": bool(rows),
+           "seconds": round(obs["seconds"], 1)}
+    out["teams"] = per_team(out)
+    if official:
+        out["official"] = compare(out, official)
+    return out
+
+
+def analyse(match_key: str, video, roster: dict, meta: Optional[dict] = None,
+            official: Optional[dict] = None, fps: float = 30.0, **kw) -> dict:
+    """observe() + conclude() in one go; ``meta``: the tracker's replay."""
+    return conclude(observe(match_key, video, roster, **kw), tracker_rows(meta, fps), official)
+
+
+def links_of(pieces: list, alliance: str) -> int:
+    return scoring.links({(p.fill.row, nodes.tba_column(alliance, p.fill.col)) for p in pieces
+                          if p.fill.alliance == alliance})
+
+
+def mobility(tracks: list, rows: list, roster: dict, clock: dict) -> dict:
+    """{team: True} for robots seen clear of their community during auto."""
+    al_of = {t: al for al, ts in roster.items() for t in ts}
+    far = defaultdict(int)
+    limit = F.COMMUNITY_X[1] + 0.6
+
+    def look(t, team, xy):
+        if clock["start"] < t <= clock["auto_end"] + 0.5 and team in al_of:
+            if F.from_wall(al_of[team], xy[0]) > limit:
+                far[team] += 1
+
+    for tr in tracks:
+        p = tr.probs
+        if p and max(p.values()) > 0.9:
+            team = max(p, key=p.get)
+            for s in tr.rows:
+                look(s.t, team, s.xy)
+    for t, team, xy in rows:
+        look(t, team, xy)
+    return {t: far[t] >= 2 for t in al_of}
+
+
+def per_team(res: dict) -> dict:
+    """{team: what it scored and how it balanced}."""
+    out = {}
+    for al, teams in res["roster"].items():
+        for t in teams:
+            mine = sorted((p for p in res["pieces"] if p["team"] == t), key=lambda p: p["video_s"])
+            tele = [p["match_s"] for p in mine if p["period"] == "teleop"]
+            gaps = np.diff(tele) if len(tele) > 1 else []
+            count = lambda **k: sum(all(p[a] == b for a, b in k.items()) for p in mine)
+            bal = {b["period"]: ("engaged" if b["engaged"] else "docked") if t in b["docked"] else "no"
+                   for b in res["balance"] if b["alliance"] == al}
+            out[t] = {"alliance": al, "pieces": len(mine), "auto": count(period="auto"),
+                      "teleop": count(period="teleop"), "cones": count(piece="cone"),
+                      "cubes": count(piece="cube"), "high": count(row="high"), "mid": count(row="mid"),
+                      "low": count(row="low"), "points": sum(p["points"] for p in mine),
+                      "cycle_s": round(float(np.median(gaps)), 1) if len(gaps) else None,
+                      "left_community": bool(res["left_community"].get(t)),
+                      "auto_balance": bal.get("auto", "no"), "endgame_balance": bal.get("endgame", "no"),
+                      "unsure": sum(p["sure"] < scoring.SURE_SHARE for p in mine)}
+    return out
+
+
+def compare(res: dict, official: dict) -> dict:
+    """What The Blue Alliance recorded against what was seen. ``official``: a TBA
+    match (its ``score_breakdown`` and ``alliances``)."""
+    sb = official.get("score_breakdown") or {}
+    out = {"node_right": 0, "node_total": 0, "node_wrong": [], "dock_right": 0, "dock_total": 0,
+           "dock_wrong": [], "level_right": 0, "level_total": 0, "alliances": {}}
+    code = {"low": "B", "mid": "M", "high": "T"}
+    for al in ("red", "blue"):
+        b = sb.get(al)
+        if not b:
+            continue
+        for period, key in (("auto", "autoCommunity"), ("match", "teleopCommunity")):
+            got = {(code[p["row"]], p["column"] - 1): p["piece"] for p in res["pieces"]
+                   if p["alliance"] == al and (period == "match" or p["period"] == "auto")}
+            if period == "match":
+                for r in F.ROWS:
+                    for c in range(F.COLUMNS):
+                        want = {"Cone": "cone", "Cube": "cube"}.get(b[key][r][c])
+                        out["node_total"] += 1
+                        if got.get((r, c)) == want:
+                            out["node_right"] += 1
+                        else:
+                            out["node_wrong"].append([al, F.ROW_NAMES[r], c + 1, want, got.get((r, c))])
+            n = sum(v != "None" for r in F.ROWS for v in b[key][r])
+            out["alliances"].setdefault(al, {})[f"{period}_pieces"] = [len(got), n]
+        teams = [str(k)[3:] for k in official["alliances"][al]["team_keys"]]
+        for period, key, bridge in (("auto", "autoChargeStationRobot", "autoBridgeState"),
+                                    ("endgame", "endGameChargeStationRobot", "endGameBridgeState")):
+            seen = next(x for x in res["balance"] if x["alliance"] == al and x["period"] == period)
+            want = {t for i, t in enumerate(teams, 1) if b.get(f"{key}{i}") == "Docked"}
+            for t in teams:
+                ok = (t in seen["docked"]) == (t in want)
+                out["dock_total"] += 1
+                out["dock_right"] += ok
+                if not ok:
+                    out["dock_wrong"].append([al, period, t, "docked" if t in want else "not docked"])
+            if want:
+                out["level_total"] += 1
+                out["level_right"] += (seen["state"] == "level") == (b.get(bridge) == "Level")
+        out["alliances"][al]["links"] = [res["links"][al], len(b.get("links") or [])]
+        mob = {t for i, t in enumerate(teams, 1) if b.get(f"mobilityRobot{i}") == "Yes"}
+        out["alliances"][al]["left_community_right"] = sum(
+            bool(res["left_community"].get(t)) == (t in mob) for t in teams)
+    return out

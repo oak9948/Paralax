@@ -1,0 +1,88 @@
+#!/usr/bin/env python
+"""2023 CHARGED UP from the command line.
+
+    .venv/bin/python scripts/chargedup.py calibrate 2023cur data/videos/2023cur_qm4.mp4
+        Solve the event's cameras from data/field/chargedup/<event>.json and the
+        grid tags, store them for the tracker, and write overlay pictures to check.
+
+    .venv/bin/python scripts/chargedup.py score 2023cur_qm4 data/videos/2023cur_qm4.mp4
+        Score one match (about 3 minutes on a Mac mini M4) without the full-field
+        tracker: pieces, who scored them, balancing. Compared with The Blue
+        Alliance when its key is set. The app does this by itself for every 2023
+        match it tracks.
+
+    .venv/bin/python scripts/chargedup.py teams 2023cur
+        Table of every team over the event's analysed matches.
+"""
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import sys
+from pathlib import Path
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+REPLAYS = REPO / "web" / "replays"
+
+
+def calibrate(event: str, video: str) -> None:
+    import cv2
+    from web.chargedup import calibrate as C
+    ev, cals = C.load_event(event), C.solve_event(event, video)
+    for name, cal in cals.items():
+        out = REPO / "web" / "uploads" / f"chargedup_{event}_{name}.jpg"
+        cv2.imwrite(str(out), C.draw(C.empty_field(video, ev["cameras"][name]["crop"]), cal))
+        print(f"{name}: typical error {cal.rms_error:.2f} px, camera at "
+              f"{[round(float(v), 2) for v in C.camera_xyz(cal)]} m -> {out.relative_to(REPO)}")
+    print("stored:", C.install(event, video, cals))
+
+
+def score(match_key: str, video: str) -> None:
+    from web import tba
+    from web.chargedup import job, match
+    official = asyncio.run(tba.get_match(match_key))
+    roster = {a: [str(k)[3:] for k in official["alliances"][a]["team_keys"]] for a in ("red", "blue")}
+    res = match.analyse(match_key, video, roster, official=official)
+    out = REPLAYS / "chargedup" / match_key.split("_")[0] / f"{match_key}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    job.save(res, out)
+    for p in res["pieces"]:
+        print(f"{p['match_s']:6.1f} s  {p['alliance']:4}  {p['team'] or '?':>5}  {p['piece']} "
+              f"{p['row']} {p['column']}  +{p['points']} {p['period']}")
+    for b in res["balance"]:
+        print(f"{b['alliance']} {b['period']}: {b['state']}, on it: {', '.join(b['docked']) or 'nobody'}")
+    o = res["official"]
+    print(f"official: grid spots {o['node_right']}/{o['node_total']}, docked {o['dock_right']}/"
+          f"{o['dock_total']}, level {o['level_right']}/{o['level_total']}  -> {out.relative_to(REPO)}")
+
+
+def teams(event: str) -> None:
+    from web.chargedup import summary
+    e = summary.event(event, REPLAYS)
+    print(f"{'team':>6} {'played':>6} {'pieces':>7} {'points':>7} {'high':>5} {'mid':>5} {'low':>5} "
+          f"{'cycle':>6}  balanced (auto / end)")
+    for r in e["teams"]:
+        print(f"{r['team']:>6} {r['matches']:>6} {r['pieces_per_match']:>7} {r['points_per_match']:>7} "
+              f"{r['high_per_match']:>5} {r['mid_per_match']:>5} {r['low_per_match']:>5} "
+              f"{r['cycle_s'] or '-':>6}  {r['auto_balance']['engaged']} / {r['endgame_balance']['engaged']}")
+    print(json.dumps({"accuracy": e["accuracy"]}))
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    for name, args in (("calibrate", ("event", "video")), ("score", ("match_key", "video")), ("teams", ("event",))):
+        p = sub.add_parser(name)
+        for a in args:
+            p.add_argument(a)
+    a = ap.parse_args(argv)
+    from dotenv import load_dotenv
+    load_dotenv(REPO / ".env")
+    {"calibrate": lambda: calibrate(a.event, a.video), "score": lambda: score(a.match_key, a.video),
+     "teams": lambda: teams(a.event)}[a.cmd]()
+
+
+if __name__ == "__main__":
+    main()

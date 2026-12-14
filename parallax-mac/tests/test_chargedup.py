@@ -1,0 +1,307 @@
+"""2023 CHARGED UP (web/chargedup): geometry, pieces, who scored, balancing. No
+video and no models: synthetic traces and rows, and the stored 2023cur data."""
+import json
+
+import cv2
+import numpy as np
+import pytest
+
+from web.chargedup import balance as B
+from web.chargedup import calibrate as C
+from web.chargedup import field as F
+from web.chargedup import job, match, names, nodes, robots, scorebox, scoring, summary
+from web.field.calibration import CameraCalibration
+from web.field.field_model import FieldModel
+from web.field.season import load_wireframe, season_for_event
+
+
+def camera(at, look, f=1100.0, size=(918, 446)):
+    r, t = C._look_at(at, look)
+    return CameraCalibration(K=np.array([[f, 0, size[0] / 2], [0, f, size[1] / 2], [0, 0, 1.0]]),
+                             D=np.zeros(5), rvec=r.reshape(3, 1), tvec=t.reshape(3, 1), image_size=size,
+                             field_season=C.LAYOUT, mode="pinhole")
+
+
+RIGHT = camera([8.1, 8.25, 0.73], [0.8, 2.5, 0.6])
+
+
+# ------------------------------------------------------------------ field
+def test_the_grid_tags_sit_behind_the_cube_columns():
+    tags = FieldModel.load(C.LAYOUT).tags
+    for al, ids in (("blue", (8, 7, 6)), ("red", (1, 2, 3))):
+        for i, col in zip(ids, F.CUBE_COLUMNS):
+            assert tags[i]["t"][1] == pytest.approx(F.node_y(col), abs=0.01)
+            assert F.from_wall(al, tags[i]["t"][0]) == pytest.approx(1.028, abs=0.01)
+
+
+def test_nodes_take_the_right_pieces():
+    assert F.allowed("T", 0) == ("cone",) and F.allowed("M", 4) == ("cube",)
+    assert F.allowed("B", 4) == ("cone", "cube")
+    assert F.node_xyz("red", "T", 0, "cone")[0] == pytest.approx(F.LENGTH - F.node_xyz("blue", "T", 0, "cone")[0])
+
+
+def test_tba_counts_columns_from_the_left_looking_at_the_grid():
+    assert nodes.tba_column("blue", 0) == 0 and nodes.tba_column("red", 0) == 8
+    assert all(nodes.tba_column("red", nodes.tba_column("red", c)) == c for c in range(9))
+
+
+def test_2023_has_a_wireframe_and_is_recognised():
+    assert season_for_event("2023cur").wireframe == "2023-chargedup"
+    assert set(load_wireframe("2023-chargedup")) == set(F.wireframe())
+    assert job.is_2023("2023cur") and not job.is_2023("2026arc") and not job.is_2023(None)
+
+
+# ------------------------------------------------------------- calibration
+def test_solve_recovers_a_camera_from_tags_and_landmarks():
+    tags = {i: RIGHT.project_checked(F.tag_corners(i, C._tags()[i]["t"]), margin_px=None)[0] for i in (6, 7, 8)}
+    pts = C.tag_points(tags)
+    pts += [(RIGHT.field_to_image(C.landmark_xyz(n)), C.landmark_xyz(n), 1.0)
+            for n in ("pole:blue:T:8", "pole:blue:M:6", "cs:blue:field:near")]
+    start = C._look_at([8.4, 8.0, 0.9], [0.8, 2.4, 0.5])
+    got = C.solve(pts, dict(f=1050, cx=459, cy=223, k1=0, k2=0), start, (918, 446))
+    assert np.linalg.norm(C.camera_xyz(got) - C.camera_xyz(RIGHT)) < 0.05
+
+
+def test_the_stored_event_names_only_known_landmarks():
+    ev = C.load_event("2023cur")
+    assert set(ev["cameras"]) == {"main", "corner_left", "corner_right"}
+    for cam in ev["cameras"].values():
+        for name, *_uv in cam["landmarks"]:
+            assert C.landmark_xyz(name).shape == (3,)
+    with pytest.raises(FileNotFoundError):
+        C.load_event("2023none")
+
+
+def test_a_knocked_camera_splits_the_match():
+    at = lambda dx: {1: np.array([[0, 0], [9, 0], [9, 9], [0, 9.0]]) + [100 + dx, 50],
+                     2: np.array([[0, 0], [9, 0], [9, 9], [0, 9.0]]) + [300 + dx, 60]}
+    still = [at(0), at(.8), {}, at(-.5), at(0)]
+    assert C.split_moves(range(5), still) == [(0, 4)]
+    assert C.split_moves(range(5), [at(0), at(0), at(12), at(0), at(0)]) == [(0, 4)]     # one bad sample
+    assert C.split_moves(range(10), [at(0)] * 4 + [at(25)] * 6) == [(0, 3), (4, 9)]
+
+
+# --------------------------------------------------------------- score box
+def test_the_font_reads_its_own_digits():
+    t = cv2.imread(str(scorebox.DIGITS_PNG), 0)
+    crop = np.full((90, 130, 3), (160, 70, 10), np.uint8)              # a blue panel
+    for k, d in enumerate("147"):
+        g = cv2.resize(t[:, 24 * int(d):24 * (int(d) + 1)], (27, 36)) > 127
+        crop[27:63, 12 + 30 * k:39 + 30 * k][g] = 255
+    assert scorebox.read_score(crop) == 147
+    assert scorebox.read_score(np.full((90, 130, 3), (160, 70, 10), np.uint8)) is None
+
+
+def test_the_match_clock_comes_from_both_countdowns():
+    R = scorebox.Reading
+    rows = [R(t=6.5 + k, clock=15 - k) for k in range(1, 15)] + [R(t=24.5 + k, clock=135 - k) for k in range(130)]
+    assert match.match_clock(rows) == {"start": 6.5, "auto_end": 21.5, "teleop": 24.5, "end": 159.5}
+    assert match.match_clock(rows[:5]) is None
+
+
+# ------------------------------------------------------------------ pieces
+def trace(state, piece="cone", hz=5):
+    """``state``: one character per second: . empty, # hidden, X filled."""
+    s = np.repeat(list(state), hz)
+    return nodes.Trace("blue", "T", 0, piece, np.arange(len(s)) / hz, np.where(s == "X", 0.9, 0.0),
+                       np.where(s == ".", 1.0, 0.1))
+
+
+def test_a_piece_is_dated_between_the_last_empty_and_first_filled_look():
+    f = nodes.find_fill(trace("......##XXXXXX"))
+    assert f.t_empty == pytest.approx(5.8) and f.t_filled == pytest.approx(8.0)
+    assert f.t_empty <= f.t <= f.t_filled and f.sure == 1.0
+
+
+def test_a_robot_carrying_a_piece_past_is_not_a_score():
+    assert nodes.find_fill(trace("...X...........")) is None
+    f = nodes.find_fill(trace("..X......XXXXXX"))
+    assert f.t_filled == pytest.approx(9.0)
+
+
+def test_a_node_takes_the_piece_that_was_seen_longer():
+    a, b = trace("....XXXXXXXXXX", "cube"), trace("....XXX.......", "cone")
+    a.row = b.row = "B"
+    assert [f.piece for f in nodes.fills([a, b])] == ["cube"]
+
+
+def test_a_floor_node_needs_a_longer_look():
+    a = trace("........XXXX##", "cube")
+    assert nodes.find_fill(a) is not None
+    a.row = "B"
+    assert nodes.find_fill(a) is None
+
+
+def test_colour_behind_the_grid_is_not_a_piece():
+    share = np.zeros((100, 2))
+    share[:, 0] = 0.9                                   # a purple screen, there all match
+    share[60:, 1] = 0.8                                 # a cube, set down later
+    best = nodes._best_rest(share, 5)
+    assert best[:60].max() == 0 and best[60:].min() == 0.8
+
+
+def test_cubes_are_looked_for_all_over_their_shelf():
+    assert len(nodes.patches(RIGHT, "blue", "M", 4, "cube")) == 12
+    assert len(nodes.patches(RIGHT, "blue", "T", 3, "cone")) == 1
+
+
+def test_links_use_each_node_once():
+    row = lambda r, cs: {(r, c) for c in cs}
+    assert scoring.links(row("T", range(9))) == 3
+    assert scoring.links(row("T", (0, 1, 2, 3, 4)) | row("M", (4, 5, 6))) == 2
+
+
+# ----------------------------------------------------------------- robots
+def box_at(cal, x, y, z, wide=0.85, tall=robots.BUMPER_LOOK_M):
+    """A bumper box as the detector would draw it for a robot centred at x, y."""
+    c = C.camera_xyz(cal)
+    d = np.array([x - c[0], y - c[1]])
+    face = np.array([x, y]) - d / np.linalg.norm(d) * robots.HALF_ROBOT
+    u, v = cal.field_to_image((face[0], face[1], z))
+    k = cal.K[0, 0] / np.linalg.norm([face[0] - c[0], face[1] - c[1], z - c[2]])
+    return (u - wide * k / 2, v - tall * k / 2, u + wide * k / 2, v + tall * k / 2)
+
+
+@pytest.mark.parametrize("x,y,up", [(1.85, 2.2, False), (1.85, 4.4, False), (3.9, 2.8, True), (3.6, 1.9, True),
+                                    (2.35, 3.9, False)])
+def test_robots_are_placed_on_the_carpet_or_the_platform(x, y, up):
+    z = robots.BUMPER_Z + (F.CS_TOP_Z if up else 0.0)
+    xy, on = robots.locate(RIGHT, box_at(RIGHT, x, y, z))
+    assert on is up
+    assert np.hypot(xy[0] - x, xy[1] - y) < 0.35
+
+
+def test_repeats_of_a_bumper_merge_but_neighbours_do_not():
+    got = robots.merge([((0, 0, 100, 30), "red", .5), ((5, 2, 60, 28), "red", .9), ((90, 0, 190, 30), "red", .8),
+                        ((5, 2, 60, 28), "blue", .7)])
+    assert sorted((b[0][0], b[1], b[2]) for b in got) == [(0, "red", .9), (5, "blue", .7), (90, "red", .8)]
+
+
+def seen(t, xy, probs, al="blue", up=False):
+    return robots.Seen(t, nodes.VIEW[al], al, xy, (0, 0, 80, 25), 0.9, probs, on_platform=up)
+
+
+SURE = {"1": 0.97, "2": 0.02, "3": 0.01}
+
+
+def test_the_robot_in_front_of_the_node_scored():
+    fill = nodes.Fill("blue", "T", 0, "cone", 10.0, 9.4, 10.2, 50, 1.0)
+    here = [seen(t, (1.8, F.node_y(0) + .1), SURE) for t in np.arange(8.6, 10.4, .2)]
+    there = [seen(t, (1.8, F.node_y(6)), {"1": .01, "2": .98, "3": .01}) for t in np.arange(8.6, 10.4, .2)]
+    tracks = scoring.link(here + there)
+    assert len(tracks) == 2
+    team, share, _ev, n = scoring.who(fill, tracks)
+    assert team == "1" and share > 0.9 and n >= 5
+
+
+def test_nobody_is_named_when_no_robot_was_there():
+    fill = nodes.Fill("blue", "T", 0, "cone", 10.0, 9.4, 10.2, 50, 1.0)
+    assert scoring.who(fill, scoring.link([seen(10, (7.0, 4.0), SURE)]))[0] is None
+    # the main tracker stands in
+    assert scoring.who(fill, [], [(9.9, "3", (1.8, F.node_y(0)))])[0] == "3"
+
+
+def test_two_clearly_different_numbers_never_join():
+    a = [seen(t, (1.8, 2.0), SURE) for t in (1, 1.2, 1.4)]
+    b = [seen(t, (1.8, 2.1), {"1": .01, "2": .98, "3": .01}) for t in (1.6, 1.8)]
+    assert len(scoring.link(a + b)) == 2
+
+
+# ---------------------------------------------------------------- balance
+def station(share):
+    t = np.arange(0, 20, .2)
+    return B.Station("blue", t, np.full(len(t), share))
+
+
+@pytest.mark.parametrize("share,state", [(0.8, "level"), (0.0, "tilted"), (0.09, "unclear")])
+def test_level_and_tilted(share, state):
+    assert station(share).state(10, 12)[0] == state
+
+
+def test_balance_points_and_who_is_on():
+    up = [seen(t, (3.9, 2.8), SURE, up=True) for t in np.arange(10, 14, .2)]
+    down = [seen(t, (1.8, 4.4), {"1": .01, "2": .98, "3": .01}) for t in np.arange(10, 14, .2)]
+    b = B.assess(station(0.8), "endgame", 10.0, scoring.link(up + down)).public()
+    assert b["docked"] == ["1"] and b["engaged"] and b["points"] == 10
+    tipped = B.assess(station(0.0), "endgame", 10.0, scoring.link(up)).public()
+    assert not tipped["engaged"] and tipped["points"] == 6
+
+
+def close(cam, wall, y, probs, n=5, u=100, up=True):
+    return [robots.Seen(160 + .7 * k, cam, "blue", (wall, y), (u, 50, u + 60, 80), .8, probs, on_platform=up)
+            for k in range(n)]
+
+
+TWO = {"1": 0.02, "2": 0.96, "3": 0.02}
+DIM = {"1": 0.34, "2": 0.33, "3": 0.33}
+
+
+def test_the_main_camera_tells_on_from_beside():
+    rows = close("main", 3.7, 2.6, SURE) + close("main", 2.1, 4.0, TWO, u=300)
+    assert B.from_close_ups(rows, "blue", ["1", "2", "3"], 159.5, 164.5) == {"1": True, "2": False}
+
+
+def test_a_robot_missing_from_the_field_is_hidden_on_the_platform():
+    rows = close("main", 3.7, 2.6, SURE) + close("main", 2.1, 4.0, TWO, u=300) + close("wide", 2.1, 4.0, TWO, u=300)
+    b = B.assess(station(0.8), "endgame", 159.5, [], close=rows, teams=["1", "2", "3"])
+    assert b.docked == ["1", "3"] and b.hidden == ["3"]
+    # seen somewhere else, number or not: nobody is hidden
+    rows += close("wide", 9.0, 5.0, DIM, u=700)
+    assert B.assess(station(0.8), "endgame", 159.5, [], close=rows, teams=["1", "2", "3"]).docked == ["1"]
+
+
+# --------------------------------------------------- names, results, event
+def test_corner_names_go_only_to_unnamed_robots_at_the_same_spot():
+    tracks = scoring.link([seen(t, (1.8, 2.0), SURE) for t in np.arange(0, 3, .2)])
+    frames = [{"frame_num": k * 10, "robots": [{"slot": "B1", "field_pos": [1.9, 2.2], "team_number": None},
+                                               {"slot": "B2", "field_pos": [6.0, 6.0], "team_number": None},
+                                               {"slot": "R1", "field_pos": [1.9, 2.2], "team_number": "9"}]}
+              for k in range(8)]
+    got = names.fill(frames, 30.0, tracks)
+    assert got["named_frames"] == 8 and got["compared"] == 0
+    assert [r["team_number"] for r in frames[3]["robots"]] == ["1", None, "9"]
+
+
+def result():
+    fill = lambda row, col, piece, t: nodes.Fill("blue", row, col, piece, t, t - .4, t + .2, 60, 1.0)
+    rows = [seen(t, (1.8, F.node_y(c)), SURE) for c, t0 in ((0, 8), (4, 40), (2, 60)) for t in np.arange(t0 - 1.5, t0 + .4, .2)]
+    rows += [seen(t, (3.9, 2.8), SURE, up=True) for t in np.arange(159, 164, .2)]
+    t = np.arange(0, 170, .2)
+    obs = {"match_key": "2023tst_qm1", "roster": {"red": ["7", "8", "9"], "blue": ["1", "2", "3"]},
+           "clock": {"start": 6.5, "auto_end": 21.5, "teleop": 24.5, "end": 159.5},
+           "fills": [fill("T", 0, "cone", 8.0), fill("M", 4, "cube", 40.0), fill("B", 2, "cone", 60.0)],
+           "stations": {a: B.Station(a, t, np.full(len(t), .8)) for a in ("red", "blue")},
+           "tracks": scoring.link(rows), "grid_tags": {}, "corner_pictures": len(rows), "score_box": {},
+           "seconds": 1.0}
+    return match.conclude(obs)
+
+
+def test_a_match_adds_up_per_team(tmp_path):
+    res = result()
+    t = res["teams"]["1"]
+    assert (t["pieces"], t["auto"], t["points"]) == (3, 1, 6 + 3 + 2)
+    assert t["endgame_balance"] == "engaged" and t["cycle_s"] == 20.0
+    job.save(res, tmp_path / job.FILE)
+    assert job.load(tmp_path) == json.loads(json.dumps(res, default=float))
+
+
+def test_compare_counts_every_node_and_robot():
+    res = result()
+    empty = lambda: {r: ["None"] * 9 for r in "BMT"}
+    final = empty()
+    final["T"][0], final["M"][4], final["B"][3] = "Cone", "Cube", "Cube"     # low: one column off
+    side = lambda grid, dock: {"autoCommunity": empty(), "teleopCommunity": grid, "links": [],
+                               "endGameBridgeState": "Level", "autoBridgeState": "NotLevel",
+                               **{f"endGameChargeStationRobot{i}": d for i, d in enumerate(dock, 1)}}
+    off = {"score_breakdown": {"blue": side(final, ("Docked", "None", "None")), "red": side(empty(), ("None",) * 3)},
+           "alliances": {"blue": {"team_keys": ["frc1", "frc2", "frc3"]}, "red": {"team_keys": ["frc7", "frc8", "frc9"]}}}
+    c = match.compare(res, off)
+    assert (c["node_right"], c["node_total"]) == (52, 54)
+    assert (c["dock_right"], c["dock_total"]) == (12, 12) and (c["level_right"], c["level_total"]) == (1, 1)
+
+
+def test_event_table_ranks_by_points():
+    res = result()
+    rows = summary.teams([res, res])
+    assert rows[0]["team"] == "1" and rows[0]["matches"] == 2 and rows[0]["points_per_match"] == 11
+    assert rows[0]["spots"][0][0] == 2 and rows[0]["endgame_balance"]["engaged"] == 2

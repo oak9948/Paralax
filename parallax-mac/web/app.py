@@ -10297,6 +10297,36 @@ class InferenceJob:
                       f"written {stats['anchors_written']} + {stats['elim_anchors_written']} elim"
                       + (f"; fetch error: {fetch_error}" if fetch_error else ""))
 
+    async def _observe_chargedup(self, status, rec, summary: dict):
+        """2023 events (web/chargedup): what the video shows of scoring and
+        balancing, and the corner views' team names for robots the tracker left
+        unnamed. None for other events, stopped jobs and on any failure."""
+        from web.chargedup import job as chargedup_job, names
+        if status != "complete" or not self.match_key or not chargedup_job.is_2023(self.event_key):
+            return None
+        try:
+            red = list(getattr(self, "match_red_teams", []) or [])
+            blue = list(getattr(self, "match_blue_teams", []) or [])
+            obs = await asyncio.to_thread(
+                chargedup_job.prepare, self.match_key, str(self.video_path), red, blue)
+            named = names.fill(rec.frames, float(self.video_fps), obs["tracks"])
+            summary["chargedup"] = {"names": named, "seconds": round(obs["seconds"], 1)}
+            print(f"[chargedup] corner views named {named['named_frames']} more robot-frames; "
+                  f"agree with the tracker on {named['agree']}/{named['compared']}")
+            return obs
+        except Exception as e:
+            print(f"[chargedup] skipped: {type(e).__name__}: {e}")
+            summary["chargedup"] = {"error": f"{type(e).__name__}: {e}"}
+            return None
+
+    async def _official_match(self):
+        """The Blue Alliance's record of this match, to compare with; None offline."""
+        try:
+            from web import tba
+            return await tba.get_match(self.match_key)
+        except Exception:
+            return None
+
     def _apply_label_fill(self, rec, summary: dict) -> None:
         """label_fill knob: the final naming pass (web/field/label_fill.py)
         over the finished replay's labels, after window labels. Runs only for
@@ -11048,8 +11078,13 @@ class InferenceJob:
                 "type": "status", "status": "processing",
                 "message": "Scanning match clock…", "progress": 0.0,
             })
-            clock_samples = await asyncio.to_thread(self._scan_match_clock)
             clock_season = field_season_mod.season_for_event(self.event_key)
+            if clock_season.year == 2023:      # its clock is in the score box
+                from web.chargedup import job as chargedup_job
+                clock_samples = await asyncio.to_thread(
+                    chargedup_job.clock_samples, self.video_path, self.video_fps)
+            else:
+                clock_samples = await asyncio.to_thread(self._scan_match_clock)
             (
                 self.processing_ranges,
                 self.match_periods,
@@ -13772,6 +13807,9 @@ class InferenceJob:
                         self._apply_label_fill(rec, summary)
                     except Exception as e:
                         print(f"[label-fill] skipped: {e}")
+                    # 2023 events: pieces, balancing and robots from the corner
+                    # views, which also name robots the main view cannot read.
+                    chargedup_obs = await self._observe_chargedup(status, rec, summary)
                     # announcer knob: after window labels (which has usually
                     # started the local judge already); never raises, a failure
                     # is a degradation warning that rides with the replay.
@@ -13825,6 +13863,15 @@ class InferenceJob:
                         **self._replay_row_render_fields(),
                     })
                     print(f"[replay] saved replay {self.job_id}: {artifacts['frame_count']} frames, status={status}")
+                    if chargedup_obs is not None:
+                        try:
+                            from web.chargedup import job as chargedup_job
+                            await asyncio.to_thread(
+                                chargedup_job.finish, chargedup_obs, rec.frames,
+                                float(self.video_fps), REPLAYS_DIR / self.job_id,
+                                await self._official_match())
+                        except Exception as e:
+                            print(f"[chargedup] not scored: {type(e).__name__}: {e}")
                     # robot_height_sidecar: needs the closed draw log (rec.finalize);
                     # off the event loop, swallows its own errors.
                     try:
@@ -14198,6 +14245,20 @@ async def index():
 @app.get("/calibrate")
 async def calibrate_page():
     return FileResponse(STATIC_DIR / "calibrate.html")
+
+
+@app.get("/chargedup")
+async def serve_chargedup():
+    """2023 CHARGED UP: scoring and balancing, per match and per team."""
+    return FileResponse(STATIC_DIR / "chargedup.html")
+
+
+@app.get("/api/chargedup/{event_key}")
+async def get_chargedup(event_key: str):
+    """Every analysed match of a 2023 event (newest replay of each) and the
+    per-team totals (web/chargedup/summary.py)."""
+    from web.chargedup import summary as chargedup_summary
+    return await asyncio.to_thread(chargedup_summary.event, event_key, REPLAYS_DIR)
 
 
 @app.get("/scouting")

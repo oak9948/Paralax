@@ -35,6 +35,19 @@ Modified 2026-12-12 so the app runs on Apple Silicon (MPS). CUDA machines behave
   read in full, from what the robot looks like plus the part of its number the reader can see. Local, no token. On
   by default; `WINDOW_LABELS_LOOKS=0` turns it off. Tests: `tests/field/test_window_looks.py`.
 
+## 2023 CHARGED UP
+
+New, used for events whose key starts with `2023` ([guide](docs/CHARGED-UP-2023.md)); 2026 events are unaffected:
+
+- `web/chargedup/`: field geometry, camera calibration, score box reader, scoring spots, corner-view robots, who scored,
+  balancing, team names, event table.
+- `scripts/chargedup.py`: the same from the command line. `web/static/chargedup.html`: results page at `/chargedup`.
+- `data/field/chargedup/`: Curie's camera landmarks and the score box digits. `data/field/wireframes/2023-chargedup.json`:
+  the field drawing.
+- `web/app.py`: reads the 2023 clock, runs the analysis after tracking, serves the page. `web/field/season.py`,
+  `web/hud_draw.py`: the 2023 drawing and its colors.
+- `tests/test_chargedup.py`.
+
 ## Testing
 
 On Linux (CPU only, no GPU): the whole test suite was run before and after. Results were identical apart from the new tests
