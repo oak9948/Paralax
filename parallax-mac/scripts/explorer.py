@@ -26,8 +26,8 @@ REPLAYS = REPO / "web" / "replays"
 DB = REPO / "frc_scorer.db"
 PIC, COLS = (288, 180), 6             # one picture, pictures per row of a match's sheet
 PATH_HZ = 2.0
-# Matches scored only after the 2023 rules were final: the fair sample.
-UNTOUCHED = {"2023cur": ("qm20", "qm45", "qm86", "qm110")}
+# Matches used to find and fix mistakes: every other one is the fair sample.
+TUNED = {"2023cur": {f"qm{n}" for n in (1, 4, 14, 33, 42, 54, 56, 63, 71, 81, 95, 98, 108, 118, 123)}}
 
 
 def rows(sql: str, *args) -> list:
@@ -203,7 +203,7 @@ def event_2023(event: str, tba_matches: dict, with_pictures: bool) -> dict:
         pic = OUT / f"{m['key']}.webp"
         m["pics"] = pictures(event, m) if with_pictures else pic.is_file()
         print(f"  {m['key']}: {len(m['pieces'])} pieces{', pictures' if m['pics'] else ''}", flush=True)
-    return {"matches": out, "teams": summary.teams(got), "untouched": list(UNTOUCHED.get(event, ()))}
+    return {"matches": out, "teams": summary.teams(got), "untouched": [f"qm{m['n']}" for m in out if f"qm{m['n']}" not in TUNED.get(event, ())]}
 
 
 def event_2026(event: str, tba_matches: dict) -> dict:
