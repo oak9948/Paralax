@@ -7,13 +7,14 @@ charge stations at the end of auto and of the match, and a summary per team.
 the result, never used to make it."""
 from __future__ import annotations
 
+import copy
 import time
 from collections import defaultdict
 from typing import Optional
 
 import numpy as np
 
-from web.chargedup import balance, calibrate, nodes, robots, scorebox, scoring
+from web.chargedup import balance, calibrate, deduce, nodes, robots, scorebox, scoring
 from web.chargedup import field as F
 
 AUTO_S, TELEOP_S = 15.0, 135.0
@@ -113,6 +114,8 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
     """The match's result (JSON-ready). ``rows``: tracker_rows() of the main
     tracker, which also sees the robots the corner views miss."""
     clock, tracks, roster, rows = obs["clock"], obs["tracks"], obs["roster"], rows or []
+    tracks = copy.deepcopy(tracks)           # obs stays as it was seen
+    deduced = deduce.name_tracks(tracks, rows, roster)
     pieces = scoring.score_pieces(obs["fills"], tracks, clock["start"], clock["teleop"], rows, roster)
     rows = [r for r in rows if not r[1].startswith(scoring.UNNAMED)]
     balances = [balance.assess(obs["stations"][al], period, clock[k], tracks, rows,
@@ -123,7 +126,7 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
            "left_community": mobility(tracks, rows, roster, clock),
            "links": {al: links_of(pieces, al) for al in ("red", "blue")},
            "score_box": obs["score_box"], "grid_tags": obs["grid_tags"],
-           "corner_pictures": obs["corner_pictures"], "tracker_used": bool(rows),
+           "corner_pictures": obs["corner_pictures"], "tracker_used": bool(rows), "deduced_robots": deduced,
            "seconds": round(obs["seconds"], 1)}
     out["teams"] = per_team(out)
     if official:

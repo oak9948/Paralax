@@ -10314,7 +10314,7 @@ class InferenceJob:
         """2023 events (web/chargedup): what the video shows of scoring and
         balancing, and the corner views' team names for robots the tracker left
         unnamed. None for other events, stopped jobs and on any failure."""
-        from web.chargedup import job as chargedup_job, names
+        from web.chargedup import deduce, job as chargedup_job, names
         if status != "complete" or not self.match_key or not chargedup_job.is_2023(self.event_key):
             return None
         try:
@@ -10323,6 +10323,8 @@ class InferenceJob:
             obs = await asyncio.to_thread(
                 chargedup_job.prepare, self.match_key, str(self.video_path), red, blue)
             named = names.fill(rec.frames, float(self.video_fps), obs["tracks"])
+            named["deduced_frames"] = deduce.name_frames(
+                rec.frames, float(self.video_fps), chargedup_job.roster(red, blue))
             summary["chargedup"] = {"names": named, "seconds": round(obs["seconds"], 1)}
             print(f"[chargedup] corner views named {named['named_frames']} more robot-frames; "
                   f"agree with the tracker on {named['agree']}/{named['compared']}")

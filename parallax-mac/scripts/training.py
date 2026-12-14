@@ -53,6 +53,20 @@ def questions(res: dict) -> list:
     return q
 
 
+def floor_line(pic, name: int, p: tuple, marks: list, origin: tuple, scale: float) -> None:
+    """A number on the open carpet, and a line from it to its floor spot."""
+    import cv2
+    order = [n for n, _m in sorted(marks, key=lambda m: m[1][0])]
+    below = max(m[1][1] - origin[1] for m in marks) * scale
+    at = (int(28 + order.index(name) * (W - 56) / (len(order) - 1)), int(min(H - 14, below + 62)))
+    for col, th in (((0, 0, 0), 4), ((90, 255, 255), 2)):
+        cv2.line(pic, (at[0], at[1] - 13), p, col, th, cv2.LINE_AA)
+    cv2.circle(pic, p, 4, (0, 0, 0), -1, cv2.LINE_AA)
+    cv2.circle(pic, p, 3, (90, 255, 255), -1, cv2.LINE_AA)
+    cv2.circle(pic, at, 13, (0, 0, 0), -1, cv2.LINE_AA)
+    cv2.putText(pic, str(name), (at[0] - 6, at[1] + 6), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (90, 255, 255), 2, cv2.LINE_AA)
+
+
 def cut(res: dict, qs: list, video: Path) -> None:
     import cv2
     import numpy as np
@@ -98,8 +112,7 @@ def cut(res: dict, qs: list, video: Path) -> None:
                 if name is None:
                     cv2.circle(pic, p, 26 if q["kind"] == "who" else 46, (40, 220, 60), 2, cv2.LINE_AA)
                 else:
-                    for col, th in (((0, 0, 0), 5), ((255, 255, 255), 2)):
-                        cv2.putText(pic, str(name), (p[0] - 7, p[1] + 26), cv2.FONT_HERSHEY_SIMPLEX, 0.65, col, th, cv2.LINE_AA)
+                    floor_line(pic, name, p, marks, (x0, y0), W / cw)
             sheet.append(pic)
         sheets.append(np.vstack(sheet))
     if sheets:
@@ -108,10 +121,17 @@ def cut(res: dict, qs: list, video: Path) -> None:
 
 
 def main() -> None:
-    event, limit = sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 999
+    event, limit = sys.argv[1], int(sys.argv[2]) if sys.argv[2:] and sys.argv[2].isdigit() else 999
     OUT.mkdir(parents=True, exist_ok=True)
     f = OUT / "questions.json"
     data = json.loads(f.read_text()) if f.is_file() else {"size": [W, H, FRAMES], "questions": []}
+    if "--recut" in sys.argv:                # the same questions, drawn again
+        for n in sorted({q["match"] for q in data["questions"]}):
+            res = json.loads((REPO / "web" / "replays" / "chargedup" / event / f"{event}_qm{n}.json").read_text())
+            cut(res, [q for q in data["questions"] if q["match"] == n], REPO / "data" / "videos" / f"{event}_qm{n}.mp4")
+            f.write_text(json.dumps(data, separators=(",", ":")))
+            print("recut", n, flush=True)
+        return
     have = {q["match"] for q in data["questions"]}
     from web.chargedup import summary
     for res in summary.results(event, REPO / "web" / "replays"):

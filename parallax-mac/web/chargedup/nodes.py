@@ -184,6 +184,7 @@ def watch_segments(video, segments: dict, crops: dict, t0: float, t1: float, hz:
 # ------------------------------------------------------------------- fills
 FILLED = {"cone": 0.45, "cube": 0.45}    # share of the patch in the piece's colour
 EMPTY_LOOK = 0.60
+FLOOR_SURE = 0.80                        # of the later looks that must agree, floor only
 MIN_FILLED_S = {"T": 2.0, "M": 2.0, "B": 7.0}   # time a piece must be seen on the node; on
 #                                          the floor robots, shadows and loose pieces pass by
 
@@ -249,6 +250,8 @@ def fills(traces: list, start: Optional[float] = None) -> list:
     for tr in traces:
         f = find_fill(tr, start)
         key = (tr.alliance, tr.row, tr.col)
+        if f and tr.row == "B" and f.sure < FLOOR_SURE:      # on and off: a loose piece or a robot
+            continue
         if f and (key not in best or f.seen_s * f.sure > best[key].seen_s * best[key].sure):
             best[key] = f
     return sorted(best.values(), key=lambda f: f.t)
