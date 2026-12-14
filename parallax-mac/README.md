@@ -13,6 +13,10 @@ training.
 > [docs/MAC.md](docs/MAC.md) (setup: `scripts/mac/install.sh`) and
 > [MAC-CHANGES.md](MAC-CHANGES.md) for what changed from 2102's original.
 
+> **2023 CHARGED UP events** work too: robot tracking, every cone and cube with
+> the robot that scored it, and charge station balancing. See
+> [docs/CHARGED-UP-2023.md](docs/CHARGED-UP-2023.md).
+
 Built by FRC Team 2102 (Team Paradox) during the 2026 REBUILT season. It's a
 work in progress: detection, location and identity work well; per-robot
 scoring doesn't exist yet.

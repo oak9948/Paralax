@@ -14,6 +14,43 @@ def is_2023(event_key) -> bool:
     return bool(event_key) and season_for_event(event_key).year == 2023
 
 
+def set_config(config) -> None:
+    """Turn off the checks that look for 2026 tags and would drop the corner views."""
+    for knob in ("corner_per_match_calib", "corner_drop_on_fail", "calib_auto_on_move"):
+        setattr(config, knob, False)
+
+
+def corner_poses(event_key: str, video, views: dict, t0: float, t1: float) -> dict:
+    """{camera: (calibration, grid tags used)} for the tracker. ``views``: {camera:
+    (crop, calibration)}. A camera knocked during the match gets the pose it had
+    longest; the scoring analysis follows every move itself."""
+    from web.chargedup import calibrate
+    out = {}
+    for cam, (crop, cal) in views.items():
+        if cal is None:
+            continue
+        try:
+            seg = max(calibrate.follow(video, crop, cal, t0, t1), key=lambda s: s.t1 - s.t0)
+        except Exception as e:
+            print(f"[chargedup] {cam}: kept its stored calibration ({type(e).__name__}: {e})")
+            continue
+        print(f"[chargedup] {cam}: re-posed on {seg.tags} grid tags")
+        out[cam] = (seg.cal, seg.tags)
+    return out
+
+
+def calibration_note(event_key: str) -> str:
+    from web.chargedup import calibrate
+    from web.field import store
+    done = all(any((v.get("source") or {}).get("method") == "chargedup"
+                   for v in store.load_versions(event_key, c)) for c in ("main", "corner_left", "corner_right"))
+    if done:
+        return "2023 calibration stored"
+    if calibrate.event_file(event_key).is_file():
+        return f"run scripts/chargedup.py calibrate {event_key} <match video>"
+    return f"not set up yet: add {calibrate.event_file(event_key).name} (docs/CHARGED-UP-2023.md)"
+
+
 def clock_samples(video, fps: float) -> list:
     """[(frame, seconds on the clock)] from the 2023 score box, the format of the
     app's own clock scan (which looks where the 2026 clock is)."""

@@ -37,6 +37,8 @@
   th button:focus-visible { outline:2px solid var(--ring); }
   tr.pick td { background:var(--accent); }
   td button { all:unset; cursor:pointer; font-weight:600; }
+  @media (max-width:600px) { .wrap { padding:.75rem; } .panel { padding:.6rem; } .grid { grid-template-columns:2.1rem repeat(9,minmax(0,1fr)); gap:2px; }
+    .grid span { font-size:.72rem; } .node { font-size:.6rem; } .node b { font-size:.66rem; letter-spacing:-.04em; } }
   ul.bal { list-style:none; margin:.7rem 0 0; padding:0; display:grid; gap:.3rem; font-size:.9rem; }
 </style>
 </head>

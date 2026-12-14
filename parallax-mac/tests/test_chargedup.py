@@ -305,3 +305,15 @@ def test_event_table_ranks_by_points():
     rows = summary.teams([res, res])
     assert rows[0]["team"] == "1" and rows[0]["matches"] == 2 and rows[0]["points_per_match"] == 11
     assert rows[0]["spots"][0][0] == 2 and rows[0]["endgame_balance"]["engaged"] == 2
+
+
+def test_2023_jobs_keep_their_corner_views():
+    from web.job_config import JobConfig
+    cfg = JobConfig()
+    assert cfg.corner_per_match_calib and cfg.corner_drop_on_fail
+    job.set_config(cfg)
+    assert not (cfg.corner_per_match_calib or cfg.corner_drop_on_fail or cfg.calib_auto_on_move)
+
+
+def test_an_event_that_is_not_set_up_says_so():
+    assert "2023none.json" in job.calibration_note("2023none")

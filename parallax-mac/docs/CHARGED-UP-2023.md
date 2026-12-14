@@ -11,14 +11,24 @@ See it at `http://localhost:8004/chargedup`. 2026 events work exactly as before.
 
 ## Accuracy
 
-Measured on the 2023 Curie Division by comparing with The Blue Alliance's official record, which is never used to make
-the result. The rules were set on the first rows; the others were not looked at before they were scored.
+Measured on 18 quals of the 2023 Curie Division (all ten of 5940's, and eight picked at random) without the full-field
+tracker, by comparing with The Blue Alliance's official record. The record is never used to make the result.
 
-@@TABLE@@
+| | 4 matches scored after the rules were final | All 18 |
+|---|---|---|
+| High and mid spots: right piece, or right that it is empty | 141 / 144 (98%) | 643 / 648 (99%) |
+| Floor spots | 60 / 72 (83%) | 282 / 324 (87%) |
+| Charge station level or not | 14 / 14 | 67 / 68 |
+| Each robot docked or not | 43 / 48 (90%) | 201 / 216 (93%) |
+| Scored pieces that got a team | 137 / 154 (89%) | 641 / 699 (92%) |
+
+The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
 Who scored a piece is in no official record. Checked by eye, without seeing the answer, on 24 random pieces from two
-matches the rules were not set on: 21 of the 22 that could be judged were right. The miss was a robot reaching
-diagonally past a partner parked in front of the spot.
+matches (qm33, qm42): 21 of the 22 that could be judged were right. The miss was a robot reaching diagonally past a
+partner parked in front of the spot.
+
+On qm4, where the main tracker and the corner views both named a robot, they agreed 612 of 636 times (96%).
 
 ## How it works
 
@@ -48,10 +58,11 @@ The app does all of it when it tracks a 2023 match. From the command line:
 .venv/bin/python scripts/chargedup.py teams 2023cur
 ```
 
-`score` skips the full-field tracker and takes about 3 minutes a match on a Mac mini M4. Full tracking takes 20 to 35.
+`score` skips the full-field tracker and takes about 3 minutes a match on a Mac mini M4. Run one match at a time: two
+jobs at once run a 16 GB Mac out of memory and fill its disk with swap.
 
-Settings that suit 2023 events, for the job's config: `corner_per_match_calib`, `corner_drop_on_fail` and
-`calib_auto_on_move` off. They look for 2026 tags; this package does its own per-match corner calibration.
+The app switches off its own per-match camera checks for 2023 events (they look for 2026 tags) and re-poses the corner
+cameras on the grid tags instead.
 
 ## Another 2023 event
 
@@ -70,6 +81,7 @@ full-field camera only the robots are tracked.
 ## Limits
 
 - Only Curie has been set up and tested.
+- Floor pieces next to a spot, or tipped cones the referees did or did not count, cause most of the differences.
 - Floor spots are the weakest: cones tip over, and the barrier and docked robots hide them.
 - A robot hidden behind its partners on a charge station is worked out, not seen: it is counted when every other robot
   of the alliance is accounted for.

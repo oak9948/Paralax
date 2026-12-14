@@ -9399,6 +9399,19 @@ class InferenceJob:
         (segmentation already answered that question)."""
         self._corner_calib_outcomes = dict(getattr(self, "_segment_corner_outcomes", None) or {})
         cfg = getattr(self, "config", None)
+        from web.chargedup import job as chargedup_job
+        if self.views and chargedup_job.is_2023(self.event_key) and self.processing_ranges:
+            # 2023: the grid tags re-pose each corner camera for this match
+            fps = float(self.video_fps or 30.0)
+            cals = chargedup_job.corner_poses(
+                self.event_key, str(self.video_path),
+                {v.name: (tuple(v.crop), v.calibration) for v in self.views if not _is_main_cam(v)},
+                self.processing_ranges[0][0] / fps, self.processing_ranges[-1][1] / fps)
+            for v in self.views:
+                if v.name in cals:
+                    v.calibration, tags = cals[v.name]
+                    self._corner_calib_outcomes[v.name] = {"status": "chargedup", "tags": tags}
+            return self._corner_calib_outcomes
         if (not getattr(cfg, "corner_per_match_calib", False) or not self.match_key
                 or not self.event_key or not self.processing_ranges
                 or self.field_model is None):
@@ -10963,6 +10976,9 @@ class InferenceJob:
         """Main video processing pipeline"""
         cap = None
         # A/B provenance: knobs differing from code defaults (env or per-job).
+        from web.chargedup import job as chargedup_job
+        if chargedup_job.is_2023(self.event_key):
+            chargedup_job.set_config(self.config)
         _nd = self.config.non_defaults()
         print(f"  [config] {_nd if _nd else 'all defaults'}")
         # Point the read path + phase-exclusive lifecycle at this job's selected
@@ -15616,6 +15632,10 @@ async def _run_auto_calibrate(event: str, matches: list, cameras=None,
     """Auto-calibrate every (or the given) layout camera of ``event`` sequentially.
     Skips cameras whose record is ready/verified/confirmed unless ``force``. One
     camera failing never stops the others; every failure lands in its record."""
+    from web.chargedup import job as chargedup_job
+    if chargedup_job.is_2023(event):     # its tags need another decoder: web/chargedup/calibrate.py
+        print(f"[auto-calib] {event}: {chargedup_job.calibration_note(event)}")
+        return
     layout = _auto_calib_layout(event)
     # Every camera the default OR the event layout knows: one the event's broadcast
     # turns out not to have still gets a (failed) record saying so.
