@@ -28,7 +28,13 @@ Who scored a piece is in no official record. Checked by eye, without seeing the 
 matches (qm33, qm42): 21 of the 22 that could be judged were right. The miss was a robot reaching diagonally past a
 partner parked in front of the spot.
 
-On qm4, where the main tracker and the corner views both named a robot, they agreed 612 of 636 times (96%).
+Full-field tracking was run on three of them:
+
+| | Robot time followed | Of that, with a team | Where the main and corner cameras both named a robot, they agreed |
+|---|---|---|---|
+| qm4 (first try, before corner names) | 82% | 73% | 612 / 636 |
+| qm20 | 84% | 72% | 272 / 306 |
+| qm123 (corner cameras re-posed for the match) | 89% | 87% | 623 / 646 |
 
 ## How it works
 
@@ -58,8 +64,8 @@ The app does all of it when it tracks a 2023 match. From the command line:
 .venv/bin/python scripts/chargedup.py teams 2023cur
 ```
 
-`score` skips the full-field tracker and takes about 3 minutes a match on a Mac mini M4. Run one match at a time: two
-jobs at once run a 16 GB Mac out of memory and fill its disk with swap.
+On a Mac mini M4, `score` (no full-field tracker) takes about 3 minutes a match and the app 23 to 28. Close other apps,
+and run one match at a time: two jobs at once run a 16 GB Mac out of memory and fill its disk with swap.
 
 The app switches off its own per-match camera checks for 2023 events (they look for 2026 tags) and re-poses the corner
 cameras on the grid tags instead.

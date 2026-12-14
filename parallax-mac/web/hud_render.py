@@ -335,12 +335,15 @@ def draw_frame(img: np.ndarray, line: Optional[dict], rows_by_slot: dict,
             hud_draw.draw_field_wireframe(annotated, wire_cal, ctx.field_model)
         except Exception:
             pass
-    for b in line.get("hub_boxes") or []:
+    chargedup = getattr(ctx, "chargedup", False)      # no hubs or fuel scores in 2023
+    for b in (() if chargedup else line.get("hub_boxes") or []):
         hud_draw.draw_hub_box(annotated, b[:4])
     if flags.ball_boxes:
         for b in line.get("ball_boxes") or []:
             hud_draw.draw_ball_box(annotated, b[:4])
     for e in line.get("main") or []:
+        if chargedup:
+            e = {**e, "score": None}
         kind, text = hud_labels.entry_text(e, rows_by_slot, corr_by_label)
         al = hud_labels.resolved_alliance(e, rows_by_slot, corr_by_label, roster_al)
         if kind == "phantom":
@@ -357,7 +360,7 @@ def draw_frame(img: np.ndarray, line: Optional[dict], rows_by_slot: dict,
                                 mask=hud_draw.poly_mask(e.get("mask_poly"), annotated.shape))
     for hb in line.get("hubs") or []:
         hud_draw.draw_hub(annotated, hb["x"], hb["y"], hb.get("alliance"))
-    if ctx.ocr_regions:
+    if ctx.ocr_regions and not chargedup:             # its score box is elsewhere
         hud_draw.draw_ocr_regions(annotated, ctx.ocr_regions)
     if _in_gap(ctx, "main", frame_num):
         hud_draw.draw_note(annotated, CAMERA_MOVING_NOTE)
@@ -738,6 +741,7 @@ def render_replay(replay_id: str, db_path=None) -> dict:
         row.get("blue_teams"), row.get("red_teams"))
     ctx = SimpleNamespace(flags=flags, overhead_height=overhead_height, views=views,
                           ocr_regions=ocr_regions, wire_cal=wire_cal, field_model=field_model,
+                          chargedup=str(season or "").startswith("2023"),
                           radar=radar, approx=approx, phantoms=0,
                           floor_fuel_lookup=fuel_lookup,
                           roster_alliance=roster_alliance,
