@@ -38,9 +38,10 @@ MAX_ERROR_FRACTION = 0.10
 MIN_ERRORS_TO_ABORT_EARLY = 20
 STAGE_TIMEOUT_S = 360.0
 REQUEST_BATCH = 32
-RANK_DIGITS, RANK_LINEUP, RANK_FILL, RANK_ELIM = 2, 1, 0, -1
+RANK_DIGITS, RANK_LINEUP, RANK_FILL, RANK_ELIM, RANK_LOOKS = 2, 1, 0, -1, -2
 SOURCE = {RANK_DIGITS: "window_digits", RANK_LINEUP: "window_lineup",
-          RANK_FILL: "window_fill", RANK_ELIM: "window_elim"}
+          RANK_FILL: "window_fill", RANK_ELIM: "window_elim",
+          RANK_LOOKS: "window_looks"}
 SOURCE_NONE = "window_none"
 LETTERS = "ABCDEF"
 BORROW_PER_MATCH = 2              # borrowed anchors from any one source match, per row
@@ -837,6 +838,10 @@ class Params:
     # window_labels_eliminate knob (experimental): eliminate_chains after the
     # fill (colour-gated roster elimination, RANK_ELIM).
     eliminate: bool = False
+    # window_labels_looks knob: last, name still-unread windows by looks against
+    # this match's digit-named windows, plus whatever part of the number S1 can
+    # read (web/field/window_looks.py, RANK_LOOKS).
+    looks: bool = False
     cancelled: bool = False                    # a user stop: aborts at the next check, never partial
 
 
@@ -891,7 +896,8 @@ def _open_student(student) -> tuple:
 
 
 def run_window_labels(frames: list, video_path, cal, session, params: Params, *,
-                      frame_source=None, clock=time.monotonic, student=None) -> dict:
+                      frame_source=None, clock=time.monotonic, student=None,
+                      embedder=None) -> dict:
     """Run the whole stage. Blocking; reads ``frames`` but never changes them.
 
     ``session``: a ``JevSession`` (anything with ``ask``, ``available``,
@@ -911,7 +917,11 @@ def run_window_labels(frames: list, video_path, cal, session, params: Params, *,
     ``params.reader`` "student" / "student_only": ``student`` is the S1
     reader (see _open_student; default: loaded here on the GPU and released
     before returning). When it cannot be loaded the stage runs as "jev" and
-    stats["student"]["fallback"] says why."""
+    stats["student"]["fallback"] says why.
+
+    ``params.looks``: ``embedder`` has ``embed_crops(crops) -> (n, d) unit
+    vectors`` (default: the S4 embedder, loaded here). If it fails the other
+    labels are kept and stats["looks_failed"] says why."""
     stats = _stats(params.event_lineup, params.deinterlace, params.fill_runs, params.eliminate)
     before = _usage(session)
     reader, stu, owned = "jev", None, False
@@ -929,7 +939,7 @@ def run_window_labels(frames: list, video_path, cal, session, params: Params, *,
             stats["student"]["model"] = getattr(stu, "model_key", None)
     try:
         out = _run_stage(frames, video_path, cal, session, params, frame_source, clock, stats,
-                         reader, stu)
+                         reader, stu, embedder)
     except StageAbort as e:
         stats["aborted"] = str(e)
         out = None
@@ -1175,6 +1185,7 @@ class _StudentPass:
         self.colours: list = []
         self.by_sample: dict = {}              # (wid, k) -> crop indices, nearest first
         self.sample_colour: dict = {}          # (wid, k) -> nearest bumper's colour or None
+        self.bumpers: dict = {}                # (wid, k) -> (colour, S1 probs), nearest bumper
 
     def add(self, img, items) -> None:
         if items:
@@ -1232,6 +1243,8 @@ class _StudentPass:
                               self.colours) if self.crops else []
         if len(reads) != len(self.crops):
             raise StageAbort(f"S1 returned {len(reads)} reads for {len(self.crops)} crops")
+        self.bumpers = {key: (self.colours[js[0]], reads[js[0]].get("probs"))
+                        for key, js in self.by_sample.items() if js}
         self.st["crops"] = len(self.crops)
         self.st["read_s"] = round(time.perf_counter() - t0, 3)
         out = {}
@@ -1292,8 +1305,53 @@ def _student_digit_calls(frames, windows, tiles, params, session, digit_item, cl
                            for wid in calls}}
 
 
+def _robot_crop(img, u: float, v: float, side: int, deinterlace: bool):
+    """The robot at a sample's target, cut from the main view for the looks
+    pass (its bumper width comes back out of the tile side), or None."""
+    from web.field import window_crops as crops, window_looks
+    h, w = img.shape[:2]
+    box = window_looks.robot_box(u, v, (side - crops.CROP_BASE_PX) / crops.CROP_WIDTH_GAIN, w, h)
+    if box is None:
+        return None
+    crop = img[box[1]:box[3], box[0]:box[2]].copy()
+    if deinterlace:
+        from web.bumper_register import deinterlace_crop
+        crop = deinterlace_crop(crop)
+    return crop
+
+
+def _looks_pass(frames, windows, lab, digit, robots, bumpers, params, red, blue, stats,
+                embedder) -> list:
+    """window_looks.name_windows on this match's robot crops. Never aborts the
+    stage: a failure is recorded and the other labels stay."""
+    from web.field import window_looks
+    t0 = time.perf_counter()
+    stats.update(looks_named=0, looks_frames=0)
+    try:
+        if embedder is None:
+            from web.devices import best_device
+            from web.students.s4_embedder import S4Embedder
+            device = best_device()
+            embedder = S4Embedder(device=device, half=str(device).startswith("cuda"))
+        wids = sorted(robots)
+        emb = embedder.embed_crops([c for wid in wids for _k, c in robots[wid]])
+        embs, at = {}, 0
+        for wid in wids:
+            embs[wid] = emb[at:at + len(robots[wid])]
+            at += len(robots[wid])
+        ks = {wid: [k for k, _c in robots[wid]] for wid in wids}
+        st, records = window_looks.name_windows(frames, windows, lab, digit, embs, ks, bumpers,
+                                                params.fps, red, blue, RANK_LOOKS)
+        stats.update(st)
+    except Exception as e:
+        stats["looks_failed"] = f"{type(e).__name__}: {e}"
+        records = []
+    stats["looks_s"] = round(time.perf_counter() - t0, 2)
+    return records
+
+
 def _run_stage(frames, video_path, cal, session, params, frame_source, clock, stats,
-               reader: str = "jev", stu=None) -> dict:
+               reader: str = "jev", stu=None, embedder=None) -> dict:
     from web import jev_reader
     from web.field import window_crops as crops
 
@@ -1333,6 +1391,7 @@ def _run_stage(frames, video_path, cal, session, params, frame_source, clock, st
 
     # 2. one sequential video pass; keep only the tiles
     tiles: dict = {}                                 # wid -> {k: tile}
+    robots: dict = {}                                # wid -> [(k, robot crop)] (looks)
     spass = _StudentPass(stu, params.deinterlace, stats["student"]) if reader != "jev" else None
     source = (frame_source or crops.iter_view_frames)(video_path, list(want), params.view)
     try:
@@ -1343,6 +1402,10 @@ def _run_stage(frames, video_path, cal, session, params, frame_source, clock, st
                 stats["tiles"] += 1
                 if fired:
                     stats["tiles_deinterlaced"] += 1
+                if params.looks:
+                    crop = _robot_crop(img, u, v, side, params.deinterlace)
+                    if crop is not None:
+                        robots.setdefault(wid, []).append((k, crop))
             if spass is not None:
                 spass.add(img, want.get(frame_num, ()))
             if n % 50 == 0:
@@ -1462,8 +1525,14 @@ def _run_stage(frames, video_path, cal, session, params, frame_source, clock, st
     if params.eliminate:          # after the fill: fills block a team, never name a partner
         stats.update(eliminate_chains(frames, windows, lab, params.fps, red, blue,
                                       elim_colours(windows, tiles, dc)))
+    looks = []
+    if params.looks:              # last: only frames no other pass labelled
+        looks = _looks_pass(frames, windows, lab, digit, robots,
+                            spass.bumpers if spass is not None else None, params, red, blue,
+                            stats, embedder)
     stats["unlabelled"] = len(windows) - len(evidence)
     return {"labels": lab, "segments": window_segments(frames, lab),
             "lineup_jpeg": jpegs.get("all", jpegs.get("red")),
             "lineup_jpeg_blue": jpegs.get("blue"),
-            "anchors_out": anchors_out, "digit_calls": dc, "row_sources": row_sources}
+            "anchors_out": anchors_out, "digit_calls": dc, "row_sources": row_sources,
+            "looks": looks}

@@ -10171,6 +10171,7 @@ class InferenceJob:
                 fill_runs=bool(getattr(cfg, "window_labels_fill", False)),
                 fill_stop_slack_frames=self._scale_frames(wl.FILL_STOP_SLACK_FRAMES),
                 eliminate=bool(getattr(cfg, "window_labels_eliminate", False)),
+                looks=bool(getattr(cfg, "window_labels_looks", False)),
                 rows_alliance_only=bool(getattr(cfg, "window_labels_alliance_rows", False)),
                 reader=str(getattr(cfg, "window_labels_reader", "jev") or "jev"),
                 deadline=time.monotonic() + wl.STAGE_TIMEOUT_S,
@@ -10249,7 +10250,7 @@ class InferenceJob:
         summary["window_labels"] = stats
         for k in ("requests", "input_tokens", "cost_cents", "seconds", "digit_named",
                   "lineup_named", "unlabelled", "fill_frames", "fill_windows",
-                  "elim_frames", "elim_chains"):
+                  "elim_frames", "elim_chains", "looks_named", "looks_frames", "looks_s"):
             if isinstance(stats.get(k), (int, float)):
                 timings[f"window_labels.{k}"] = stats[k]
         for k in ("windows_s1", "windows_jev", "jev_digit_calls", "bumper_found", "samples"):
@@ -10277,6 +10278,12 @@ class InferenceJob:
                 print(f"[window-labels] elimination: {stats['elim_frames']} slot-frames in "
                       f"{stats.get('elim_chains')} chains "
                       f"({stats.get('elim_chains_colour_skipped')} chains failed the colour gate)")
+            if "looks_frames" in stats:
+                why = stats.get("looks_failed") or stats.get("looks_off")
+                print(f"[window-labels] looks: {stats['looks_frames']} slot-frames in "
+                      f"{stats['looks_named']} unread windows, self-test "
+                      f"{stats.get('looks_self_right', 0)}/{stats.get('looks_self_n', 0)}"
+                      + (f"; NOT USED: {why}" if why else ""))
             st = stats.get("student")
             if st:
                 print(f"[window-labels] reader {st.get('reader')}: S1 named {st.get('windows_s1')} "

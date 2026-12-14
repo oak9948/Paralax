@@ -24,6 +24,7 @@ Usage
     .venv/bin/python scripts/relabel_replay.py --replay a0bbc991 --score --eliminate
 
 --fill / --no-fill: the window_labels_fill knob (default on, like live).
+--no-looks: skip naming unread windows by looks (the window_labels_looks knob).
 --eliminate: the window_labels_eliminate knob (experimental, default off;
 colour-gated, so it needs a student reader).
 
@@ -223,6 +224,7 @@ class Options:
     reader: str = "student_only"                    # window_labels_reader (live default)
     fill: bool = True                               # window_labels_fill (live default)
     eliminate: bool = True                         # window_labels_eliminate (live default)
+    looks: bool = True                             # window_labels_looks (live default)
 
 
 def relabel_one(row: dict, meta: dict, video, cal, red: list, blue: list, opts: Options,
@@ -259,7 +261,7 @@ def relabel_one(row: dict, meta: dict, video, cal, red: list, blue: list, opts: 
         this_colors={**{t: "red" for t in red}, **{t: "blue" for t in blue}},
         use_elimination=opts.use_elimination, rows_alliance_only=opts.alliance_rows,
         digit_calls=cache, deinterlace=opts.deinterlace, reader=opts.reader,
-        fill_runs=opts.fill, eliminate=opts.eliminate)
+        fill_runs=opts.fill, eliminate=opts.eliminate, looks=opts.looks)
     result = wl.run_window_labels(meta["frames"], str(video), cal, session, params,
                                   frame_source=frame_source, student=student)
     out = {"result": result, "relabelled": None, "stats": dict(result["stats"]),
@@ -377,6 +379,8 @@ def main(argv=None) -> None:
                          "student reader for bumper colours)")
     ap.add_argument("--no-eliminate", dest="eliminate", action="store_false",
                     help="skip roster elimination after the fill (window_labels_eliminate off)")
+    ap.add_argument("--no-looks", dest="looks", action="store_false", default=True,
+                    help="do not name unread windows by looks (window_labels_looks off)")
     args = ap.parse_args(argv)
     if args.store_write and not args.event_lineup:
         ap.error("--store-write needs --event-lineup")
@@ -402,7 +406,7 @@ def main(argv=None) -> None:
                    before_match=args.before_match, store_write=args.store_write,
                    digit_cache=args.digit_cache, use_elimination=not args.no_elim,
                    alliance_rows=args.alliance_rows, deinterlace=args.deinterlace,
-                   reader=args.reader, fill=args.fill, eliminate=args.eliminate)
+                   reader=args.reader, fill=args.fill, eliminate=args.eliminate, looks=args.looks)
     print(f"replay {row['id'][:8]}  {row['match_key']}  video {video.name}")
     t0 = time.time()
     out = relabel_one(row, meta, video, cal, red, blue, opts, session, fps=fps,

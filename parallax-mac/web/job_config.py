@@ -1066,6 +1066,21 @@ KNOBS = [
     # window_labels. WINDOW_LABELS_ELIMINATE=1 to enable.
     Knob("window_labels_eliminate", "WINDOW_LABELS_ELIMINATE", bool, True,
          section="Identity & votes"),
+    # Name by looks and partial number (web/field/window_looks.py): the last
+    # window-label pass names a window whose number could not be read in full,
+    # by comparing the robot with this match's number-read windows (S4
+    # same-robot embedder) and weighing the digit reader's scores for the part
+    # of the number it can see. Local, no token. Pictures are judged one by
+    # one, so a track that jumps to another robot is not named as one. Only
+    # blank frames are written, unconfirmed (segment source window_looks); a
+    # match that fails its own self-test gets none. Needs window_labels.
+    # Offline on 14 matches of 2026arc (Dec 13, no hand GT): named share of
+    # tracked robot time 82.6 -> 87.1%, ~15 s a match on an M4. Blind check of
+    # 46 windows by eye: 61 of the 61 newly named pictures that could be
+    # judged were right (24 more were hidden or unclear).
+    # WINDOW_LABELS_LOOKS=0 to disable.
+    Knob("window_labels_looks", "WINDOW_LABELS_LOOKS", bool, True,
+         section="Identity & votes"),
     # Window-label digit reader (teacher-distillation spec section 14): "jev"
     # sends every digit request to Jev (unchanged); "student" reads every
     # window sample first with the local S1 student (bumper detector box near

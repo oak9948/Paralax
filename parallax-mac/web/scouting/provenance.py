@@ -12,7 +12,7 @@ Three sources, all optional (an old replay may lack any of them):
 * DB table ``match_robot_identity_segment``: per-slot label provenance from
   the window-labels stage (``window_digits`` / ``window_lineup`` read the
   number on MAIN-camera tiles; ``window_fill`` / ``window_elim`` propagate a
-  label without a read; ``window_none`` = unlabelled). Older replays carry the
+  label without a read, ``window_looks`` matched the robot's appearance; ``window_none`` = unlabelled). Older replays carry the
   live reader's ``read`` / ``stitched`` / ``none`` / NULL, camera unrecorded.
 * The calibration version files (web/field/store.py) named by the replay's
   summary: ``calibration_version`` (main) and ``corner_calibration``.

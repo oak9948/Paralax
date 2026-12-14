@@ -31,6 +31,10 @@ Modified 2026-12-12 so the app runs on Apple Silicon (MPS). CUDA machines behave
 - `.lfsconfig`: moved to the root of this repo, pointed at 2102's Git LFS storage, so the weight pointers here
   download 2102's files.
 
+- `web/field/window_looks.py` (new), called from `web/field/window_labels.py`: names robots whose number could not be
+  read in full, from what the robot looks like plus the part of its number the reader can see. Local, no token. On
+  by default; `WINDOW_LABELS_LOOKS=0` turns it off. Tests: `tests/field/test_window_looks.py`.
+
 ## Testing
 
 On Linux (CPU only, no GPU): the whole test suite was run before and after. Results were identical apart from the new tests
