@@ -10,5 +10,5 @@
 #   git lfs pull -I "*" -X ""
 [lfs]
 	url = https://github.com/Paradox2102/frc-vision-scorer.git/info/lfs
-	pushurl = https://github.com/oak9948/claude-do-whatever-you-want.git/info/lfs
+	pushurl = https://github.com/oak9948/Paralax.git/info/lfs
 	fetchexclude = parallax-mac/runs/train/corner_robot_*/**,parallax-mac/runs/train/det_v4_yolo26l_1280/**,parallax-mac/runs/train/det_v4_yolo26m_1280/**,parallax-mac/runs/train/frc_bumpers_hardneg/**,parallax-mac/runs/train/frc_bumpers_2026cur_hardneg/**,parallax-mac/runs/train/frc_bumpers_2026cur_hardneg_v2/**,parallax-mac/runs/train/hub_zone_gapfill_v1/**,parallax-mac/runs/train/hub_zone_yolo26s_2026cur/**,parallax-mac/runs/train/hub_zone_yolo26s/weights/best_pre_roboflow.pt,parallax-mac/runs/detect/**,parallax-mac/data/calib_kp/**,parallax-mac/data/teacher/models/s1_nosynth.pt,parallax-mac/data/teacher/models/s1_notrim.pt,parallax-mac/data/teacher/models/s1_trim*.pt,parallax-mac/data/teacher/models/s4_embedder_v1.pt,parallax-mac/data/teacher/models/s4_r*.pt,parallax-mac/data/teacher/models/s4_v2_*.pt,parallax-mac/data/teacher/models/frc_judge_e4b_v1.tar,parallax-mac/data/teacher/models/frc_judge_e4b_v2_polish.tar

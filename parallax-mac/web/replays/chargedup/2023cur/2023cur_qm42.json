@@ -1,0 +1,1264 @@
+{
+ "version": 1,
+ "match_key": "2023cur_qm42",
+ "clock": {
+  "start": 5.5,
+  "auto_end": 20.5,
+  "teleop": 24.0,
+  "end": 159.0
+ },
+ "roster": {
+  "red": [
+   "8739",
+   "4010",
+   "649"
+  ],
+  "blue": [
+   "3526",
+   "5940",
+   "6329"
+  ]
+ },
+ "pieces": [
+  {
+   "alliance": "red",
+   "team": "4010",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 8,
+   "period": "auto",
+   "points": 3,
+   "video_s": 5.5,
+   "view": "corner_left",
+   "match_s": 0.0,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.98,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "4010",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "high",
+   "column": 5,
+   "period": "auto",
+   "points": 6,
+   "video_s": 7.3,
+   "view": "corner_left",
+   "match_s": 1.8,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 7.31,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 1,
+   "period": "auto",
+   "points": 6,
+   "video_s": 7.5,
+   "view": "corner_left",
+   "match_s": 2.0,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.0,
+    "649": 7.5
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "6329",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 9,
+   "period": "auto",
+   "points": 6,
+   "video_s": 7.8,
+   "view": "corner_right",
+   "match_s": 2.3,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.0,
+    "6329": 9.1
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
+   "row": "high",
+   "column": 2,
+   "period": "auto",
+   "points": 6,
+   "video_s": 12.1,
+   "view": "corner_right",
+   "match_s": 6.6,
+   "evidence": {}
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 2,
+   "period": "auto",
+   "points": 3,
+   "video_s": 13.9,
+   "view": "corner_left",
+   "match_s": 8.4,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.0,
+    "649": 3.27
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "6329",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "high",
+   "column": 8,
+   "period": "auto",
+   "points": 6,
+   "video_s": 14.6,
+   "view": "corner_right",
+   "match_s": 9.1,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.0,
+    "6329": 7.89
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "3526",
+   "sure": 0.69,
+   "piece": "cone",
+   "row": "high",
+   "column": 1,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 25.7,
+   "view": "corner_right",
+   "match_s": 20.2,
+   "evidence": {
+    "3526": 0.04,
+    "5940": 0.01,
+    "6329": 0.01
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "4010",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 5,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 30.5,
+   "view": "corner_left",
+   "match_s": 25.0,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 1.65,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 0.77,
+   "piece": "cube",
+   "row": "high",
+   "column": 5,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 31.1,
+   "view": "corner_right",
+   "match_s": 25.6,
+   "evidence": {
+    "3526": 1.3,
+    "5940": 4.3,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "high",
+   "column": 2,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 34.9,
+   "view": "corner_left",
+   "match_s": 29.4,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.0,
+    "649": 11.2
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "mid",
+   "column": 2,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 37.1,
+   "view": "corner_right",
+   "match_s": 31.6,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 4.92,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "4010",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 6,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 39.1,
+   "view": "corner_left",
+   "match_s": 33.6,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.53,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 9,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 41.1,
+   "view": "corner_left",
+   "match_s": 35.6,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.04,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "6329",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 4,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 42.6,
+   "view": "corner_right",
+   "match_s": 37.1,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.0,
+    "6329": 8.07
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "mid",
+   "column": 8,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 46.3,
+   "view": "corner_right",
+   "match_s": 40.8,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 8.78,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 3,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 52.6,
+   "view": "corner_left",
+   "match_s": 47.1,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.0,
+    "649": 7.06
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "4010",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 4,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 58.1,
+   "view": "corner_left",
+   "match_s": 52.6,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 4.1,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 9,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 58.1,
+   "view": "corner_right",
+   "match_s": 52.6,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.13,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 7,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 58.3,
+   "view": "corner_right",
+   "match_s": 52.8,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 8.57,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "6329",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 3,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 59.9,
+   "view": "corner_right",
+   "match_s": 54.4,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.0,
+    "6329": 4.76
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "4010",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 66.3,
+   "view": "corner_left",
+   "match_s": 60.8,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 4.93,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "mid",
+   "column": 9,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 69.9,
+   "view": "corner_right",
+   "match_s": 64.4,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 5.39,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 0.98,
+   "piece": "cone",
+   "row": "low",
+   "column": 1,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 72.2,
+   "view": "corner_left",
+   "match_s": 66.7,
+   "evidence": {
+    "8739": 0.02,
+    "4010": 0.02,
+    "649": 2.86
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "6329",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "mid",
+   "column": 1,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 75.3,
+   "view": "corner_right",
+   "match_s": 69.8,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.0,
+    "6329": 3.19
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "4010",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "mid",
+   "column": 9,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 81.3,
+   "view": "corner_left",
+   "match_s": 75.8,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.38,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "4010",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 7,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 83.9,
+   "view": "corner_left",
+   "match_s": 78.4,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 1.33,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "mid",
+   "column": 7,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 86.5,
+   "view": "corner_right",
+   "match_s": 81.0,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 8.44,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 4,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 89.8,
+   "view": "corner_left",
+   "match_s": 84.3,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.0,
+    "649": 7.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "6329",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "mid",
+   "column": 3,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 91.8,
+   "view": "corner_right",
+   "match_s": 86.3,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.0,
+    "6329": 3.7
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 6,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 97.1,
+   "view": "corner_right",
+   "match_s": 91.6,
+   "evidence": {
+    "3526": 0.01,
+    "5940": 8.74,
+    "6329": 0.01
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "8739",
+   "sure": 0.95,
+   "piece": "cube",
+   "row": "mid",
+   "column": 8,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 103.7,
+   "view": "corner_left",
+   "match_s": 98.2,
+   "evidence": {
+    "8739": 0.45,
+    "4010": 0.03,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "6329",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "mid",
+   "column": 4,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 108.7,
+   "view": "corner_right",
+   "match_s": 103.2,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.0,
+    "6329": 2.97
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "mid",
+   "column": 6,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 110.9,
+   "view": "corner_right",
+   "match_s": 105.4,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 8.57,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 0.86,
+   "piece": "cube",
+   "row": "high",
+   "column": 8,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 119.1,
+   "view": "corner_left",
+   "match_s": 113.6,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.31,
+    "649": 1.91
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 6,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 119.1,
+   "view": "corner_left",
+   "match_s": 113.6,
+   "evidence": {
+    "8739": 0.0,
+    "4010": 0.0,
+    "649": 5.65
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 8,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 120.9,
+   "view": "corner_right",
+   "match_s": 115.4,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 6.62,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "6329",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "mid",
+   "column": 5,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 123.9,
+   "view": "corner_right",
+   "match_s": 118.4,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.0,
+    "6329": 6.17
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 7,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 134.1,
+   "view": "corner_right",
+   "match_s": 128.6,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 9.94,
+    "6329": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5940",
+   "sure": 0.99,
+   "piece": "cube",
+   "row": "low",
+   "column": 6,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 137.9,
+   "view": "corner_right",
+   "match_s": 132.4,
+   "evidence": {
+    "3526": 0.03,
+    "5940": 6.4,
+    "6329": 0.02
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "8739",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "mid",
+   "column": 7,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 139.2,
+   "view": "corner_left",
+   "match_s": 133.7,
+   "evidence": {
+    "8739": 8.0,
+    "4010": 0.0,
+    "649": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "6329",
+   "sure": 0.85,
+   "piece": "cone",
+   "row": "low",
+   "column": 5,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 140.3,
+   "view": "corner_right",
+   "match_s": 134.8,
+   "evidence": {
+    "3526": 0.0,
+    "5940": 0.8,
+    "6329": 4.41
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 0.92,
+   "piece": "cone",
+   "row": "high",
+   "column": 9,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 143.3,
+   "view": "corner_left",
+   "match_s": 137.8,
+   "evidence": {
+    "8739": 0.02,
+    "4010": 0.02,
+    "649": 0.38
+   }
+  }
+ ],
+ "balance": [
+  {
+   "alliance": "red",
+   "period": "auto",
+   "state": "level",
+   "sure": 1.0,
+   "docked": [
+    "4010"
+   ],
+   "engaged": true,
+   "points": 12,
+   "hidden": [],
+   "looks": {
+    "4010": 1.0
+   }
+  },
+  {
+   "alliance": "red",
+   "period": "endgame",
+   "state": "level",
+   "sure": 1.0,
+   "docked": [
+    "4010",
+    "8739"
+   ],
+   "engaged": true,
+   "points": 20,
+   "hidden": [
+    "8739"
+   ],
+   "looks": {
+    "4010": 1.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "period": "auto",
+   "state": "level",
+   "sure": 0.77,
+   "docked": [
+    "6329"
+   ],
+   "engaged": true,
+   "points": 12,
+   "hidden": [],
+   "looks": {
+    "6329": 1.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "period": "endgame",
+   "state": "level",
+   "sure": 1.0,
+   "docked": [
+    "6329",
+    "3526"
+   ],
+   "engaged": true,
+   "points": 20,
+   "hidden": [],
+   "looks": {
+    "6329": 1.0,
+    "3526": 1.0
+   }
+  }
+ ],
+ "left_community": {
+  "8739": false,
+  "4010": false,
+  "649": false,
+  "3526": false,
+  "5940": false,
+  "6329": true
+ },
+ "links": {
+  "red": 6,
+  "blue": 7
+ },
+ "score_box": {
+  "red": [
+   [
+    11.0,
+    6,
+    12
+   ],
+   [
+    13.0,
+    3,
+    15
+   ],
+   [
+    15.5,
+    9,
+    24
+   ],
+   [
+    19.5,
+    12,
+    36
+   ],
+   [
+    20.5,
+    3,
+    39
+   ],
+   [
+    34.0,
+    2,
+    41
+   ],
+   [
+    37.5,
+    5,
+    46
+   ],
+   [
+    43.0,
+    2,
+    48
+   ],
+   [
+    45.5,
+    2,
+    50
+   ],
+   [
+    61.5,
+    7,
+    57
+   ],
+   [
+    68.5,
+    12,
+    69
+   ],
+   [
+    75.5,
+    7,
+    76
+   ],
+   [
+    85.0,
+    3,
+    79
+   ],
+   [
+    87.0,
+    7,
+    86
+   ],
+   [
+    92.0,
+    5,
+    91
+   ],
+   [
+    106.0,
+    3,
+    94
+   ],
+   [
+    121.5,
+    5,
+    99
+   ],
+   [
+    123.0,
+    10,
+    109
+   ],
+   [
+    143.5,
+    8,
+    117
+   ],
+   [
+    146.0,
+    5,
+    122
+   ]
+  ],
+  "blue": [
+   [
+    8.0,
+    6,
+    6
+   ],
+   [
+    9.5,
+    6,
+    12
+   ],
+   [
+    14.5,
+    12,
+    24
+   ],
+   [
+    17.0,
+    6,
+    30
+   ],
+   [
+    25.5,
+    12,
+    42
+   ],
+   [
+    33.5,
+    5,
+    47
+   ],
+   [
+    39.0,
+    3,
+    50
+   ],
+   [
+    44.5,
+    5,
+    55
+   ],
+   [
+    48.5,
+    3,
+    58
+   ],
+   [
+    60.0,
+    10,
+    68
+   ],
+   [
+    61.5,
+    10,
+    78
+   ],
+   [
+    72.0,
+    2,
+    80
+   ],
+   [
+    73.0,
+    3,
+    83
+   ],
+   [
+    77.0,
+    3,
+    86
+   ],
+   [
+    88.0,
+    8,
+    94
+   ],
+   [
+    94.5,
+    8,
+    102
+   ],
+   [
+    100.5,
+    10,
+    112
+   ],
+   [
+    116.5,
+    6,
+    118
+   ],
+   [
+    122.0,
+    2,
+    120
+   ],
+   [
+    127.0,
+    8,
+    128
+   ],
+   [
+    135.0,
+    7,
+    135
+   ],
+   [
+    140.5,
+    2,
+    137
+   ],
+   [
+    142.5,
+    2,
+    139
+   ],
+   [
+    158.0,
+    7,
+    146
+   ]
+  ]
+ },
+ "grid_tags": {
+  "corner_left": [
+   3
+  ],
+  "corner_right": [
+   3
+  ]
+ },
+ "corner_pictures": 2720,
+ "tracker_used": false,
+ "seconds": 177.4,
+ "teams": {
+  "8739": {
+   "alliance": "red",
+   "pieces": 2,
+   "auto": 0,
+   "teleop": 2,
+   "cones": 1,
+   "cubes": 1,
+   "high": 0,
+   "mid": 2,
+   "low": 0,
+   "points": 6,
+   "cycle_s": 35.5,
+   "left_community": false,
+   "auto_balance": "no",
+   "endgame_balance": "engaged",
+   "unsure": 0
+  },
+  "4010": {
+   "alliance": "red",
+   "pieces": 8,
+   "auto": 2,
+   "teleop": 6,
+   "cones": 2,
+   "cubes": 6,
+   "high": 1,
+   "mid": 1,
+   "low": 6,
+   "points": 22,
+   "cycle_s": 8.6,
+   "left_community": false,
+   "auto_balance": "engaged",
+   "endgame_balance": "engaged",
+   "unsure": 0
+  },
+  "649": {
+   "alliance": "red",
+   "pieces": 9,
+   "auto": 2,
+   "teleop": 7,
+   "cones": 6,
+   "cubes": 3,
+   "high": 7,
+   "mid": 0,
+   "low": 2,
+   "points": 41,
+   "cycle_s": 18.7,
+   "left_community": false,
+   "auto_balance": "no",
+   "endgame_balance": "no",
+   "unsure": 0
+  },
+  "3526": {
+   "alliance": "blue",
+   "pieces": 1,
+   "auto": 0,
+   "teleop": 1,
+   "cones": 1,
+   "cubes": 0,
+   "high": 1,
+   "mid": 0,
+   "low": 0,
+   "points": 5,
+   "cycle_s": null,
+   "left_community": false,
+   "auto_balance": "no",
+   "endgame_balance": "engaged",
+   "unsure": 1
+  },
+  "5940": {
+   "alliance": "blue",
+   "pieces": 12,
+   "auto": 0,
+   "teleop": 12,
+   "cones": 5,
+   "cubes": 7,
+   "high": 3,
+   "mid": 5,
+   "low": 4,
+   "points": 38,
+   "cycle_s": 10.6,
+   "left_community": false,
+   "auto_balance": "no",
+   "endgame_balance": "no",
+   "unsure": 0
+  },
+  "6329": {
+   "alliance": "blue",
+   "pieces": 9,
+   "auto": 2,
+   "teleop": 7,
+   "cones": 7,
+   "cubes": 2,
+   "high": 4,
+   "mid": 4,
+   "low": 1,
+   "points": 36,
+   "cycle_s": 16.5,
+   "left_community": true,
+   "auto_balance": "engaged",
+   "endgame_balance": "engaged",
+   "unsure": 0
+  }
+ },
+ "official": {
+  "node_right": 53,
+  "node_total": 54,
+  "node_wrong": [
+   [
+    "blue",
+    "low",
+    4,
+    "cube",
+    null
+   ]
+  ],
+  "dock_right": 12,
+  "dock_total": 12,
+  "dock_wrong": [],
+  "level_right": 4,
+  "level_total": 4,
+  "alliances": {
+   "red": {
+    "auto_pieces": [
+     4,
+     4
+    ],
+    "match_pieces": [
+     20,
+     20
+    ],
+    "links": [
+     6,
+     6
+    ],
+    "left_community_right": 0
+   },
+   "blue": {
+    "auto_pieces": [
+     3,
+     4
+    ],
+    "match_pieces": [
+     23,
+     24
+    ],
+    "links": [
+     7,
+     8
+    ],
+    "left_community_right": 2
+   }
+  }
+ }
+}

@@ -48,7 +48,8 @@ New, used for events whose key starts with `2023` ([guide](docs/CHARGED-UP-2023.
   `web/hud_draw.py`: the 2023 drawing and its colors.
 - `web/static/explorer/` and `scripts/explorer.py`: a site for browsing accuracy and data by match and robot, for 2023 and
   2026 events, at `/explorer`. Build its data and pictures with
-  `.venv/bin/python scripts/explorer.py 2023cur 2026arc` (they are not committed).
+  `.venv/bin/python scripts/explorer.py 2023cur 2026arc` (the data is committed, the pictures are not: they are
+  broadcast stills).
 - `tests/test_chargedup.py`, `tests/test_explorer.py`.
 
 ## Testing
