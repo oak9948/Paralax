@@ -94,7 +94,7 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
     if any(len(v) > 1 for v in tags.values()):
         log("[chargedup] a corner camera was knocked during the match: calibrated before and after")
 
-    fills = nodes.fills(nodes.watch_segments(video, segs, crops, t0, clock["end"] + 2))
+    fills = nodes.fills(nodes.watch_segments(video, segs, crops, t0, clock["end"] + 2), clock["start"])
     stations = balance.watch_segments(video, segs, crops, masks, looks, t0, t1)
     log(f"[chargedup] {len(fills)} pieces on the grids; reading robots in the corner views")
     cp = corner_pass or robots.CornerPass(device)

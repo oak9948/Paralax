@@ -184,6 +184,12 @@ def seen(t, xy, probs, al="blue", up=False):
 SURE = {"1": 0.97, "2": 0.02, "3": 0.01}
 
 
+def test_a_title_card_before_the_match_is_not_a_piece():
+    """2023cur_qm1: the video opens on a yellow logo, the cone came 15 s later."""
+    tr = trace("XXX......XXXXXX")
+    assert nodes.find_fill(tr, tr.t[3]).t > tr.t[7]
+
+
 def test_the_robot_in_front_of_the_node_scored():
     fill = nodes.Fill("blue", "T", 0, "cone", 10.0, 9.4, 10.2, 50, 1.0)
     here = [seen(t, (1.8, F.node_y(0) + .1), SURE) for t in np.arange(8.6, 10.4, .2)]

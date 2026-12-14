@@ -213,11 +213,13 @@ def _states(tr: Trace) -> np.ndarray:
     return np.where(f, 1, np.where(e, -1, 0))
 
 
-def find_fill(tr: Trace) -> Optional[Fill]:
+def find_fill(tr: Trace, start: Optional[float] = None) -> Optional[Fill]:
     """When the node went from empty to filled for good, or None. The moment is
     the one that disagrees with the fewest looks: filled ones before it (a robot
     carrying a piece past) and empty ones after it."""
     st = _states(tr)
+    if start is not None:                # a title card or a robot parked in the way, not a piece
+        st = np.where(tr.t < start, np.minimum(st, 0), st)
     if not len(st):
         return None
     dt = float(np.median(np.diff(tr.t))) if len(tr.t) > 1 else 0.2
@@ -240,11 +242,12 @@ def find_fill(tr: Trace) -> Optional[Fill]:
                 round(last_empty, 2), round(t_filled, 2), round(seen, 1), round(agree, 2), tr.cam)
 
 
-def fills(traces: list) -> list:
-    """One Fill at most per node, the piece type seen longer."""
+def fills(traces: list, start: Optional[float] = None) -> list:
+    """One Fill at most per node, the piece type seen longer. Nothing is scored
+    before ``start`` (video seconds), the match's first."""
     best: dict = {}
     for tr in traces:
-        f = find_fill(tr)
+        f = find_fill(tr, start)
         key = (tr.alliance, tr.row, tr.col)
         if f and (key not in best or f.seen_s * f.sure > best[key].seen_s * best[key].sure):
             best[key] = f

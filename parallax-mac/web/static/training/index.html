@@ -14,7 +14,7 @@ button{font:inherit;font-weight:600;color:inherit;min-height:44px;border-radius:
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px}
 #pic{width:100%;aspect-ratio:480/300;border-radius:10px;background:#0003 0 0/100% 800% no-repeat}
 input{width:100%;accent-color:var(--brand);min-height:32px;margin:0}
-#ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#ans button{min-height:58px;font-size:18px;background:var(--brand);color:var(--on);border:0;border-radius:12px}#ans button[aria-pressed=true]{outline:4px solid #d99a00}[hidden]{display:none!important}
+#ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#ans button{min-height:58px;font-size:18px;background:var(--brand);color:var(--on);border:0;border-radius:12px;padding:0 8px;line-height:1.15}#ans button[aria-pressed=true]{outline:4px solid #d99a00}[hidden]{display:none!important}
 </style></head><body><main>
 <div class="row sp"><h1>Train Parallax</h1><span id="n" class="dim" role="status"></span></div><div class="bar"><i id="bar" style="width:0"></i></div>
 <div class="row" id="kinds"></div>
@@ -27,7 +27,7 @@ const K={all:'All',who:'Who scored',spot:'What is there',floor:'Which floor spot
 let Q=[],A={},db=null,kind='all',cur=null,f=0,timer=0,hist=[],N=8;
 const list=()=>Q.filter(q=>kind==='all'||q.kind===kind),cap=s=>s[0].toUpperCase()+s.slice(1),clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 const ask=q=>q.kind==='who'?`Who scored the ${q.piece} in the green ring?`:q.kind==='spot'?'What is scored on the ringed spot?':`${cap(q.al)} just got 2 points. Which floor spot got a piece?`;
-const opts=q=>q.kind==='who'?q.opts.map(t=>[t,t]):q.kind==='spot'?[['cone','Cone'],['cube','Cube'],['none','Nothing']]:[1,2,3,4,5,6,7,8,9].map(n=>[String(n),n]).concat([['none','None of them']]);
+const opts=q=>q.kind==='who'?q.opts.map(t=>[t,t]).concat([['none',`No ${q.piece} there`]]):q.kind==='spot'?[['cone','Cone'],['cube','Cube'],['none','Nothing']]:[1,2,3,4,5,6,7,8,9].map(n=>[String(n),n]).concat([['none','None of them']]);
 function stats(){const l=list(),d=l.filter(q=>A[q.id]).length;$('n').textContent=`${d} of ${l.length} answered`;$('bar').style.width=(l.length?100*d/l.length:0)+'%';
  $('kinds').innerHTML=Object.entries(K).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===kind}">${v}</button>`).join('')}
 function show(){const[c,w]=cur.at;$('pic').style.backgroundPosition=`${w>1?100*c/(w-1):0}% ${100*f/(N-1)}%`;$('t').value=f}

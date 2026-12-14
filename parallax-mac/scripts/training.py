@@ -24,7 +24,7 @@ def questions(res: dict) -> list:
     chk, P, q = scorecheck.match_check(res), res["pieces"], []
     key = res["match_key"]
     sid = lambda p: f"{p['alliance']}-{p['row']}-{p['column']}"
-    who = sorted((p for p in P if p["team"] is None or p["sure"] < 0.8), key=lambda p: p["sure"])
+    who = sorted((p for p in P if (p["team"] is None or p["sure"] < 0.8) and p["match_s"] >= 0), key=lambda p: p["sure"])
     for p in who[:PER_MATCH["who"]]:
         q.append({"id": f"{key}-who-{sid(p)}", "kind": "who", "al": p["alliance"], "row": p["row"], "col": p["column"],
                   "piece": p["piece"], "v": p["video_s"], "said": p["team"], "opts": res["roster"][p["alliance"]]})
