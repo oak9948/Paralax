@@ -41,14 +41,17 @@ def match_clock(readings: list) -> Optional[dict]:
 
 
 def tracker_rows(meta: Optional[dict], fps: float) -> list:
-    """[(video s, team, (x, y))] of the named robots in a replay's meta.json."""
+    """[(video s, team, (x, y))] of the robots in a replay's meta.json. One without
+    a name has the team "?red" or "?blue"."""
     out = []
     for f in (meta or {}).get("frames") or []:
         n = f.get("frame_num")
         for r in f.get("robots") or []:
             p = r.get("field_pos")
-            if n is not None and r.get("team_number") and p and p[0] is not None:
-                out.append((n / fps, str(r["team_number"]), (float(p[0]), float(p[1]))))
+            al = r.get("alliance") or {"R": "red", "B": "blue"}.get(str(r.get("slot") or "")[:1])
+            team = str(r["team_number"]) if r.get("team_number") else f"{scoring.UNNAMED}{al}" if al else None
+            if n is not None and team and p and p[0] is not None:
+                out.append((n / fps, team, (float(p[0]), float(p[1]))))
     return out
 
 
@@ -110,7 +113,8 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
     """The match's result (JSON-ready). ``rows``: tracker_rows() of the main
     tracker, which also sees the robots the corner views miss."""
     clock, tracks, roster, rows = obs["clock"], obs["tracks"], obs["roster"], rows or []
-    pieces = scoring.score_pieces(obs["fills"], tracks, clock["start"], clock["teleop"], rows)
+    pieces = scoring.score_pieces(obs["fills"], tracks, clock["start"], clock["teleop"], rows, roster)
+    rows = [r for r in rows if not r[1].startswith(scoring.UNNAMED)]
     balances = [balance.assess(obs["stations"][al], period, clock[k], tracks, rows,
                                obs.get("close"), roster[al])
                 for al in ("red", "blue") for period, k in (("auto", "auto_end"), ("endgame", "end"))]

@@ -87,10 +87,15 @@ class Score:
                 "evidence": {k: round(v, 2) for k, v in self.evidence.items()}}
 
 
-def who(f: Fill, tracks: list, tracker_rows: Optional[list] = None) -> tuple:
+UNNAMED = "?"                         # evidence for a robot nobody could name
+
+
+def who(f: Fill, tracks: list, tracker_rows: Optional[list] = None, teams: Optional[list] = None) -> tuple:
     """(team or None, share, {team: weight}, pictures). ``tracks``: link().
-    ``tracker_rows``: [(t, team, (x, y))] of named robots from the main tracker,
-    used when the corner view saw nobody there."""
+    ``tracker_rows``: match.tracker_rows() of the main tracker, used when the
+    corner view saw nobody there. A robot it could not name counts as evidence
+    for nobody, so a named one that was only near by does not get the piece.
+    ``teams``: the alliance's teams; other names are ignored."""
     y0, lo, hi = F.node_y(f.col), f.t_empty - BEFORE_S, f.t_filled + AFTER_S
     mid = f.t
     ev: dict = {}
@@ -120,6 +125,12 @@ def who(f: Fill, tracks: list, tracker_rows: Optional[list] = None) -> tuple:
                         ev[t] = ev.get(t, 0.0) + w * q
     if sum(ev.values()) < 0.15 and tracker_rows:
         for t, team, xy in tracker_rows:
+            if team.startswith(UNNAMED):
+                if team[1:] != f.alliance:
+                    continue
+                team = UNNAMED
+            elif teams and team not in teams:
+                continue
             if lo <= t <= hi:
                 w = weight(t, xy)
                 if w > 0.02:
@@ -128,7 +139,9 @@ def who(f: Fill, tracks: list, tracker_rows: Optional[list] = None) -> tuple:
     tot = sum(ev.values())
     if tot < 0.05:
         return None, 0.0, ev, n
-    best = max(ev, key=ev.get)
+    best = max((t for t in ev if t != UNNAMED), key=ev.get, default=None)
+    if best is None:
+        return None, 0.0, ev, n
     share = ev[best] / tot
     return (best if share >= 0.5 else None), float(share), ev, n
 
@@ -148,13 +161,13 @@ def links(nodes: set) -> int:
 
 
 def score_pieces(fills: list, tracks: list, start_s: Optional[float], auto_end_s: float,
-                 tracker_rows: Optional[list] = None) -> list:
+                 tracker_rows: Optional[list] = None, roster: Optional[dict] = None) -> list:
     """[Score] for every fill. ``start_s``: video second the match started;
     ``auto_end_s``: video second up to which a piece counts as auto."""
     out = []
     for f in fills:
         auto = f.t <= auto_end_s
-        team, share, ev, n = who(f, tracks, tracker_rows)
+        team, share, ev, n = who(f, tracks, tracker_rows, (roster or {}).get(f.alliance))
         out.append(Score(f, "auto" if auto else "teleop", None if start_s is None else f.t - start_s,
                          (F.POINTS_AUTO if auto else F.POINTS_TELEOP)[f.row], team, share, ev, n))
     return out

@@ -218,6 +218,28 @@ def test_level_and_tilted(share, state):
     assert station(share).state(10, 12)[0] == state
 
 
+def test_an_unnamed_robot_at_the_node_is_not_ignored():
+    """2023cur_qm33, blue floor spot 1: 4003 had just left, the robot that
+    scored had no name, and 4003 got the piece with full certainty."""
+    fill = nodes.Fill("blue", "B", 0, "cone", 10.0, 9.4, 10.2, 50, 1.0)
+    y = F.node_y(0)
+    leaving = [(7.2, "4003", (2.5, 0.1))]
+    there = [(9.8, "?blue", (2.1, y)), (10.2, "?blue", (2.0, y))]
+    assert scoring.who(fill, [], leaving + there)[0] is None
+    # named at the node most of the time: still theirs
+    assert scoring.who(fill, [], [(9.7, "3616", (2.1, y)), (10.0, "3616", (2.0, y)), (10.3, "?blue", (2.0, y))])[0] == "3616"
+    # the other alliance's robots, named or not, do not count
+    near = [(10.0, "5940", (2.0, y)), (10.0, "?red", (2.0, y)), (9.8, "3616", (2.2, y))]
+    assert scoring.who(fill, [], near, ["7220", "4003", "3616"])[:2] == ("3616", 1.0)
+
+
+def test_the_tracker_rows_keep_unnamed_robots_apart():
+    meta = {"frames": [{"frame_num": 30, "robots": [
+        {"slot": "R1", "team_number": 5940, "field_pos": [14.0, 2.0]}, {"slot": "B2", "field_pos": [3.0, 1.0]},
+        {"slot": "B3", "team_number": "4003", "field_pos": None}]}]}
+    assert match.tracker_rows(meta, 30.0) == [(1.0, "5940", (14.0, 2.0)), (1.0, "?blue", (3.0, 1.0))]
+
+
 def test_balance_points_and_who_is_on():
     up = [seen(t, (3.9, 2.8), SURE, up=True) for t in np.arange(10, 14, .2)]
     down = [seen(t, (1.8, 4.4), {"1": .01, "2": .98, "3": .01}) for t in np.arange(10, 14, .2)]
