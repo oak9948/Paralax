@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Train Parallax</title>
+<meta name="claude:search" content="A quiz for teaching a robot match scouting system. It shows a short flipbook from a 2023 FRC match and asks one thing: which robot scored, what game piece is on a spot, or which floor spot got a piece. Tap an answer, go back, skip or filter by question type. Cream and brown, one question at a time, like flash cards.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf9f5,#1b1410);--card:light-dark(#f7f1eb,#2a1f18);--line:light-dark(#d9c8b9,#4b3a2e);--ink:light-dark(#2a1a10,#f5ebe2);--dim:light-dark(#6f5a4b,#bda896);--brand:light-dark(#6b2a00,#f3c08f);--on:light-dark(#fff8f1,#2a1508);--peach:light-dark(#fbd9b2,#5a3817)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Geist,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}h1{font-size:30px;line-height:1.1;margin:0;color:var(--brand)}h2{font-size:24px;line-height:1.2;margin:0}p{margin:0}.dim{color:var(--dim)}.sm{font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+button{font:inherit;font-weight:600;color:inherit;min-height:44px;border-radius:22px;border:1px solid var(--line);background:none;padding:0 16px;cursor:pointer}button:hover{background:var(--peach)}button[aria-pressed=true]{background:var(--peach);border-color:var(--brand)}:focus-visible{outline:3px solid #d99a00;outline-offset:2px}button:disabled{opacity:.4}#pp{flex:none}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px}
+#pic{width:100%;aspect-ratio:480/300;border-radius:10px;background:#0003 0 0/100% 800% no-repeat}
+input{width:100%;accent-color:var(--brand);min-height:32px;margin:0}
+#ans{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#ans button{min-height:58px;font-size:18px;background:var(--brand);color:var(--on);border:0;border-radius:12px}#ans button[aria-pressed=true]{outline:4px solid #d99a00}[hidden]{display:none!important}
+</style></head><body><main>
+<div class="row sp"><h1>Train Parallax</h1><span id="n" class="dim" role="status"></span></div><div class="bar"><i id="bar" style="width:0"></i></div>
+<div class="row" id="kinds"></div>
+<section class="card" id="q"><p>Loading questions…</p></section>
+<p class="dim sm" id="note">Answers save as you go. Only say what you can see. “Can't tell” is useful too.</p></main>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const K={all:'All',who:'Who scored',spot:'What is there',floor:'Which floor spot'};
+let Q=[],A={},db=null,kind='all',cur=null,f=0,timer=0,hist=[],N=8;
+const list=()=>Q.filter(q=>kind==='all'||q.kind===kind),cap=s=>s[0].toUpperCase()+s.slice(1),clock=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const ask=q=>q.kind==='who'?`Who scored the ${q.piece} in the green ring?`:q.kind==='spot'?'What is scored on the ringed spot?':`${cap(q.al)} just got 2 points. Which floor spot got a piece?`;
+const opts=q=>q.kind==='who'?q.opts.map(t=>[t,t]):q.kind==='spot'?[['cone','Cone'],['cube','Cube'],['none','Nothing']]:[1,2,3,4,5,6,7,8,9].map(n=>[String(n),n]).concat([['none','None of them']]);
+function stats(){const l=list(),d=l.filter(q=>A[q.id]).length;$('n').textContent=`${d} of ${l.length} answered`;$('bar').style.width=(l.length?100*d/l.length:0)+'%';
+ $('kinds').innerHTML=Object.entries(K).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===kind}">${v}</button>`).join('')}
+function show(){const[c,w]=cur.at;$('pic').style.backgroundPosition=`${w>1?100*c/(w-1):0}% ${100*f/(N-1)}%`;$('t').value=f}
+function play(on){clearInterval(timer);timer=0;if(on&&!matchMedia('(prefers-reduced-motion:reduce)').matches)timer=setInterval(()=>{f=(f+1)%N;show()},450);$('pp').textContent=timer?'Pause':'Play'}
+function draw(q){cur=q;stats();if(!q){clearInterval(timer);$('q').innerHTML=`<h2>${list().length?'All done here':'No questions yet'}</h2><p>${list().length?'Thank you. Tell Claude you’re finished, and it will use your answers.':'Check back after more matches are scored.'}</p>`;return}
+ f=0;const a=A[q.id]?.a;$('q').innerHTML=`<p class="dim">Qual ${q.match}, ${q.al} alliance, ${clock(q.t)} into the match</p><h2>${ask(q)}</h2><div id="pic" role="img" aria-label="Flipbook of the moment" style="background-image:url('m${+q.match}.webp');background-size:${100*q.at[1]}% ${100*N}%"></div><div class="row" style="flex-wrap:nowrap"><button id="pp">Pause</button><input id="t" type="range" min="0" max="${N-1}" value="0" aria-label="Picture"></div><div id="ans">${opts(q).map(([v,l])=>`<button data-a="${esc(v)}" aria-pressed="${a===v}">${esc(l)}</button>`).join('')}</div><div class="row sp"><button id="back"${hist.length?'':' disabled'}>Back</button><button data-a="unsure" aria-pressed="${a==='unsure'}">Can't tell</button></div>`;
+ show();play(true);$('pp').onclick=()=>play(!timer);$('t').oninput=()=>{play(false);f=+$('t').value;show()};$('back').onclick=()=>draw(hist.pop());
+ const i=next(q);if(i)new Image().src='m'+i.match+'.webp'}
+const next=q=>{const l=list(),i=l.indexOf(q);return l.slice(i+1).concat(l.slice(0,i+1)).find(x=>x!==q&&!A[x.id])};
+async function save(q,v){const old=A[q.id];A[q.id]={a:v,kind:q.kind,said:q.said||'',at:new Date().toISOString()};hist.push(q);draw(next(q));
+ try{if(!db)throw 0;await db.doc('answers/'+q.id).set(A[q.id]);$('note').textContent='Saved.'}catch{old?A[q.id]=old:delete A[q.id];hist=hist.filter(x=>x!==q);draw(q);$('note').textContent=db?"That answer didn't save. Try it again.":'Answers can only be saved on the claude.ai copy of this page, signed in.'}}
+$('q').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&cur)save(cur,b.dataset.a)});
+$('kinds').onclick=e=>{const b=e.target.closest('[data-k]');if(b){kind=b.dataset.k;hist=[];draw(list().find(q=>!A[q.id]))}};
+(async()=>{try{const d=await(await fetch('questions.json')).json();N=d.size[2];const by={};for(const q of d.questions)(by[q.kind]??=[]).push(q);const g=Object.values(by);for(let i=0;g.some(x=>x[i]);i++)for(const x of g)if(x[i])Q.push(x[i])}catch{$('q').innerHTML="<p>The questions didn't load. Reload to try again.</p>";return}
+ draw(Q[0]);db=await window.claude?.use?.('db').catch(()=>null)??null;if(!db)return;let first=true;db.collection('answers').onSnapshot(s=>{for(const x of s.docs)if(x.data())A[x.id]=x.data();if(first){first=false;if(!hist.length)draw(list().find(q=>!A[q.id]))}else stats()},()=>{})})();
+}
+</script></body></html>
