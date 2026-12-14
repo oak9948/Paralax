@@ -39,9 +39,10 @@ def rows(sql: str, *args) -> list:
         con.close()
 
 
-def paths(meta: dict, start: float, end: float) -> dict:
+def paths(meta: dict, start: float, end: float, place=lambda x, y: (x, y)) -> dict:
     """{team: [[match second, x, y], ...]} at PATH_HZ, and {team: seconds seen,
-    metres driven} from a replay's frames."""
+    metres driven} from a replay's frames. ``place``: the position a robot can
+    really be in, or None."""
     fps = float(meta.get("_fps") or 30.0)
     got: dict = {}
     for f in meta["frames"]:
@@ -50,8 +51,9 @@ def paths(meta: dict, start: float, end: float) -> dict:
             continue
         for r in f.get("robots") or []:
             p = r.get("field_pos")
-            if r.get("team_number") and p and p[0] is not None:
-                got.setdefault(str(r["team_number"]), []).append((t, float(p[0]), float(p[1])))
+            p = place(float(p[0]), float(p[1])) if r.get("team_number") and p and p[0] is not None else None
+            if p:
+                got.setdefault(str(r["team_number"]), []).append((t, *p))
     out = {}
     for team, pts in got.items():
         pts.sort()
@@ -100,6 +102,7 @@ def base(tba_match: dict) -> dict:
 
 
 def match_2023(res: dict, tba_match: dict) -> dict:
+    from web.chargedup import field as F
     off, sb = res["official"], tba_match["score_breakdown"]
     low = sum(w[1] == "low" for w in off["node_wrong"])
     high = len(off["node_wrong"]) - low
@@ -133,7 +136,7 @@ def match_2023(res: dict, tba_match: dict) -> dict:
         meta["_fps"] = video_fps(rep["source_video_path"])
         c = res["clock"]
         out["tracked"] = tracked(meta, int(c["start"] * meta["_fps"]), int(c["end"] * meta["_fps"]))
-        out["paths"] = paths(meta, c["start"], c["end"])
+        out["paths"] = paths(meta, c["start"], c["end"], F.drivable)
     return out
 
 

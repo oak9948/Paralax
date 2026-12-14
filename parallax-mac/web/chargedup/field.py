@@ -55,6 +55,25 @@ def from_wall(alliance: str, x: float) -> float:
     return x if alliance == "blue" else LENGTH - x
 
 
+ROBOT_HALF_M = 0.38                   # centre to bumper edge, at its smallest
+SLIP_M = 0.75                         # further in than this is no small error
+
+
+def drivable(x: float, y: float):
+    """The nearest place a robot's centre can be, or None when (x, y) is too far
+    inside a grid or outside the field to be a small error. The main camera is
+    about 0.4 m off, so robots pressed against a grid can come out inside it."""
+    r, gx, gy = ROBOT_HALF_M, GRID_DEPTH + ROBOT_HALF_M, GRID_WIDTH + ROBOT_HALF_M
+    nx, ny = min(max(x, r), LENGTH - r), min(max(y, r), WIDTH - r)
+    wall = min(nx, LENGTH - nx)
+    if wall < gx and ny < gy:            # inside a grid: out by the nearer side
+        if gx - wall <= gy - ny:
+            nx = gx if nx < LENGTH / 2 else LENGTH - gx
+        else:
+            ny = gy
+    return (nx, ny) if float(np.hypot(nx - x, ny - y)) <= SLIP_M else None
+
+
 def node_y(col: int) -> float:
     return FIRST_NODE_Y + NODE_STEP_Y * col
 

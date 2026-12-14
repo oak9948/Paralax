@@ -99,6 +99,15 @@ def test_the_match_clock_comes_from_both_countdowns():
     assert match.match_clock(rows[:5]) is None
 
 
+def test_a_robot_is_never_inside_the_grid():
+    edge = F.GRID_DEPTH + F.ROBOT_HALF_M
+    assert F.drivable(1.3, 2.0) == (pytest.approx(edge), 2.0)
+    assert F.drivable(F.LENGTH - 1.3, 2.0) == (pytest.approx(F.LENGTH - edge), 2.0)
+    assert F.drivable(0.3, 2.5) is None and F.drivable(8.0, -2.0) is None
+    assert F.drivable(5.0, 4.0) == (5.0, 4.0)
+    assert F.drivable(1.0, 7.0) == (1.0, 7.0)                 # beside the grid is open floor
+
+
 # ------------------------------------------------------------------ pieces
 def trace(state, piece="cone", hz=5):
     """``state``: one character per second: . empty, # hidden, X filled."""
