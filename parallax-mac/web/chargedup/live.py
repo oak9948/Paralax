@@ -44,6 +44,7 @@ CONFIRM_S = 10.0              # after auto, teleop's clock must show within this
 PRE_S, POST_S = 10.0, 15.0    # clip: before the start, after the final buzzer
 SEGMENT_S = 4.0
 KEEP_S = 600.0                # recorded stream kept that no match needs, seconds
+GIVE_UP_S = 900.0             # a live address that stays down this long: the broadcast is over
 FIND_EVERY_S = 10.0           # looking for the score box (a median of 1080p frames) costs ~1 s
 POOL_EVERY_S = 2.0            # frames for that, this far apart ...
 POOL = 9                      # ... this many
@@ -293,6 +294,7 @@ class Recorder:
         self.procs: list = []
         self.part, self.offset, self.read_lines, self.done = 0, 0.0, 0, False
         self.last_t1 = 0.0
+        self.last_new = time.time()
         self.stopping = False
 
     def _inputs(self) -> list:
@@ -346,9 +348,14 @@ class Recorder:
                 self.last_t1 = s.t1
                 out.append(s)
             self.read_lines = len(lines)
+        if out:
+            self.last_new = time.time()
         ff = self.procs[-1] if self.procs else None
         if not out and ff is not None and ff.poll() is not None and not self.stopping:
             if self.is_file:
+                self.done = True
+            elif time.time() - self.last_new > GIVE_UP_S:
+                self.log(f"[live] nothing new for {GIVE_UP_S / 60:.0f} min: the stream is over")
                 self.done = True
             else:                         # the stream dropped: open it again
                 self.log(f"[live] stream ended or dropped (ffmpeg {ff.returncode}); reopening in 10 s")

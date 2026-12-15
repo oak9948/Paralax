@@ -78,13 +78,14 @@ def teams(event: str) -> None:
 
 
 def live(a) -> None:
+    import signal
     from web.chargedup.live import Live
     run = Live(a.event, a.source, out=a.out, realtime=a.realtime, score=a.score, notify=a.notify,
                pre_s=a.pre, post_s=a.post, segment_s=a.segment)
-    try:
-        clips = run.run()
-    except KeyboardInterrupt:
-        clips = run.clips
+    stop = []
+    for sig in (signal.SIGINT, signal.SIGTERM):  # Ctrl-C or kill: finish cleanly (a background job
+        signal.signal(sig, lambda *_: stop.append(1))   # ignores Ctrl-C unless asked)
+    clips = run.run(stop=lambda: bool(stop))
     print(f"{len(clips)} clip(s):")
     for c in clips:
         print(f"  {c['match'] or c['label'] or '?':>16}  {c['clip']}  (match {c['start_in_clip']}-{c['end_in_clip']} s)")

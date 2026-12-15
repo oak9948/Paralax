@@ -24,6 +24,13 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
+**The whole event** (128 of 130 quals; qm99's video was taken down and qm77's link is a team's own camera): grid spots
+6,570 / 6,912 (95.1%), each robot docked or not 1,381 / 1,536 (89.9%). Of the 342 grid spots that differ, 308 are on
+the floor row, and one place stands out: blue floor spots 1-3 get a cube that is not there 81 times, 63 of them in the
+last 30 seconds. Blue robots park in front of those spots for the endgame, and their bumpers fall inside cube purple
+(hue 114-140). A narrower purple does not help: from 120 up it loses real cubes on every row. The next step is to
+discount a fill while a robot stands in front of the spot (the corner pass already has its box).
+
 Who scored a piece is in no official record. Checked by eye, without seeing the answer, on 24 random pieces from two
 matches (qm33, qm42): 21 of the 22 that could be judged were right. The miss was a robot reaching diagonally past a
 partner parked in front of the spot.
@@ -64,11 +71,41 @@ The app does all of it when it tracks a 2023 match. From the command line:
 .venv/bin/python scripts/chargedup.py teams 2023cur
 ```
 
-On a Mac mini M4, `score` (no full-field tracker) takes about 3 minutes a match and the app 23 to 28. Close other apps,
-and run one match at a time: two jobs at once run a 16 GB Mac out of memory and fill its disk with swap.
+On a Mac mini M4, `score` (no full-field tracker) takes about 2 minutes a match (qm126: 143 s before December 14,
+113 s after, with the same result: the score box's text is read 8 crops at a time, the two corner cameras are followed
+side by side, and the grids and charge stations are watched while the robot pass runs). The app takes 16 to 37
+minutes, most of it SAM 2 following robots in the main view. Close other apps, and run one match at a time: two jobs at
+once run a 16 GB Mac out of memory and fill its disk with swap.
 
 The app switches off its own per-match camera checks for 2023 events (they look for 2026 tags) and re-poses the corner
 cameras on the grid tags instead.
+
+## Live streams: match starts and clips
+
+```bash
+.venv/bin/python scripts/chargedup.py live 2023cur https://www.twitch.tv/firstinspires_curie --score --notify
+```
+
+The source can be a YouTube or Twitch page (read through yt-dlp, no sign-in), an `.m3u8`, `rtmp://` or `srt://`
+address, or a recording (`--realtime` plays a file at its own speed, as if it were live). It:
+
+1. copies the stream, without re-encoding, into 4-second pieces (`data/live/<event>/buffer`, the last 10 minutes kept);
+2. reads the score box's clock twice a second. A clock counting down from 15 is a **match start**: it is announced
+   (log, `events.jsonl`, and a macOS notification with `--notify`) about 1.5 seconds after the clock starts, plus the
+   stream's own delay. The start counts as a match once teleop's clock follows; the last 15 seconds of a match also
+   count 15 to 0, and those are dropped;
+3. names the match from the strip above the scores ("Qualification 88 of 130" becomes `2023cur_qm88`; playoffs
+   `sf<n>m1`, finals `f1m<n>`);
+4. 15 seconds after the final buzzer, joins the pieces from 10 seconds before the start into
+   `data/live/<event>/clips/<match key>.mp4` (+ a `.json` with where the match is in the clip). `--score` then scores
+   each clip as it comes; at about 2 minutes a match the Mac keeps up with an event.
+
+`status.json` holds the state (the match running now, clips made, clips scored). Nothing here runs a model, so
+watching costs a little of the processor (about 12 times faster than real time on a recording).
+
+Checked on three Curie quals joined into one stream: all three starts, ends and names found, starts within half a
+second of what the scorer reads from each clip, and on the same stream served live over HLS at its own speed.
+`data/live/` is not in git: broadcast pictures show people.
 
 ## Another 2023 event
 
@@ -88,7 +125,11 @@ full-field camera only the robots are tracked.
 
 - Only Curie has been set up and tested.
 - Floor pieces next to a spot, or tipped cones the referees did or did not count, cause most of the differences.
-- Floor spots are the weakest: cones tip over, and the barrier and docked robots hide them.
+- Floor spots are the weakest: cones tip over, and the barrier and docked robots hide them. Blue bumpers in front of
+  a floor spot can pass for a cube (see Accuracy).
+- Live: a broadcast without the score box, or with a different overlay, gives no starts. YouTube sometimes asks the
+  Mac to sign in "to confirm you're not a bot"; Parallax does not, so such a stream or video cannot be read until it
+  stops asking.
 - A robot hidden behind its partners on a charge station is worked out, not seen: it is counted when every other robot
   of the alliance is accounted for.
 - A piece that is knocked off a spot and not replaced is not counted.
