@@ -103,6 +103,7 @@ def base(tba_match: dict) -> dict:
 
 def match_2023(res: dict, tba_match: dict) -> dict:
     from web.chargedup import field as F
+    from web.chargedup.match import match_seconds
     off, sb = res["official"], tba_match["score_breakdown"]
     low = sum(w[1] == "low" for w in off["node_wrong"])
     high = len(off["node_wrong"]) - low
@@ -126,7 +127,7 @@ def match_2023(res: dict, tba_match: dict) -> dict:
                 "dock": [off["dock_right"], off["dock_total"]],
                 "named": [sum(p["team"] is not None for p in res["pieces"]), len(res["pieces"])]},
         "links": [[res["links"][al], len(sb[al].get("links") or [])] for al in ("red", "blue")],
-        "line": {al: [[round(max(0, t - res["clock"]["start"]), 1), s] for t, _d, s in res["score_box"][al]]
+        "line": {al: [[round(max(0, match_seconds(res["clock"], t)), 1), s] for t, _d, s in res["score_box"][al]]
                  for al in ("red", "blue")},
         "teams": {t: {k: v[k] for k in ("pieces", "auto", "points", "high", "mid", "low", "cones", "cubes", "cycle_s",
                                         "auto_balance", "endgame_balance")} for t, v in res["teams"].items()}})

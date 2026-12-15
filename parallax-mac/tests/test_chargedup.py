@@ -1,6 +1,7 @@
 """2023 CHARGED UP (web/chargedup): geometry, pieces, who scored, balancing. No
 video and no models: synthetic traces and rows, and the stored 2023cur data."""
 import json
+from types import SimpleNamespace
 
 import cv2
 import numpy as np
@@ -97,6 +98,41 @@ def test_the_match_clock_comes_from_both_countdowns():
     rows = [R(t=6.5 + k, clock=15 - k) for k in range(1, 15)] + [R(t=24.5 + k, clock=135 - k) for k in range(130)]
     assert match.match_clock(rows) == {"start": 6.5, "auto_end": 21.5, "teleop": 24.5, "end": 159.5}
     assert match.match_clock(rows[:5]) is None
+
+
+def _countdown(*shown, t0=24.5, step=0.5):
+    """Score box readings every ``step`` s of a teleop clock that shows ``shown``
+    stretches [(from, to)] of the count, one after the other."""
+    out, t = [SimpleNamespace(t=t0 - 3 + k * step, clock=135) for k in range(int(3 / step))], t0   # waiting
+    for a, b in shown:
+        left = float(a)
+        while left > b:
+            out.append(SimpleNamespace(t=round(t, 2), clock=int(np.ceil(left))))
+            t, left = t + step, left - step
+    return out + [SimpleNamespace(t=round(t + k * step, 2), clock=0) for k in range(20)]
+
+
+def test_a_video_that_misses_the_end_of_the_match_ends_when_the_clock_gets_to_0():
+    auto = [SimpleNamespace(t=6.5 + k, clock=15 - k) for k in range(1, 15)]
+    whole = match.match_clock(auto + _countdown((135, 0)))
+    assert "cuts" not in whole and abs(whole["end"] - 159.5) <= 0.75
+    cut = match.match_clock(auto + _countdown((135, 14)))          # 2023gal qm27: 14, then 0
+    assert cut["start"] == whole["start"] and cut["teleop"] == whole["teleop"]
+    assert cut["end"] == 24.5 + 121.0 and len(cut["cuts"]) == 1
+    assert abs(cut["cuts"][0]["lost"] - 14.0) <= 1.0
+    assert abs(match.match_seconds(cut, cut["end"]) - (whole["end"] - whole["start"])) <= 1.0
+
+
+def test_a_jump_in_the_middle_of_teleop_is_missing_video_but_a_misread_is_not():
+    rows = _countdown((135, 80), (60, 0))
+    got = match.match_clock(rows)
+    assert abs(got["end"] - (24.5 + 115.0)) <= 1.0 and abs(got["cuts"][0]["lost"] - 20.0) <= 1.0
+    rows = _countdown((135, 0))
+    for r in rows:                       # "118" .. "110" read as "18" .. "10"
+        if 110 <= r.clock <= 118:
+            r.clock -= 100
+    got = match.match_clock(rows)
+    assert "cuts" not in got and abs(got["end"] - 159.5) <= 0.75
 
 
 def test_a_robot_is_never_inside_the_grid():

@@ -19,30 +19,103 @@ from web.chargedup import balance, calibrate, deduce, nodes, robots, scorebox, s
 from web.chargedup import field as F
 
 AUTO_S, TELEOP_S = 15.0, 135.0
+CUT_S = 2.5                            # the clock this far off its own count: video is missing there
+MIN_COUNT = 6                          # readings (3 s) that must agree to be part of the count
 SET_ASIDE = ("more likely a robot on the charge station than a piece: endgame, a floor spot the station hides "
              "from the corner camera, the colour of the alliance's bumpers, and no score box jump")
 ROW_CODE = {name: code for code, name in F.ROW_NAMES.items()}
 VERSION = 1
 
 
+def _counts(rows: list) -> list:
+    """[[(t, ends at)]]: runs of clock readings that count down together. ``rows``:
+    [(video s, video s the reading says the match ends)]. Readings off the count are
+    misreads, unless 3 in a row agree with each other: then the count jumped. A run
+    that the count comes back from was misread too."""
+    runs, odd = [], []
+    for t, e in rows:
+        if runs and abs(e - np.median([x for _t, x in runs[-1][-9:]])) <= CUT_S / 2:
+            runs[-1].append((t, e))
+            odd = []
+            continue
+        odd.append((t, e))
+        if len(odd) >= 3 and np.ptp([x for _t, x in odd[-3:]]) <= CUT_S / 2:
+            fresh, odd = odd[-3:], []
+            back = next((k for k, r in enumerate(runs)
+                         if abs(np.median([x for _t, x in fresh]) - np.median([x for _t, x in r])) <= CUT_S / 2), None)
+            if back is None:
+                runs.append(fresh)
+            else:
+                runs = runs[:back + 1]
+                runs[-1] += fresh
+    return runs
+
+
 def match_clock(readings: list) -> Optional[dict]:
     """{"start", "auto_end", "teleop", "end"} in video seconds from the score
-    box's clock, which counts 15..0, then 135..0. None when it was not read."""
-    auto, tele = [], []
-    for r in readings:
-        if r.clock is None:
-            continue
-        if 1 <= r.clock <= 15:
-            auto.append(r.t - (AUTO_S - r.clock))
-        elif 16 <= r.clock <= 135:
-            tele.append(r.t - (TELEOP_S - r.clock))
-    if len(tele) < 10:
+    box's clock, which counts 15..0, then 135..0. None when it was not read.
+
+    Some official videos miss a stretch (the last 14 s of 2023gal quals 14 and 27):
+    the count jumps there. ``end`` is when the clock itself gets to 0, and the missing
+    stretches are listed in ``cuts``: [{"t": video s, "lost": match s not shown}]."""
+    rows = [(r.t, r.clock) for r in readings if r.clock is not None]
+    k = next((i for i, (_t, c) in enumerate(rows) if 16 <= c <= 135
+              and sum(16 <= d <= 135 for _u, d in rows[i:i + 5]) >= 3), None)
+    if k is None or sum(16 <= c <= 135 for _t, c in rows) < 10:
         return None
-    teleop = float(np.median(tele))
-    near = [a for a in auto if 10 <= teleop - a <= 25]     # not the last 15 s of teleop
-    start = float(np.median(near)) if near else teleop - AUTO_S - 3.0
-    return {"start": round(start, 2), "auto_end": round(start + AUTO_S, 2),
-            "teleop": round(teleop, 2), "end": round(teleop + TELEOP_S, 2)}
+    runs = _chain([r for r in _counts([(t, t + c) for t, c in rows[k:] if 0 < c < TELEOP_S])   # it waits at 135
+                   if len(r) >= MIN_COUNT])
+    if not runs:
+        return None
+    teleop = _ends(runs[0], rows) - TELEOP_S
+    cuts = [{"t": round((a[-1][0] + b[0][0]) / 2, 2), "lost": round(_ends(a) - _ends(b), 1)}
+            for a, b in zip(runs, runs[1:])]
+
+    end, t_last = _ends(runs[-1], rows), runs[-1][-1][0]
+    for i, (t, c) in enumerate(rows):    # did it jump straight to 0, and stay there?
+        soon = [d for u, d in rows[i:] if u <= t + 3.0]
+        if t > t_last and c == 0 and len(soon) >= 3 and not any(soon):
+            if t < end - CUT_S:
+                cuts.append({"t": round((t_last + t) / 2, 2), "lost": round(end - t, 1)})
+                end = t
+            break
+
+    autos = [(t - (AUTO_S - c), c) for t, c in rows[:k] if 1 <= c <= 15]
+    near = [x for x, _c in autos if 10 <= teleop - x <= 25]      # the clock also waits at 15
+    if near:
+        start = float(np.median(near))
+    else:
+        start, count = teleop - AUTO_S - 3.0, [x for x, c in autos if c < 15][-9:]
+        if len(count) >= 3 and np.ptp(count) <= CUT_S:           # part of auto is missing
+            start = float(np.median(count))
+            cuts.insert(0, {"t": round(rows[k][0], 2), "lost": round(start + AUTO_S + 3.0 - teleop, 1)})
+    out = {"start": round(start, 2), "auto_end": round(start + AUTO_S, 2),
+           "teleop": round(teleop, 2), "end": round(end, 2)}
+    return {**out, "cuts": cuts} if cuts else out
+
+
+def _chain(runs: list) -> list:
+    """The runs of _counts() that fit one match: missing video only ever brings the end
+    nearer, by CUT_S or more. The choice with the most readings."""
+    best: list = []                      # per run: (readings, the chain up to it)
+    for i, r in enumerate(runs):
+        n, chain = max([b for j, b in enumerate(best) if _ends(r) <= _ends(runs[j]) - CUT_S],
+                       key=lambda b: b[0], default=(0, []))
+        best.append((n + len(r), chain + [r]))
+    return max(best, key=lambda b: b[0])[1] if best else []
+
+
+def _ends(run: list, rows: Optional[list] = None) -> float:
+    """When a run of _counts() says the match ends. With ``rows``, from its readings of
+    16 s and more when there are enough (the digits read best)."""
+    left = dict(rows or ())
+    big = [e for t, e in run if left.get(t, 0) >= 16]
+    return float(np.median(big if len(big) >= 5 else [e for _t, e in run]))
+
+
+def match_seconds(clock: dict, t: float) -> float:
+    """Seconds since the match started at video second ``t``, missing video counted."""
+    return t - clock["start"] + sum(c["lost"] for c in clock.get("cuts") or () if c["t"] <= t)
 
 
 def tracker_rows(meta: Optional[dict], fps: float) -> list:
@@ -149,6 +222,7 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
             "stations": stations, "tracks": scoring.link(seen), "grid_tags": tags,
             "corner_pictures": len(seen), "seconds": time.time() - t_begin, "behind_station": behind,
             "traces": traces, "segments": segs, "seen": seen,     # all of it, to try rules on without the video
+            "clock_rows": [(r.t, r.clock) for r in box["readings"] if r.clock is not None],
             "score_box": {al: scorebox.steps(box["readings"], al) for al in ("red", "blue")}}
 
 
@@ -159,6 +233,8 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
     tracks = copy.deepcopy(tracks)           # obs stays as it was seen
     deduced = deduce.name_tracks(tracks, rows, roster)
     pieces = scoring.score_pieces(obs["fills"], tracks, clock["start"], clock["teleop"], rows, roster)
+    for p in pieces:
+        p.match_s = match_seconds(clock, p.fill.t)
     behind, set_aside = obs.get("behind_station") or {}, []
     if any(behind.values()):
         draft = {"pieces": [p.public() for p in pieces], "clock": clock, "score_box": obs["score_box"],

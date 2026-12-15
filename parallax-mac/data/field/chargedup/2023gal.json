@@ -1,0 +1,31 @@
+{
+ "event_key": "2023gal",
+ "note": "Landmarks clicked on the median frame of qm1 (full composite pixels). Corner views also use the AprilTags decoded in each match. Cones hid the left view's top-row bands.",
+ "frame_size": [1920, 1080],
+ "cameras": {
+  "main": {"crop": [0, 0, 1920, 608], "masks": [[1630, 40, 290, 112], [0, 40, 286, 112]],
+   "lens": {"f": 868, "cx": 960, "cy": 500, "k1": -0.334, "k2": 0.108},
+   "seed": {"at": [8.27, 15.6, 3.0], "look": [8.27, 3.0, 0.0]},
+   "landmarks": [
+    ["tag:3", 409, 424], ["tag:2", 459.7, 395.2], ["tag:1", 501, 373.5],
+    ["tag:6", 1394, 398.5], ["tag:7", 1343.3, 373.2], ["tag:8", 1299.7, 353],
+    ["cs:red:field:near", 652.5, 421], ["cs:red:field:far", 690.6, 382.5], ["cs:red:grid:near", 531.9, 430.6],
+    ["cs:blue:field:near", 1140.6, 410], ["cs:blue:field:far", 1100.6, 373.7], ["cs:blue:grid:near", 1266.3, 411.9],
+    ["mid:far", 895.7, 357], ["loading:red", 1062.5, 507], ["loading:blue", 724, 515]]},
+  "corner_left": {"crop": [0, 619, 931, 446], "masks": [[772, 118, 159, 328]],
+   "lens": {"f": 1130, "cx": 465, "cy": 250, "k1": -0.28, "k2": 0.0},
+   "seed": {"at": [8.05, 9.1, 0.78], "look": [15.7, 2.5, 0.6]},
+   "landmarks": [
+    ["pole:red:M:8", 124.7, 794.3], ["pole:red:M:6", 243.3, 791.4], ["pole:red:M:5", 297.9, 791.3],
+    ["pole:red:M:2", 439.7, 789.3], ["pole:red:M:0", 517, 789.3],
+    ["cs:red:field:near", 619.5, 920]]},
+  "corner_right": {"crop": [995, 619, 918, 446], "masks": [[0, 118, 145, 328]],
+   "lens": {"f": 1112, "cx": 459, "cy": 270, "k1": -0.33, "k2": 0.0},
+   "seed": {"at": [8.38, 8.6, 0.79], "look": [0.8, 2.5, 0.6]},
+   "landmarks": [
+    ["pole:blue:T:0", 1416.4, 742.1], ["pole:blue:T:2", 1497.4, 740],
+    ["pole:blue:M:8", 1790.7, 796.4], ["pole:blue:M:6", 1669, 792.9], ["pole:blue:M:5", 1612.9, 791.4],
+    ["pole:blue:M:3", 1513.6, 790.7], ["pole:blue:M:2", 1468.6, 790],
+    ["cs:blue:field:near", 1286.4, 925.7]]}
+ }
+}
