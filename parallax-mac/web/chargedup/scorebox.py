@@ -72,8 +72,8 @@ def _part(panel, f):
     return (int(x + f[0] * w), int(y + f[1] * h), int((f[2] - f[0]) * w), int((f[3] - f[1]) * h))
 
 
-def read_number(crop: np.ndarray, dark_text: bool = False, slash: bool = False) -> Optional[str]:
-    import pytesseract
+def _prep(crop: np.ndarray, dark_text: bool = False) -> np.ndarray:
+    """A crop as tesseract reads it best: black text on white, x3, with a margin."""
     g = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
     g = cv2.resize(g, None, fx=3, fy=3, interpolation=cv2.INTER_CUBIC)
     if not dark_text:                    # white digits on a coloured panel
@@ -82,10 +82,35 @@ def read_number(crop: np.ndarray, dark_text: bool = False, slash: bool = False) 
         g = np.where((g > 150) & (sat < 110), 0, 255).astype(np.uint8)
     else:
         g = cv2.threshold(g, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]
-    g = cv2.copyMakeBorder(g, 25, 25, 25, 25, cv2.BORDER_CONSTANT, value=255)
+    return cv2.copyMakeBorder(g, 25, 25, 25, 25, cv2.BORDER_CONSTANT, value=255)
+
+
+def _allowed(slash: bool) -> str:
+    return "0123456789" + ("/:" if slash else ":")
+
+
+def read_number(crop: np.ndarray, dark_text: bool = False, slash: bool = False) -> Optional[str]:
+    import pytesseract
     txt = pytesseract.image_to_string(
-        g, config="--psm 7 -c tessedit_char_whitelist=0123456789" + ("/:" if slash else ":"))
+        _prep(crop, dark_text), config="--psm 7 -c tessedit_char_whitelist=" + _allowed(slash))
     return txt.strip().replace(" ", "") or None
+
+
+def read_many(items: list, workers: int = 8) -> list:
+    """read_number() for many crops: [(_prep(crop), slash)] -> [text or None].
+    Each is still read alone (tesseract reads a page of them differently), but
+    several at a time: most of a read is starting tesseract (~60 ms), and the
+    cores are idle while the score box is read."""
+    from concurrent.futures import ThreadPoolExecutor
+    import pytesseract
+
+    def one(item):
+        img, slash = item
+        txt = pytesseract.image_to_string(img, config="--psm 7 -c tessedit_char_whitelist=" + _allowed(slash))
+        return txt.strip().replace(" ", "") or None
+
+    with ThreadPoolExecutor(workers) as ex:
+        return list(ex.map(one, items))
 
 
 def _ink(crop: np.ndarray, dark_text: bool = False) -> np.ndarray:
@@ -160,8 +185,10 @@ class Reading:
     red_charge: float = 0.0
 
 
-def read_match(video, t0: float = 0.0, t1: Optional[float] = None, step: float = STEP_S) -> dict:
-    """{"box": ..., "readings": [Reading]} over the video, or box None."""
+def read_match(video, t0: float = 0.0, t1: Optional[float] = None, step: float = STEP_S,
+               batch: bool = True) -> dict:
+    """{"box": ..., "readings": [Reading]} over the video, or box None. ``batch``:
+    the clock and links read all at once at the end (read_many)."""
     cap = cv2.VideoCapture(str(video))
     fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
@@ -183,6 +210,7 @@ def read_match(video, t0: float = 0.0, t1: Optional[float] = None, step: float =
         spots[al] = (_part(p, SCORE), False, False)
         spots[f"{al}_links"] = (_part(p, LINKS), False, True)
     last: dict = {}
+    pending: list = []
     out, every, i = [], max(1, int(round(step * fps))), int(t0 * fps)
     cap.set(cv2.CAP_PROP_POS_FRAMES, i)
     while i <= t1 * fps:
@@ -199,8 +227,13 @@ def read_match(video, t0: float = 0.0, t1: Optional[float] = None, step: float =
                 old = last.get(k)
                 if old is None or np.abs(g - old[0]).mean() > CHANGE_TOL / 3 and \
                         np.percentile(np.abs(g - old[0]), 98) > 40:
-                    old = (g, read_score(c) if k in ("blue", "red")
-                           else _parse(read_number(c, dark, slash), k))
+                    if k in ("blue", "red"):
+                        old = (g, read_score(c))
+                    elif batch:          # read later, all at once
+                        pending.append((_prep(c, dark), slash))
+                        old = (g, _Later(len(pending) - 1))
+                    else:
+                        old = (g, _parse(read_number(c, dark, slash), k))
                     last[k] = old
                 setattr(r, k, old[1])
             for al in ("blue", "red"):
@@ -208,7 +241,20 @@ def read_match(video, t0: float = 0.0, t1: Optional[float] = None, step: float =
             out.append(r)
         i += 1
     cap.release()
+    if pending:
+        texts = read_many(pending)
+        for r in out:
+            for k in spots:
+                v = getattr(r, k)
+                if isinstance(v, _Later):
+                    setattr(r, k, _parse(texts[v.i], k))
     return {"box": asdict(box), "readings": clean(out)}
+
+
+@dataclass(frozen=True)
+class _Later:
+    """A crop waiting in read_match's batch."""
+    i: int
 
 
 def _parse(txt: Optional[str], key: str) -> Optional[int]:

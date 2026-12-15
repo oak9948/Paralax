@@ -13,6 +13,13 @@
 
     .venv/bin/python scripts/chargedup.py teams 2023cur
         Table of every team over the event's analysed matches.
+
+    .venv/bin/python scripts/chargedup.py live 2023cur <YouTube/Twitch page, .m3u8 or video file> [--score]
+        Watch a live stream: says when each match starts (from the score box's
+        clock, a second or two after it does) and cuts a clip of every match into
+        data/live/<event>/clips/<match key>.mp4 as soon as it is over. --score
+        scores each clip as it comes (about 2.5 min a match). A recording works
+        too (--realtime plays it at its own speed, as if it were live).
 """
 from __future__ import annotations
 
@@ -70,6 +77,19 @@ def teams(event: str) -> None:
     print(json.dumps({"accuracy": e["accuracy"]}))
 
 
+def live(a) -> None:
+    from web.chargedup.live import Live
+    run = Live(a.event, a.source, out=a.out, realtime=a.realtime, score=a.score, notify=a.notify,
+               pre_s=a.pre, post_s=a.post, segment_s=a.segment)
+    try:
+        clips = run.run()
+    except KeyboardInterrupt:
+        clips = run.clips
+    print(f"{len(clips)} clip(s):")
+    for c in clips:
+        print(f"  {c['match'] or c['label'] or '?':>16}  {c['clip']}  (match {c['start_in_clip']}-{c['end_in_clip']} s)")
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -77,11 +97,21 @@ def main(argv=None) -> None:
         p = sub.add_parser(name)
         for a in args:
             p.add_argument(a)
+    p = sub.add_parser("live", help="match starts and clips from a live stream")
+    p.add_argument("event")
+    p.add_argument("source", help="YouTube/Twitch page, .m3u8/rtmp/srt address or a video file")
+    p.add_argument("--out", help="folder (default data/live/<event>)")
+    p.add_argument("--realtime", action="store_true", help="play a file at its own speed")
+    p.add_argument("--score", action="store_true", help="score each clip when it is cut")
+    p.add_argument("--notify", action="store_true", help="macOS notification at each start and end")
+    p.add_argument("--pre", type=float, default=10.0, help="seconds kept before the start")
+    p.add_argument("--post", type=float, default=15.0, help="seconds kept after the final buzzer")
+    p.add_argument("--segment", type=float, default=4.0, help="seconds per recorded piece")
     a = ap.parse_args(argv)
     from dotenv import load_dotenv
     load_dotenv(REPO / ".env")
     {"calibrate": lambda: calibrate(a.event, a.video), "score": lambda: score(a.match_key, a.video),
-     "teams": lambda: teams(a.event)}[a.cmd]()
+     "teams": lambda: teams(a.event), "live": lambda: live(a)}[a.cmd]()
 
 
 if __name__ == "__main__":

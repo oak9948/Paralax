@@ -8,6 +8,8 @@ build/
 
 # Data (large files)
 data/videos/
+# live-stream recordings and match clips (broadcast pictures show people)
+data/live/
 data/frames/
 data/results/
 # Hard-negative / distill training datasets (images + YOLO caches) — kept local,

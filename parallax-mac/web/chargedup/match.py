@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import copy
 import time
+from concurrent.futures import ThreadPoolExecutor
 from collections import defaultdict
 from typing import Optional
 
@@ -83,7 +84,7 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
     t0, t1 = max(0.0, clock["start"] - 2), clock["end"] + 5
     log(f"[chargedup] {match_key}: match {clock['start']:.1f}-{clock['end']:.1f} s")
 
-    segs, looks, tags = {}, {}, {}
+    segs, looks, tags, bases = {}, {}, {}, {}
     for cam in (*nodes.VIEW.values(), "main"):
         versions = [v for v in store.load_versions(event, cam)
                     if (v.get("source") or {}).get("method") == "chargedup"]
@@ -91,26 +92,42 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
         if base is None:
             raise RuntimeError(f"no 2023 calibration for {event}/{cam}: run "
                                f"scripts/chargedup.py calibrate {event} <video>")
-        if cam == "main":                # no tag is big enough to decode there
-            segs[cam] = [calibrate.Segment(0.0, 1e9, base["calibration"], 0)]
-            continue
-        segs[cam] = calibrate.follow(video, crops[cam], base["calibration"], t0, t1)
-        looks[cam] = [calibrate.empty_field(video, crops[cam], max(s.t0, clock["start"]), min(s.t1, clock["end"]))
-                      for s in segs[cam]]
-        tags[cam] = [s.tags for s in segs[cam]]
+        bases[cam] = base["calibration"]
+
+    def corner(cam):                     # each corner camera on its own core: the same work
+        seg = calibrate.follow(video, crops[cam], bases[cam], t0, t1)
+        return seg, [calibrate.empty_field(video, crops[cam], max(s.t0, clock["start"]), min(s.t1, clock["end"]))
+                     for s in seg]
+
+    with ThreadPoolExecutor(len(nodes.VIEW)) as ex:
+        for cam, (seg, look) in zip(nodes.VIEW.values(), ex.map(corner, nodes.VIEW.values())):
+            segs[cam], looks[cam], tags[cam] = seg, look, [s.tags for s in seg]
+    segs["main"] = [calibrate.Segment(0.0, 1e9, bases["main"], 0)]   # no tag is big enough to decode there
     done("cameras")
     log(f"[chargedup] grid tags decoded: {tags}")
     if any(len(v) > 1 for v in tags.values()):
         log("[chargedup] a corner camera was knocked during the match: calibrated before and after")
 
-    fills = nodes.fills(nodes.watch_segments(video, segs, crops, t0, clock["end"] + 2), clock["start"])
-    done("grids")
-    stations = balance.watch_segments(video, segs, crops, masks, looks, t0, t1)
-    done("charge stations")
-    log(f"[chargedup] {len(fills)} pieces on the grids; reading robots in the corner views")
-    cp = corner_pass or robots.CornerPass(device)
-    seen = cp.run(video, segs, crops, roster, t0, t1, masks=masks)
-    done("robots")
+    side_s = {}
+
+    def grids_and_stations():            # the processor's work, while the robot pass keeps the GPU busy
+        a = time.time()
+        fl = nodes.fills(nodes.watch_segments(video, segs, crops, t0, clock["end"] + 2), clock["start"])
+        b = time.time()
+        st = balance.watch_segments(video, segs, crops, masks, looks, t0, t1)
+        side_s["grids"], side_s["charge stations"] = round(b - a, 1), round(time.time() - b, 1)
+        return fl, st
+
+    with ThreadPoolExecutor(1) as ex:
+        side = ex.submit(grids_and_stations)
+        log("[chargedup] watching the grids and charge stations; reading robots in the corner views")
+        cp = corner_pass or robots.CornerPass(device)
+        seen = cp.run(video, segs, crops, roster, t0, t1, masks=masks)
+        done("robots")
+        fills, stations = side.result()
+    stages.update({f"{k} (beside robots)": v for k, v in side_s.items()})
+    done("waiting for grids")
+    log(f"[chargedup] {len(fills)} pieces on the grids")
     close = []
     for k, p in (("auto_end", "auto"), ("end", "endgame")):
         now = {cam: calibrate.at(seg, clock[k]) for cam, seg in segs.items()}
