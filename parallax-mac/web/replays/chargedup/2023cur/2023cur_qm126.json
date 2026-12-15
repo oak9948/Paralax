@@ -1059,14 +1059,15 @@
  "corner_pictures": 2631,
  "tracker_used": false,
  "deduced_robots": 1,
- "seconds": 143.1,
+ "seconds": 113.3,
  "stages": {
-  "score box": 14.3,
-  "cameras": 27.1,
-  "grids": 5.9,
-  "charge stations": 5.6,
-  "robots": 82.2,
-  "close-ups": 7.9
+  "score box": 5.8,
+  "cameras": 14.5,
+  "robots": 85.2,
+  "grids (beside robots)": 10.9,
+  "charge stations (beside robots)": 6.6,
+  "waiting for grids": 0.0,
+  "close-ups": 7.8
  },
  "teams": {
   "3749": {
