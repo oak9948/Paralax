@@ -226,7 +226,10 @@ def links_of(pieces: list, alliance: str) -> int:
 
 
 def mobility(tracks: list, rows: list, roster: dict, clock: dict) -> dict:
-    """{team: True} for robots seen clear of their community during auto."""
+    """{team: True} for robots seen clear of their community during auto, None for
+    the others: not seen leaving is no sign of staying. The corner views lose a
+    robot once it is out in the field, and one seen in its community for 90% of
+    auto had still left 43% of the time (2023cur); "left" was right 187 of 192."""
     al_of = {t: al for al, ts in roster.items() for t in ts}
     far = defaultdict(int)
     limit = F.COMMUNITY_X[1] + 0.6
@@ -244,7 +247,7 @@ def mobility(tracks: list, rows: list, roster: dict, clock: dict) -> dict:
                 look(s.t, team, s.xy)
     for t, team, xy in rows:
         look(t, team, xy)
-    return {t: far[t] >= 2 for t in al_of}
+    return {t: True if far[t] >= 2 else None for t in al_of}
 
 
 def per_team(res: dict) -> dict:
@@ -263,7 +266,7 @@ def per_team(res: dict) -> dict:
                       "cubes": count(piece="cube"), "high": count(row="high"), "mid": count(row="mid"),
                       "low": count(row="low"), "points": sum(p["points"] for p in mine),
                       "cycle_s": round(float(np.median(gaps)), 1) if len(gaps) else None,
-                      "left_community": bool(res["left_community"].get(t)),
+                      "left_community": res["left_community"].get(t) or None,     # True or unknown
                       "auto_balance": bal.get("auto", "no"), "endgame_balance": bal.get("endgame", "no"),
                       "unsure": sum(p["sure"] < scoring.SURE_SHARE for p in mine)}
     return out
@@ -310,6 +313,7 @@ def compare(res: dict, official: dict) -> dict:
                 out["level_right"] += (seen["state"] == "level") == (b.get(bridge) == "Level")
         out["alliances"][al]["links"] = [res["links"][al], len(b.get("links") or [])]
         mob = {t for i, t in enumerate(teams, 1) if b.get(f"mobilityRobot{i}") == "Yes"}
-        out["alliances"][al]["left_community_right"] = sum(
-            bool(res["left_community"].get(t)) == (t in mob) for t in teams)
+        said = [t for t in teams if res["left_community"].get(t)]       # seen leaving
+        out["alliances"][al]["left_community_right"] = sum(t in mob for t in said)
+        out["alliances"][al]["left_community_said"] = len(said)
     return out

@@ -432,3 +432,13 @@ def test_an_unclear_station_with_robots_on_it_counts_as_level():
     nb = next(x for x in out["balance"] if x["alliance"] == "blue" and x["period"] == "endgame")
     assert nb["docked"] and nb["state"] == "level" and nb["level_assumed"] and nb["engaged"]
     assert match.revise(out) == out
+
+
+def test_mobility_is_left_or_unknown_never_a_guess_that_it_stayed():
+    clock = {"start": 10.0, "auto_end": 25.0}
+    far = next(x for x in np.linspace(0.0, F.LENGTH, 400) if F.from_wall("blue", x) > F.COMMUNITY_X[1] + 1.0)
+    near = next(x for x in np.linspace(0.0, F.LENGTH, 400) if F.from_wall("blue", x) < F.COMMUNITY_X[1] - 1.0)
+    rows = [(12.0, "1", (far, 4.0)), (12.5, "1", (far, 4.0)),            # seen out in the field
+            *[(10.5 + i, "2", (near, 4.0)) for i in range(14)]]          # seen at home all auto long
+    got = match.mobility([], rows, {"blue": ["1", "2", "3"], "red": []}, clock)
+    assert got == {"1": True, "2": None, "3": None}

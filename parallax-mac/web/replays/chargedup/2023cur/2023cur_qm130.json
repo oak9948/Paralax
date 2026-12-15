@@ -584,9 +584,9 @@
   "1403": true,
   "649": true,
   "9153": true,
-  "3341": false,
-  "3008": false,
-  "840": false
+  "3341": null,
+  "3008": null,
+  "840": null
  },
  "links": {
   "red": 4,
@@ -898,7 +898,7 @@
    "low": 2,
    "points": 9,
    "cycle_s": 27.4,
-   "left_community": false,
+   "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
    "unsure": 0
@@ -915,7 +915,7 @@
    "low": 2,
    "points": 14,
    "cycle_s": 91.1,
-   "left_community": false,
+   "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "docked",
    "unsure": 0
@@ -932,7 +932,7 @@
    "low": 0,
    "points": 16,
    "cycle_s": 43.0,
-   "left_community": false,
+   "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
    "unsure": 0
@@ -989,7 +989,8 @@
      4,
      5
     ],
-    "left_community_right": 2
+    "left_community_right": 2,
+    "left_community_said": 3
    },
    "blue": {
     "auto_pieces": [
@@ -1004,7 +1005,8 @@
      2,
      2
     ],
-    "left_community_right": 1
+    "left_community_right": 0,
+    "left_community_said": 0
    }
   }
  }

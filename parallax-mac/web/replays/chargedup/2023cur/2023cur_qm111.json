@@ -676,12 +676,12 @@
   }
  ],
  "left_community": {
-  "6413": false,
-  "6868": false,
-  "2637": false,
-  "4766": false,
-  "9219": false,
-  "302": false
+  "6413": null,
+  "6868": null,
+  "2637": null,
+  "4766": null,
+  "9219": null,
+  "302": null
  },
  "links": {
   "red": 4,
@@ -917,7 +917,7 @@
    "low": 0,
    "points": 21,
    "cycle_s": 27.1,
-   "left_community": false,
+   "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
    "unsure": 0
@@ -934,7 +934,7 @@
    "low": 5,
    "points": 10,
    "cycle_s": 21.9,
-   "left_community": false,
+   "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
    "unsure": 0
@@ -951,7 +951,7 @@
    "low": 4,
    "points": 9,
    "cycle_s": 25.2,
-   "left_community": false,
+   "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
    "unsure": 0
@@ -968,7 +968,7 @@
    "low": 3,
    "points": 20,
    "cycle_s": 18.4,
-   "left_community": false,
+   "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
    "unsure": 0
@@ -985,7 +985,7 @@
    "low": 2,
    "points": 6,
    "cycle_s": null,
-   "left_community": false,
+   "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
    "unsure": 0
@@ -1002,7 +1002,7 @@
    "low": 0,
    "points": 30,
    "cycle_s": 16.5,
-   "left_community": false,
+   "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
    "unsure": 1
@@ -1039,7 +1039,8 @@
      4,
      4
     ],
-    "left_community_right": 2
+    "left_community_right": 0,
+    "left_community_said": 0
    },
    "blue": {
     "auto_pieces": [
@@ -1054,7 +1055,8 @@
      6,
      6
     ],
-    "left_community_right": 0
+    "left_community_right": 0,
+    "left_community_said": 0
    }
   }
  }

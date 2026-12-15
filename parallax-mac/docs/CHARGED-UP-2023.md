@@ -5,7 +5,8 @@ rules by itself. On top of tracking the six robots it measures, for every match:
 
 - **every scored piece:** cone or cube, which of the 27 spots, when, auto or teleop, points, and which robot put it there
 - **both charge stations** at the end of auto and of the match: level or not, and which robots are on them
-- per robot: pieces, points, seconds per cycle, high / mid / low, balances, and whether it left the community in auto
+- per robot: pieces, points, seconds per cycle, high / mid / low, balances, and whether it was seen leaving the community
+  in auto (unknown when it was not: see Accuracy)
 
 See it at `http://localhost:8004/chargedup`. 2026 events work exactly as before.
 
@@ -48,6 +49,12 @@ These rules came from looking at where it went wrong:
   were put there late and robots soon hid them. The longer wait was meant for robots, shadows and loose pieces passing
   by, and the check that later looks agree (80%) already keeps those out. Chosen on the odd quals (+18), checked on the
   even ones (+9): floor spots wrong 262 -> 235 (missed 154 -> 109, not there 72 -> 88), links 166 -> 173 of 260.
+
+**Leaving the community in auto** is reported only when a robot is seen out in the field during auto (`left_community`
+true; otherwise null, unknown). It was said of 192 robots and right for 187. Full tracking finds 113 of the 140 robots
+that left in its matches; the corner cameras alone find 74 of 484, as they only see the grids' end of the field. Being
+seen at home is no sign a robot stayed: one seen in its community for 90% of auto had still left 43% of the time
+(probably over the charge station and back). Those robots used to be reported as not leaving, which was wrong 437 times.
 
 The most frequent mistakes now: blue floor spots 1 and 3 (28 and 22 times), red floor spots 8 and 9 (19 each, behind
 the red charge station). Of the 235 floor spots wrong, 109 are pieces missed, 88 pieces that were not there and 38 the

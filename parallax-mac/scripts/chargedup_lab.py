@@ -67,9 +67,10 @@ def metrics(pairs: list) -> dict:
         t["dock"] += o["dock_right"]; t["dock_n"] += o["dock_total"]
         t["level"] += o["level_right"]; t["level_n"] += o["level_total"]
         for al in ("red", "blue"):
-            for i, team in enumerate(r["roster"][al], 1):
-                t["mobility"] += bool(r["left_community"].get(team)) == (sb[al].get(f"mobilityRobot{i}") == "Yes")
-                t["mobility_n"] += 1
+            for i, team in enumerate(r["roster"][al], 1):     # "left" said, and right
+                if r["left_community"].get(team):
+                    t["mobility"] += sb[al].get(f"mobilityRobot{i}") == "Yes"
+                    t["mobility_n"] += 1
             got, want = o["alliances"][al]["links"]
             t["links"] += got == want; t["links_n"] += 1
     return {k: (t[k], t[k + "_n"]) for k in ("grid", "floor", "dock", "level", "mobility", "links")}

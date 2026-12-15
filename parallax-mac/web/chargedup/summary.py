@@ -58,7 +58,7 @@ def teams(matches: list) -> list:
                     "auto_balance": {k: sum(v["auto_balance"] == k for _m, v in got) for k in ("engaged", "docked")},
                     "endgame_balance": {k: sum(v["endgame_balance"] == k for _m, v in got)
                                         for k in ("engaged", "docked")},
-                    "left_community": sum(v["left_community"] for _m, v in got), "spots": spots})
+                    "left_community": sum(bool(v["left_community"]) for _m, v in got), "spots": spots})
     return sorted(out, key=lambda r: -r["points_per_match"])
 
 
