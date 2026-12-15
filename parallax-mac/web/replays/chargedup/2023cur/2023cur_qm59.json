@@ -23,7 +23,7 @@
   {
    "alliance": "red",
    "team": "9015",
-   "sure": 0.77,
+   "sure": 0.58,
    "piece": "cube",
    "row": "mid",
    "column": 8,
@@ -33,9 +33,9 @@
    "view": "corner_left",
    "match_s": 1.4,
    "evidence": {
-    "3284": 0.58,
+    "3284": 0.82,
     "3749": 0.0,
-    "9015": 1.95
+    "9015": 1.12
    }
   },
   {
@@ -52,26 +52,8 @@
    "match_s": 1.4,
    "evidence": {
     "3284": 0.0,
-    "3749": 7.36,
+    "3749": 7.37,
     "9015": 0.0
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "8739",
-   "sure": 0.91,
-   "piece": "cone",
-   "row": "low",
-   "column": 2,
-   "period": "auto",
-   "points": 3,
-   "video_s": 7.9,
-   "view": "corner_right",
-   "match_s": 1.4,
-   "evidence": {
-    "8739": 0.28,
-    "6652": 0.01,
-    "4003": 0.01
    }
   },
   {
@@ -89,7 +71,7 @@
    "evidence": {
     "8739": 0.0,
     "6652": 0.0,
-    "4003": 5.65
+    "4003": 7.1
    }
   },
   {
@@ -98,14 +80,14 @@
    "sure": 0.91,
    "piece": "cone",
    "row": "low",
-   "column": 1,
+   "column": 2,
    "period": "auto",
    "points": 3,
    "video_s": 8.1,
    "view": "corner_right",
    "match_s": 1.6,
    "evidence": {
-    "8739": 0.28,
+    "8739": 0.24,
     "6652": 0.01,
     "4003": 0.01
    }
@@ -124,7 +106,7 @@
    "match_s": 2.2,
    "evidence": {
     "8739": 0.0,
-    "6652": 8.75,
+    "6652": 8.69,
     "4003": 0.0
    }
   },
@@ -134,24 +116,6 @@
    "sure": 1.0,
    "piece": "cone",
    "row": "low",
-   "column": 7,
-   "period": "auto",
-   "points": 3,
-   "video_s": 9.5,
-   "view": "corner_left",
-   "match_s": 3.0,
-   "evidence": {
-    "3284": 2.19,
-    "3749": 0.0,
-    "9015": 0.0
-   }
-  },
-  {
-   "alliance": "red",
-   "team": "3284",
-   "sure": 0.98,
-   "piece": "cone",
-   "row": "low",
    "column": 6,
    "period": "auto",
    "points": 3,
@@ -159,7 +123,7 @@
    "view": "corner_left",
    "match_s": 8.6,
    "evidence": {
-    "3284": 0.37,
+    "3284": 2.75,
     "3749": 0.0,
     "9015": 0.0
    }
@@ -167,7 +131,7 @@
   {
    "alliance": "blue",
    "team": "4003",
-   "sure": 1.0,
+   "sure": 0.99,
    "piece": "cone",
    "row": "low",
    "column": 8,
@@ -177,15 +141,15 @@
    "view": "corner_right",
    "match_s": 11.4,
    "evidence": {
-    "8739": 0.0,
-    "6652": 0.0,
-    "4003": 5.68
+    "8739": 0.04,
+    "6652": 0.04,
+    "4003": 5.29
    }
   },
   {
    "alliance": "blue",
    "team": "4003",
-   "sure": 0.6,
+   "sure": 0.78,
    "piece": "cone",
    "row": "high",
    "column": 4,
@@ -196,14 +160,14 @@
    "match_s": 29.0,
    "evidence": {
     "8739": 0.0,
-    "6652": 1.76,
-    "4003": 2.68
+    "6652": 0.75,
+    "4003": 2.71
    }
   },
   {
    "alliance": "red",
    "team": "3749",
-   "sure": 1.0,
+   "sure": 0.99,
    "piece": "cube",
    "row": "mid",
    "column": 2,
@@ -214,8 +178,26 @@
    "match_s": 31.2,
    "evidence": {
     "3284": 0.0,
-    "3749": 1.63,
-    "9015": 0.0
+    "3749": 2.01,
+    "9015": 0.02
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "4003",
+   "sure": 0.91,
+   "piece": "cone",
+   "row": "low",
+   "column": 1,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 37.7,
+   "view": "corner_right",
+   "match_s": 31.2,
+   "evidence": {
+    "8739": 0.02,
+    "6652": 0.02,
+    "4003": 0.31
    }
   },
   {
@@ -232,7 +214,7 @@
    "match_s": 32.7,
    "evidence": {
     "8739": 0.0,
-    "6652": 8.17,
+    "6652": 8.6,
     "4003": 0.0
    }
   },
@@ -242,12 +224,12 @@
    "sure": 0.0,
    "piece": "cube",
    "row": "low",
-   "column": 9,
+   "column": 7,
    "period": "teleop",
    "points": 2,
-   "video_s": 42.3,
+   "video_s": 50.7,
    "view": "corner_left",
-   "match_s": 35.8,
+   "match_s": 44.2,
    "evidence": {}
   },
   {
@@ -263,7 +245,7 @@
    "view": "corner_right",
    "match_s": 45.4,
    "evidence": {
-    "8739": 3.5,
+    "8739": 3.3,
     "6652": 0.0,
     "4003": 0.0
    }
@@ -271,7 +253,7 @@
   {
    "alliance": "blue",
    "team": "4003",
-   "sure": 0.92,
+   "sure": 0.95,
    "piece": "cone",
    "row": "high",
    "column": 6,
@@ -282,14 +264,28 @@
    "match_s": 52.4,
    "evidence": {
     "8739": 0.0,
-    "6652": 0.63,
-    "4003": 6.93
+    "6652": 0.38,
+    "4003": 7.65
    }
   },
   {
    "alliance": "red",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 9,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 64.3,
+   "view": "corner_left",
+   "match_s": 57.8,
+   "evidence": {}
+  },
+  {
+   "alliance": "red",
    "team": "9015",
-   "sure": 0.79,
+   "sure": 0.62,
    "piece": "cone",
    "row": "mid",
    "column": 1,
@@ -300,8 +296,8 @@
    "match_s": 58.8,
    "evidence": {
     "3284": 0.0,
-    "3749": 1.36,
-    "9015": 5.18
+    "3749": 1.51,
+    "9015": 2.43
    }
   },
   {
@@ -317,7 +313,7 @@
    "view": "corner_left",
    "match_s": 73.2,
    "evidence": {
-    "3284": 3.36,
+    "3284": 2.44,
     "3749": 0.0,
     "9015": 0.0
    }
@@ -337,13 +333,13 @@
    "evidence": {
     "8739": 0.0,
     "6652": 0.0,
-    "4003": 8.99
+    "4003": 8.87
    }
   },
   {
    "alliance": "red",
    "team": "3284",
-   "sure": 0.94,
+   "sure": 0.77,
    "piece": "cube",
    "row": "mid",
    "column": 5,
@@ -353,9 +349,9 @@
    "view": "corner_left",
    "match_s": 86.9,
    "evidence": {
-    "3284": 7.37,
-    "3749": 0.07,
-    "9015": 0.38
+    "3284": 5.96,
+    "3749": 0.0,
+    "9015": 1.78
    }
   },
   {
@@ -372,7 +368,7 @@
    "match_s": 93.1,
    "evidence": {
     "8739": 0.0,
-    "6652": 11.79,
+    "6652": 7.23,
     "4003": 0.0
    }
   },
@@ -389,9 +385,9 @@
    "view": "corner_right",
    "match_s": 101.2,
    "evidence": {
-    "8739": 0.04,
+    "8739": 0.02,
     "6652": 0.0,
-    "4003": 2.93
+    "4003": 2.48
    }
   },
   {
@@ -403,30 +399,30 @@
    "column": 6,
    "period": "teleop",
    "points": 2,
-   "video_s": 112.9,
+   "video_s": 113.2,
    "view": "corner_right",
-   "match_s": 106.4,
+   "match_s": 106.7,
    "evidence": {
-    "8739": 3.11,
+    "8739": 3.78,
     "6652": 0.0,
     "4003": 0.0
    }
   },
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "6652",
+   "sure": 1.0,
    "piece": "cone",
    "row": "low",
    "column": 3,
    "period": "teleop",
    "points": 2,
-   "video_s": 125.3,
+   "video_s": 125.7,
    "view": "corner_right",
-   "match_s": 118.8,
+   "match_s": 119.2,
    "evidence": {
     "8739": 0.0,
-    "6652": 0.04,
+    "6652": 0.26,
     "4003": 0.0
    }
   },
@@ -444,14 +440,14 @@
    "match_s": 119.8,
    "evidence": {
     "3284": 0.0,
-    "3749": 0.06,
+    "3749": 0.46,
     "9015": 0.0
    }
   },
   {
    "alliance": "red",
    "team": "3284",
-   "sure": 0.99,
+   "sure": 0.97,
    "piece": "cube",
    "row": "low",
    "column": 5,
@@ -461,9 +457,9 @@
    "view": "corner_left",
    "match_s": 121.2,
    "evidence": {
-    "3284": 6.51,
-    "3749": 0.0,
-    "9015": 0.09
+    "3284": 7.11,
+    "3749": 0.07,
+    "9015": 0.14
    }
   },
   {
@@ -481,7 +477,7 @@
    "evidence": {
     "8739": 0.0,
     "6652": 0.0,
-    "4003": 7.88
+    "4003": 8.34
    }
   },
   {
@@ -498,7 +494,7 @@
    "match_s": 129.0,
    "evidence": {
     "8739": 0.0,
-    "6652": 1.17,
+    "6652": 1.18,
     "4003": 0.0
    }
   },
@@ -530,6 +526,7 @@
    "engaged": true,
    "points": 12,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "3284": 1.0,
     "3749": 1.0
@@ -547,6 +544,7 @@
    "engaged": true,
    "points": 20,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "9015": 1.0,
     "3284": 1.0
@@ -563,6 +561,7 @@
    "engaged": true,
    "points": 12,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "6652": 1.0
    }
@@ -578,6 +577,7 @@
    "engaged": false,
    "points": 6,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "8739": 1.0
    }
@@ -784,30 +784,46 @@
    3
   ]
  },
- "corner_pictures": 2903,
+ "corner_pictures": 2905,
  "tracker_used": false,
  "deduced_robots": 0,
- "seconds": 151.9,
+ "seconds": 100.3,
  "stages": {
-  "score box": 14.7,
-  "cameras": 32.9,
-  "grids": 6.0,
-  "charge stations": 6.0,
-  "robots": 83.5,
-  "close-ups": 8.8
+  "score box": 6.4,
+  "cameras": 17.1,
+  "robots": 68.5,
+  "grids (beside robots)": 9.5,
+  "charge stations (beside robots)": 6.4,
+  "waiting for grids": 0.0,
+  "close-ups": 8.3
  },
+ "behind_station": {
+  "red": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "blue": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "set_aside": [],
  "teams": {
   "3284": {
    "alliance": "red",
-   "pieces": 5,
-   "auto": 2,
+   "pieces": 4,
+   "auto": 1,
    "teleop": 3,
-   "cones": 2,
+   "cones": 1,
    "cubes": 3,
    "high": 0,
    "mid": 1,
-   "low": 4,
-   "points": 13,
+   "low": 3,
+   "points": 10,
    "cycle_s": 24.0,
    "left_community": false,
    "auto_balance": "engaged",
@@ -846,20 +862,20 @@
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "engaged",
-   "unsure": 0
+   "unsure": 2
   },
   "8739": {
    "alliance": "blue",
-   "pieces": 4,
-   "auto": 2,
+   "pieces": 3,
+   "auto": 1,
    "teleop": 2,
-   "cones": 3,
+   "cones": 2,
    "cubes": 1,
    "high": 0,
    "mid": 0,
-   "low": 4,
-   "points": 10,
-   "cycle_s": 61.0,
+   "low": 3,
+   "points": 7,
+   "cycle_s": 61.3,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "docked",
@@ -867,16 +883,16 @@
   },
   "6652": {
    "alliance": "blue",
-   "pieces": 4,
+   "pieces": 5,
    "auto": 1,
-   "teleop": 3,
-   "cones": 0,
+   "teleop": 4,
+   "cones": 1,
    "cubes": 4,
    "high": 2,
    "mid": 2,
-   "low": 0,
-   "points": 17,
-   "cycle_s": 48.1,
+   "low": 1,
+   "points": 19,
+   "cycle_s": 26.1,
    "left_community": false,
    "auto_balance": "engaged",
    "endgame_balance": "no",
@@ -884,24 +900,24 @@
   },
   "4003": {
    "alliance": "blue",
-   "pieces": 7,
+   "pieces": 8,
    "auto": 2,
-   "teleop": 5,
-   "cones": 7,
+   "teleop": 6,
+   "cones": 8,
    "cubes": 0,
    "high": 3,
    "mid": 2,
-   "low": 2,
-   "points": 27,
-   "cycle_s": 23.4,
+   "low": 3,
+   "points": 29,
+   "cycle_s": 23.0,
    "left_community": true,
    "auto_balance": "no",
    "endgame_balance": "no",
-   "unsure": 1
+   "unsure": 0
   }
  },
  "official": {
-  "node_right": 51,
+  "node_right": 52,
   "node_total": 54,
   "node_wrong": [
    [
@@ -910,13 +926,6 @@
     3,
     "cone",
     null
-   ],
-   [
-    "red",
-    "low",
-    7,
-    "cube",
-    "cone"
    ],
    [
     "blue",
@@ -941,7 +950,7 @@
   "alliances": {
    "red": {
     "auto_pieces": [
-     4,
+     3,
      2
     ],
     "match_pieces": [
@@ -956,7 +965,7 @@
    },
    "blue": {
     "auto_pieces": [
-     5,
+     4,
      4
     ],
     "match_pieces": [
@@ -970,20 +979,5 @@
     "left_community_right": 2
    }
   }
- },
- "behind_station": {
-  "red": [
-   6,
-   7,
-   8,
-   9
-  ],
-  "blue": [
-   1,
-   2,
-   3,
-   4
-  ]
- },
- "set_aside": []
+ }
 }
