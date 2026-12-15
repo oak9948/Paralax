@@ -24,6 +24,8 @@ HZ = 5.0
 DETECTORS = ("runs/train/frc_bumpers/weights/best.pt",
              "runs/train/frc_bumpers_offpalette_v1/weights/best.pt")
 DET_SIZE = 640
+CORNER_SIZE = 512                     # the pass over the whole match: 30% faster than 640, as
+                                      # many robots named (2023cur, 5 of the worst quals)
 BATCH = 16                            # pictures per detector call
 BUMPER_CONF = 0.20
 SAME_BOX = 0.60                       # of the smaller box inside the larger: one bumper
@@ -220,12 +222,12 @@ class CornerPass:
         """[(box, colour, conf)] of the bumpers in a picture."""
         return self.detect_many([view], conf)[0]
 
-    def detect_many(self, views: list, conf: float = BUMPER_CONF) -> list:
+    def detect_many(self, views: list, conf: float = BUMPER_CONF, size: int = DET_SIZE) -> list:
         """detect() for several pictures of the same size at once: the same boxes,
         about 1.6 times faster on a Mac than one picture at a time."""
         got = [[] for _ in views]
         for det in self.dets:
-            for g, r in zip(got, det(list(views), imgsz=DET_SIZE, conf=conf, device=self.device, verbose=False)):
+            for g, r in zip(got, det(list(views), imgsz=size, conf=conf, device=self.device, verbose=False)):
                 for b, k, p in zip(r.boxes.xyxy.tolist(), r.boxes.cls.tolist(), r.boxes.conf.tolist()):
                     n = str(det.names[int(k)]).lower()
                     if b[3] - b[1] >= MIN_BUMPER_PX and n.startswith(("red", "blue")):
@@ -246,7 +248,7 @@ class CornerPass:
                 return
             for cam in VIEW.values():
                 hide = (masks or {}).get(cam, ())
-                found = self.detect_many([views[cam] for _t, views in batch])
+                found = self.detect_many([views[cam] for _t, views in batch], size=CORNER_SIZE)
                 for (t, views), boxes in zip(batch, found):
                     for box, colour, conf in boxes:
                         u, vv = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2

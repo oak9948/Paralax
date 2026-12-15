@@ -10,6 +10,8 @@ build/
 data/videos/
 # live-stream recordings and match clips (broadcast pictures show people)
 data/live/
+# what the scorer saw, per match (pictures of robots' numbers), to re-try rules
+data/obs/
 data/frames/
 data/results/
 # Hard-negative / distill training datasets (images + YOLO caches) — kept local,

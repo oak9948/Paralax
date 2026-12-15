@@ -51,7 +51,13 @@ def score(match_key: str, video: str) -> None:
     from web.chargedup import job, match
     official = asyncio.run(tba.get_match(match_key))
     roster = {a: [str(k)[3:] for k in official["alliances"][a]["team_keys"]] for a in ("red", "blue")}
-    res = match.analyse(match_key, video, roster, official=official)
+    obs = match.observe(match_key, video, roster)
+    res = match.conclude(obs, official=official)
+    keep = REPO / "data" / "obs" / match_key.split("_")[0] / f"{match_key}.pkl"   # to try new rules on
+    keep.parent.mkdir(parents=True, exist_ok=True)
+    import pickle
+    with open(keep, "wb") as fh:
+        pickle.dump(obs, fh)
     out = REPLAYS / "chargedup" / match_key.split("_")[0] / f"{match_key}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
     job.save(res, out)

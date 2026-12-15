@@ -122,7 +122,8 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
 
     def grids_and_stations():            # the processor's work, while the robot pass keeps the GPU busy
         a = time.time()
-        fl = nodes.fills(nodes.watch_segments(video, segs, crops, t0, clock["end"] + 2), clock["start"])
+        side_s["traces"] = nodes.watch_segments(video, segs, crops, t0, clock["end"] + 2)
+        fl = nodes.fills(side_s["traces"], clock["start"])
         b = time.time()
         st = balance.watch_segments(video, segs, crops, masks, looks, t0, t1)
         side_s["grids"], side_s["charge stations"] = round(b - a, 1), round(time.time() - b, 1)
@@ -135,6 +136,7 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
         seen = cp.run(video, segs, crops, roster, t0, t1, masks=masks)
         done("robots")
         fills, stations = side.result()
+    traces = side_s.pop("traces")
     stages.update({f"{k} (beside robots)": v for k, v in side_s.items()})
     done("waiting for grids")
     log(f"[chargedup] {len(fills)} pieces on the grids")
@@ -146,6 +148,7 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
     return {"stages": stages, "match_key": match_key, "roster": roster, "clock": clock, "fills": fills, "close": close,
             "stations": stations, "tracks": scoring.link(seen), "grid_tags": tags,
             "corner_pictures": len(seen), "seconds": time.time() - t_begin, "behind_station": behind,
+            "traces": traces, "segments": segs, "seen": seen,     # all of it, to try rules on without the video
             "score_box": {al: scorebox.steps(box["readings"], al) for al in ("red", "blue")}}
 
 
