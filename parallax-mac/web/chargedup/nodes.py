@@ -35,8 +35,8 @@ def tba_column(alliance: str, col: int) -> int:
 RESTS = {"cone": ((0.0, 0.0),),
          "cube": tuple((a, b) for a in (-0.08, 0.0, 0.10, 0.20) for b in (-0.10, 0.0, 0.10)),
          # floor: not out toward the field and at most 7 cm sideways; a piece further out
-         # was mostly a tipped cone or a loose piece in front of the grid (2023cur, all
-         # 129 quals: +25 spots right; chosen on the odd quals, +16 on the even ones)
+         # was mostly a tipped cone or a loose piece in front of the grid (chosen on the
+         # odd 2023cur quals; all 130 re-scored with it: floor spots wrong 273 -> 262)
          "floor": tuple((a, b) for a in (0.0, 0.10) for b in (-0.07, 0.0, 0.07)),
          "floor_lying": tuple((a, b) for a in (-0.10, 0.0, 0.10) for b in (-0.07, 0.0, 0.07))}
 

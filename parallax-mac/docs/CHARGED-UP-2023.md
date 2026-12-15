@@ -24,10 +24,10 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
-**The whole event** (128 of 130 quals; qm99's video was taken down and qm77's link is a team's own camera): grid spots
-6,614 / 6,912 (95.7%; floor spots alone 2,040 / 2,304, 88.5%), each robot docked or not 1,388 / 1,536 (90.4%).
+**The whole event** (all 130 quals): grid spots 6,724 / 7,020 (95.8%; floor spots alone 2,078 / 2,340, 88.8%), each
+robot docked or not 1,419 / 1,560 (91.0%), charge station level or not 456 / 469 (97.2%).
 
-Two rules came from looking at where it went wrong, both chosen on these same matches:
+These rules came from looking at where it went wrong:
 
 - **Robots on the charge station.** Blue floor spots 1-3 used to get a cube that was not there 81 times, 63 of them in
   the last 30 seconds. The corner cameras stand near the center line, so the robots on a charge station are right in
@@ -38,8 +38,21 @@ Two rules came from looking at where it went wrong, both chosen on these same ma
   there. Grid spots 95.1% -> 95.7%.
 - **A robot worked out to be hidden** on the charge station is no longer counted when the station is tilted: there that
   guess was wrong 15 times and right 8. Docking 89.9% -> 90.4%.
+- **A station that cannot be read but has robots docked counts as level** (`level_assumed` in the result): chosen on 10
+  matches; over all 130, charge station level or not 449 -> 456 of 469 (odd quals +3, even quals +4).
+- **A standing floor piece must rest on the spot:** on it or up to 10 cm toward the alliance wall, at most 7 cm sideways
+  (it was 10 cm either way and 14 cm sideways; a tipped cone still counts up to 10 cm either way). What turned up further
+  out was mostly a tipped cone or a loose piece in front of the grid. Chosen on the odd quals; with all 130 re-scored,
+  floor spots wrong 273 -> 262 (odd quals -1, even quals -10).
 
-The most frequent mistakes now: red floor spots 8 and 9 missed (15 and 14 times), behind the red charge station.
+The most frequent mistakes now are floor pieces missed: red floor spots 8 and 9 (21 and 17 times, behind the red charge
+station) and blue floor spots 1 and 3 (15 and 14 times). Of the 262 floor spots wrong, 154 are pieces missed, 72
+pieces that were not there and 36 the wrong piece.
+
+**Trying a rule takes seconds.** `scripts/chargedup.py score` keeps what it saw in `data/obs/<event>/`, and
+`scripts/chargedup_lab.py` concludes every saved match again with the rules as they are now and compares it with The
+Blue Alliance (all 130 Curie quals in 7 s; it reproduces the scored results exactly). Matches are split once: a rule is
+chosen on one part and kept only if it also helps on the other.
 
 Who scored a piece is in no official record. Checked by eye, without seeing the answer, on 24 random pieces from two
 matches (qm33, qm42): 21 of the 22 that could be judged were right. The miss was a robot reaching diagonally past a

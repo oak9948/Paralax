@@ -137,12 +137,12 @@
    "column": 8,
    "period": "auto",
    "points": 3,
-   "video_s": 17.72,
+   "video_s": 18.52,
    "view": "corner_right",
-   "match_s": 12.7,
+   "match_s": 13.5,
    "evidence": {
     "115": 0.0,
-    "180": 3.41,
+    "180": 6.09,
     "6647": 0.0
    }
   },
@@ -219,24 +219,6 @@
    }
   },
   {
-   "alliance": "red",
-   "team": "6868",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 9,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 41.74,
-   "view": "corner_left",
-   "match_s": 36.7,
-   "evidence": {
-    "7534": 0.0,
-    "6868": 0.31,
-    "343": 0.0
-   }
-  },
-  {
    "alliance": "blue",
    "team": "115",
    "sure": 1.0,
@@ -252,6 +234,24 @@
     "115": 8.78,
     "180": 0.03,
     "6647": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "7534",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 9,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 45.55,
+   "view": "corner_left",
+   "match_s": 40.5,
+   "evidence": {
+    "7534": 1.02,
+    "6868": 0.0,
+    "343": 0.0
    }
   },
   {
@@ -526,19 +526,19 @@
   },
   {
    "alliance": "red",
-   "team": "6868",
-   "sure": 0.79,
+   "team": "7534",
+   "sure": 1.0,
    "piece": "cube",
    "row": "low",
    "column": 5,
    "period": "teleop",
    "points": 2,
-   "video_s": 105.21,
+   "video_s": 106.81,
    "view": "corner_left",
-   "match_s": 100.2,
+   "match_s": 101.8,
    "evidence": {
-    "7534": 0.16,
-    "6868": 0.61,
+    "7534": 2.72,
+    "6868": 0.0,
     "343": 0.0
    }
   },
@@ -579,24 +579,6 @@
    }
   },
   {
-   "alliance": "red",
-   "team": "343",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 117.02,
-   "view": "corner_left",
-   "match_s": 112.0,
-   "evidence": {
-    "7534": 0.0,
-    "6868": 0.0,
-    "343": 5.51
-   }
-  },
-  {
    "alliance": "blue",
    "team": "6647",
    "sure": 1.0,
@@ -605,9 +587,9 @@
    "column": 6,
    "period": "teleop",
    "points": 2,
-   "video_s": 119.22,
+   "video_s": 119.32,
    "view": "corner_right",
-   "match_s": 114.2,
+   "match_s": 114.3,
    "evidence": {
     "115": 0.0,
     "180": 0.0,
@@ -634,15 +616,33 @@
    "sure": 1.0,
    "piece": "cube",
    "row": "low",
+   "column": 2,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 122.82,
+   "view": "corner_left",
+   "match_s": 117.8,
+   "evidence": {
+    "7534": 0.0,
+    "6868": 7.62,
+    "343": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "6868",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
    "column": 6,
    "period": "teleop",
    "points": 2,
-   "video_s": 126.43,
+   "video_s": 126.63,
    "view": "corner_left",
-   "match_s": 121.4,
+   "match_s": 121.6,
    "evidence": {
     "7534": 0.0,
-    "6868": 1.07,
+    "6868": 0.98,
     "343": 0.0
    }
   },
@@ -668,24 +668,6 @@
    "alliance": "blue",
    "team": "115",
    "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 7,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 131.63,
-   "view": "corner_right",
-   "match_s": 126.6,
-   "evidence": {
-    "115": 1.28,
-    "180": 0.0,
-    "6647": 0.0
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "115",
-   "sure": 1.0,
    "piece": "cone",
    "row": "mid",
    "column": 7,
@@ -696,6 +678,24 @@
    "match_s": 132.7,
    "evidence": {
     "115": 8.56,
+    "180": 0.0,
+    "6647": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "115",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 7,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 144.64,
+   "view": "corner_right",
+   "match_s": 139.6,
+   "evidence": {
+    "115": 3.29,
     "180": 0.0,
     "6647": 0.0
    }
@@ -1010,15 +1010,15 @@
  "corner_pictures": 3014,
  "tracker_used": false,
  "deduced_robots": 0,
- "seconds": 120.7,
+ "seconds": 99.0,
  "stages": {
-  "score box": 7.7,
-  "cameras": 24.3,
-  "robots": 78.1,
-  "grids (beside robots)": 15.1,
-  "charge stations (beside robots)": 9.1,
+  "score box": 6.2,
+  "cameras": 17.0,
+  "robots": 67.4,
+  "grids (beside robots)": 9.7,
+  "charge stations (beside robots)": 6.5,
   "waiting for grids": 0.0,
-  "close-ups": 10.6
+  "close-ups": 8.4
  },
  "behind_station": {
   "red": [
@@ -1049,40 +1049,21 @@
    "match_s": 134.8,
    "evidence": {},
    "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  },
-  {
-   "alliance": "blue",
-   "team": "6647",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 142.64,
-   "view": "corner_right",
-   "match_s": 137.6,
-   "evidence": {
-    "115": 0.0,
-    "180": 0.0,
-    "6647": 1.74
-   },
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
   }
  ],
  "teams": {
   "7534": {
    "alliance": "red",
-   "pieces": 3,
+   "pieces": 5,
    "auto": 1,
-   "teleop": 2,
+   "teleop": 4,
    "cones": 0,
-   "cubes": 3,
+   "cubes": 5,
    "high": 0,
    "mid": 0,
-   "low": 3,
-   "points": 7,
-   "cycle_s": 11.7,
+   "low": 5,
+   "points": 11,
+   "cycle_s": 12.9,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -1090,16 +1071,16 @@
   },
   "6868": {
    "alliance": "red",
-   "pieces": 7,
+   "pieces": 6,
    "auto": 1,
-   "teleop": 6,
+   "teleop": 5,
    "cones": 2,
-   "cubes": 5,
+   "cubes": 4,
    "high": 3,
    "mid": 1,
-   "low": 3,
-   "points": 25,
-   "cycle_s": 21.2,
+   "low": 2,
+   "points": 23,
+   "cycle_s": 25.0,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "docked",
@@ -1107,16 +1088,16 @@
   },
   "343": {
    "alliance": "red",
-   "pieces": 9,
+   "pieces": 8,
    "auto": 1,
-   "teleop": 8,
+   "teleop": 7,
    "cones": 5,
-   "cubes": 4,
+   "cubes": 3,
    "high": 4,
    "mid": 3,
-   "low": 2,
-   "points": 34,
-   "cycle_s": 17.3,
+   "low": 1,
+   "points": 32,
+   "cycle_s": 18.0,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -1167,7 +1148,7 @@
    "mid": 3,
    "low": 1,
    "points": 12,
-   "cycle_s": 29.7,
+   "cycle_s": 29.8,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "no",
