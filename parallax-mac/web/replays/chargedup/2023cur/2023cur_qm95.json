@@ -21,20 +21,6 @@
  },
  "pieces": [
   {
-   "alliance": "red",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cone",
-   "row": "low",
-   "column": 4,
-   "period": "auto",
-   "points": 3,
-   "video_s": 3.6,
-   "view": "corner_left",
-   "match_s": -1.9,
-   "evidence": {}
-  },
-  {
    "alliance": "blue",
    "team": "5940",
    "sure": 1.0,
@@ -122,6 +108,24 @@
     "4010": 13.23,
     "4131": 0.0,
     "5940": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "4270",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 4,
+   "period": "auto",
+   "points": 3,
+   "video_s": 7.71,
+   "view": "corner_left",
+   "match_s": 2.2,
+   "evidence": {
+    "4270": 8.93,
+    "3749": 0.0,
+    "4738": 0.0
    }
   },
   {
@@ -1293,19 +1297,28 @@
  },
  "corner_pictures": 2611,
  "tracker_used": false,
- "seconds": 176.0,
+ "deduced_robots": 0,
+ "seconds": 150.8,
+ "stages": {
+  "score box": 14.6,
+  "cameras": 32.5,
+  "grids": 6.8,
+  "charge stations": 7.0,
+  "robots": 81.7,
+  "close-ups": 8.1
+ },
  "teams": {
   "4270": {
    "alliance": "red",
-   "pieces": 7,
-   "auto": 0,
+   "pieces": 8,
+   "auto": 1,
    "teleop": 7,
-   "cones": 5,
+   "cones": 6,
    "cubes": 2,
    "high": 2,
    "mid": 4,
-   "low": 1,
-   "points": 24,
+   "low": 2,
+   "points": 27,
    "cycle_s": 13.5,
    "left_community": false,
    "auto_balance": "engaged",

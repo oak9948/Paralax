@@ -22,17 +22,21 @@
  "pieces": [
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "6329",
+   "sure": 1.0,
    "piece": "cube",
    "row": "mid",
    "column": 8,
    "period": "auto",
    "points": 4,
-   "video_s": 4.0,
+   "video_s": 5.7,
    "view": "main",
-   "match_s": -2.0,
-   "evidence": {}
+   "match_s": -0.3,
+   "evidence": {
+    "5687": 0.0,
+    "6329": 4.67,
+    "2945": 0.0
+   }
   },
   {
    "alliance": "blue",
@@ -1085,7 +1089,16 @@
  },
  "corner_pictures": 2900,
  "tracker_used": false,
- "seconds": 178.1,
+ "deduced_robots": 0,
+ "seconds": 152.5,
+ "stages": {
+  "score box": 14.1,
+  "cameras": 33.5,
+  "grids": 8.7,
+  "charge stations": 6.0,
+  "robots": 82.1,
+  "close-ups": 8.0
+ },
  "teams": {
   "6358": {
    "alliance": "red",
@@ -1157,15 +1170,15 @@
   },
   "6329": {
    "alliance": "blue",
-   "pieces": 10,
-   "auto": 3,
+   "pieces": 11,
+   "auto": 4,
    "teleop": 7,
    "cones": 7,
-   "cubes": 3,
+   "cubes": 4,
    "high": 5,
-   "mid": 3,
+   "mid": 4,
    "low": 2,
-   "points": 41,
+   "points": 45,
    "cycle_s": 14.5,
    "left_community": true,
    "auto_balance": "no",
