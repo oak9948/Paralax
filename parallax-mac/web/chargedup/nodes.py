@@ -34,7 +34,11 @@ def tba_column(alliance: str, col: int) -> int:
 # shelf and everything lies anywhere on the floor nodes.
 RESTS = {"cone": ((0.0, 0.0),),
          "cube": tuple((a, b) for a in (-0.08, 0.0, 0.10, 0.20) for b in (-0.10, 0.0, 0.10)),
-         "floor": tuple((a, b) for a in (-0.10, 0.0, 0.10) for b in (-0.14, -0.07, 0.0, 0.07, 0.14))}
+         # floor: not out toward the field and at most 7 cm sideways; a piece further out
+         # was mostly a tipped cone or a loose piece in front of the grid (2023cur, all
+         # 129 quals: +25 spots right; chosen on the odd quals, +16 on the even ones)
+         "floor": tuple((a, b) for a in (0.0, 0.10) for b in (-0.07, 0.0, 0.07)),
+         "floor_lying": tuple((a, b) for a in (-0.10, 0.0, 0.10) for b in (-0.07, 0.0, 0.07))}
 
 
 MAIN_SLACK_PX = tuple((a, b) for a in (0, -3, 3) for b in (0, -3, 3))
@@ -55,7 +59,7 @@ def patches(cal, alliance: str, row: str, col: int, piece: str) -> list:
     spots = RESTS["floor" if row == "B" else piece]
     shapes = [(q, body) for q in sorted(spots, key=lambda q: abs(q[0]) + abs(q[1]))]
     if row == "B" and lying:             # a cone that tipped over still counts
-        shapes += [(q, lying) for q in spots if abs(q[1]) < 0.1]
+        shapes += [(q, lying) for q in RESTS["floor_lying"]]
     out = []
     for (dx, dy), shape in shapes:
         uv, ok = cal.project_checked([(c[0] + back * dx, c[1] + dy + y, c[2] + z) for y, z in shape],
