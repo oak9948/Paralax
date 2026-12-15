@@ -69,7 +69,14 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
     crops = {n: tuple(c["crop"]) for n, c in ev["cameras"].items()}
     masks = {n: [tuple(m) for m in c["masks"]] for n, c in ev["cameras"].items()}
 
+    stages, last = {}, [time.time()]
+
+    def done(name):
+        now = time.time()
+        stages[name], last[0] = round(now - last[0], 1), now
+
     box = scorebox.read_match(video)
+    done("score box")
     clock = match_clock(box["readings"])
     if clock is None:
         raise RuntimeError(f"{match_key}: the score box's clock was not found")
@@ -91,20 +98,25 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
         looks[cam] = [calibrate.empty_field(video, crops[cam], max(s.t0, clock["start"]), min(s.t1, clock["end"]))
                       for s in segs[cam]]
         tags[cam] = [s.tags for s in segs[cam]]
+    done("cameras")
     log(f"[chargedup] grid tags decoded: {tags}")
     if any(len(v) > 1 for v in tags.values()):
         log("[chargedup] a corner camera was knocked during the match: calibrated before and after")
 
     fills = nodes.fills(nodes.watch_segments(video, segs, crops, t0, clock["end"] + 2), clock["start"])
+    done("grids")
     stations = balance.watch_segments(video, segs, crops, masks, looks, t0, t1)
+    done("charge stations")
     log(f"[chargedup] {len(fills)} pieces on the grids; reading robots in the corner views")
     cp = corner_pass or robots.CornerPass(device)
     seen = cp.run(video, segs, crops, roster, t0, t1, masks=masks)
+    done("robots")
     close = []
     for k, p in (("auto_end", "auto"), ("end", "endgame")):
         now = {cam: calibrate.at(seg, clock[k]) for cam, seg in segs.items()}
         close += cp.close_ups(video, now, crops, roster, [clock[k] + d for d in balance.CLOSE_UP_S[p]])
-    return {"match_key": match_key, "roster": roster, "clock": clock, "fills": fills, "close": close,
+    done("close-ups")
+    return {"stages": stages, "match_key": match_key, "roster": roster, "clock": clock, "fills": fills, "close": close,
             "stations": stations, "tracks": scoring.link(seen), "grid_tags": tags,
             "corner_pictures": len(seen), "seconds": time.time() - t_begin,
             "score_box": {al: scorebox.steps(box["readings"], al) for al in ("red", "blue")}}
@@ -127,7 +139,7 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
            "links": {al: links_of(pieces, al) for al in ("red", "blue")},
            "score_box": obs["score_box"], "grid_tags": obs["grid_tags"],
            "corner_pictures": obs["corner_pictures"], "tracker_used": bool(rows), "deduced_robots": deduced,
-           "seconds": round(obs["seconds"], 1)}
+           "seconds": round(obs["seconds"], 1), "stages": obs.get("stages")}
     out["teams"] = per_team(out)
     if official:
         out["official"] = compare(out, official)
