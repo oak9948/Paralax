@@ -1,6 +1,7 @@
 {
  "event_key": "2023gal",
  "note": "Landmarks clicked on the median frame of qm1 (full composite pixels). Corner views also use the AprilTags decoded in each match. Cones hid the left view's top-row bands.",
+ "landmarks_from": "qm1",
  "frame_size": [1920, 1080],
  "cameras": {
   "main": {"crop": [0, 0, 1920, 608], "masks": [[1630, 40, 290, 112], [0, 40, 286, 112]],

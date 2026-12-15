@@ -4,13 +4,15 @@ The grids' AprilTags (16h5, 6 in) are big enough to decode in the two corner
 views, so those solve themselves for every match. The main camera is too far
 away to decode any, so it is solved once per event from landmarks clicked on an
 empty-field frame: data/field/chargedup/<event>.json. ``install`` writes both
-as ordinary calibration versions, which the tracker then uses as they are."""
+as ordinary calibration versions, which the tracker then uses as they are.
+When somebody re-aimed the main camera before a match, ``main_aim`` turns its
+calibration by what the two pictures of the field have in common."""
 from __future__ import annotations
 
 import functools
 import json
 import threading
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Optional
 
@@ -255,6 +257,122 @@ def repose(cal: CameraCalibration, tags: dict) -> tuple:
     return (new, len(tags)) if new.rms_error < 2.0 and moved < 0.6 else (cal, len(tags))
 
 
+# ------------------------------------------------------- main camera re-aimed
+REAIM_FEATURES = 40                   # picture features that must agree on one turn of the camera
+REAIM_PX = 1.0                        # the field moved by less than this: the camera was not touched
+
+
+def main_picture(event_key: str) -> Path:
+    """The empty field the event's main landmarks were clicked on (``calibrate`` keeps it).
+    It shows people, so it stays on this computer: web/uploads is not in git."""
+    return DATA.parents[2] / "web" / "uploads" / f"chargedup_{event_key}_main_empty.png"
+
+
+def main_aim(event_key: str, video, cal: CameraCalibration, t0: float, t1: float) -> tuple:
+    """(calibration of the main camera for this match, pixels the field moved in the picture
+    or None when that could not be told). Somebody re-aims it now and then: 57 px between
+    2023gal quals 27 and 53, 21 px in 2023cur qual 24."""
+    cam, ref = load_event(event_key)["cameras"]["main"], cv2.imread(str(main_picture(event_key)), cv2.IMREAD_GRAYSCALE)
+    if ref is None:
+        return cal, None
+    now = cv2.cvtColor(empty_field(video, cam["crop"], t0, t1, n=15), cv2.COLOR_BGR2GRAY)
+    x, y, w, _h = cam["crop"]
+    points = [((u - x, v - y), landmark_xyz(k), 1.0) for k, u, v in cam["landmarks"]]
+    return reaim(cal, ref, now, points, [tuple(m) for m in cam["masks"]] + [(0, 0, w, 52)])     # logos, title bar
+
+
+def _bearings(uv, cal: CameraCalibration) -> np.ndarray:
+    """Unit vectors from the camera through the pixels ``uv``."""
+    n = cv2.undistortPoints(np.asarray(uv, float).reshape(-1, 1, 2), cal.K, cal.D).reshape(-1, 2)
+    b = np.column_stack([n, np.ones(len(n))])
+    return b / np.linalg.norm(b, axis=1, keepdims=True)
+
+
+def _rotation(a: np.ndarray, b: np.ndarray) -> np.ndarray:
+    """The rotation that takes bearings ``a`` to ``b`` (Kabsch)."""
+    u, _s, vt = np.linalg.svd(a.T @ b)
+    return vt.T @ np.diag([1, 1, np.sign(np.linalg.det(vt.T @ u.T))]) @ u.T
+
+
+def turned(cal: CameraCalibration, ref: np.ndarray, now: np.ndarray, masks=()) -> tuple:
+    """(rotation, zoom, how many picture features agree) between two grey pictures taken
+    from one spot. The zoom changes a little too: 1-2% on 2023cur from qual 70."""
+    from scipy.optimize import least_squares
+    m = np.full(ref.shape[:2], 255, np.uint8)
+    for x, y, w, h in masks:
+        m[y:y + h, x:x + w] = 0
+    sift = cv2.SIFT_create(5000)
+    (ka, da), (kb, db) = (sift.detectAndCompute(g, m) for g in (ref, now))
+    pairs = [] if da is None or db is None or len(kb) < 2 else [
+        q[0] for q in cv2.BFMatcher().knnMatch(da, db, k=2) if len(q) == 2 and q[0].distance < 0.75 * q[1].distance]
+    if len(pairs) < REAIM_FEATURES:
+        return np.eye(3), 1.0, len(pairs)
+    f, rng, best = float(cal.K[0, 0]), np.random.default_rng(0), (0, None, 1.0)
+    a = _bearings([ka[p.queryIdx].pt for p in pairs], cal)
+    uv = np.array([kb[p.trainIdx].pt for p in pairs], float)
+    off = lambda R, z: np.linalg.norm(a @ R.T - _bearings(uv, zoomed(cal, z)), axis=1) * f     # pixels, about
+    for z in np.arange(0.95, 1.051, 0.01):
+        b = _bearings(uv, zoomed(cal, z))
+        for _ in range(250):
+            i = rng.choice(len(a), 2, replace=False)
+            R = _rotation(a[i], b[i])
+            n = int((np.linalg.norm(a @ R.T - b, axis=1) * f < 2.5).sum())
+            if n > best[0]:
+                best = (n, R, float(z))
+    _n, R, z = best
+    for _ in range(3):                   # turn and zoom together, on the features that agree
+        ok = off(R, z) < 2.5
+        g = least_squares(lambda q: ((a[ok] @ cv2.Rodrigues(q[:3])[0].T - _bearings(uv[ok], zoomed(cal, q[3]))) * f).ravel(),
+                          np.append(cv2.Rodrigues(R)[0].ravel(), z), loss="soft_l1", x_scale=[0.01, 0.01, 0.01, 0.01])
+        R, z = cv2.Rodrigues(g.x[:3])[0], float(g.x[3])
+    return R, z, int((off(R, z) < 2.5).sum())
+
+
+def zoomed(cal: CameraCalibration, z: float) -> CameraCalibration:
+    """``cal`` with its focal length times ``z``."""
+    return replace(cal, K=np.asarray(cal.K, float) * np.array([[z, 1, 1], [1, z, 1], [1, 1, 1]]))
+
+
+def reaim(cal: CameraCalibration, ref: np.ndarray, now: np.ndarray, points: list, masks=()) -> tuple:
+    """``cal``, solved from ``points`` [(uv in ``ref``, xyz, weight)] on the picture ``ref``, for
+    the picture ``now``: turned and zoomed by what the pictures have in common, then solved
+    again on the landmarks, each looked for where that puts it. (calibration, px moved or None)"""
+    R, z, n = turned(cal, ref, now, masks)
+    if n < REAIM_FEATURES:
+        return cal, None
+    out = zoomed(cal, z)
+    uv0 = np.array([p[0] for p in points], float)
+    uv = cv2.projectPoints((_bearings(uv0, cal) @ R.T).reshape(-1, 1, 3), np.zeros(3), np.zeros(3), out.K, out.D)[0].reshape(-1, 2)
+    moved = round(float(np.median(np.linalg.norm(uv - uv0, axis=1))), 1)
+    if moved < REAIM_PX:
+        return cal, moved
+    rvec, tvec = cv2.Rodrigues(R @ cv2.Rodrigues(np.asarray(cal.rvec, float))[0])[0], R @ np.asarray(cal.tvec, float).reshape(3)
+    found = [(spot, xyz, w) for p0, p1, (_uv, xyz, w) in zip(uv0, uv, points)
+             if (spot := _same_spot(ref, p0, now, p1)) is not None]
+    if len(found) >= 8:
+        lens = dict(f=out.K[0, 0], cx=out.K[0, 2], cy=out.K[1, 2], k1=out.D[0], k2=out.D[1])
+        new = solve(found, lens, (rvec, tvec), cal.image_size, fit_lens=False, main=True)
+        if new.rms_error < 3.0 and np.linalg.norm(camera_xyz(new) - camera_xyz(cal)) < 0.5:
+            return new, moved
+    return replace(out, rvec=np.asarray(rvec).reshape(3, 1), tvec=np.asarray(tvec).reshape(3, 1)), moved
+
+
+def _same_spot(ref: np.ndarray, p0, now: np.ndarray, p1, half: int = 12, search: int = 6):
+    """Where the patch of ``ref`` around ``p0`` is in ``now``, close to ``p1`` (part of a pixel), or None."""
+    (a0, b0), (a1, b1) = (np.round(p).astype(int) for p in (p0, p1))
+    k = half + search
+    t, g = ref[b0 - half:b0 + half + 1, a0 - half:a0 + half + 1], now[b1 - k:b1 + k + 1, a1 - k:a1 + k + 1]
+    if min(a0, b0) < half or min(a1, b1) < k or t.shape != (2 * half + 1,) * 2 or g.shape != (2 * k + 1,) * 2:
+        return None
+    r = cv2.matchTemplate(g, t, cv2.TM_CCOEFF_NORMED)
+    _lo, q, _at, (i, j) = cv2.minMaxLoc(r)
+    if q < 0.6 or not (0 < i < 2 * search and 0 < j < 2 * search):
+        return None
+    part = lambda lo, mid, hi: (hi - lo) / (2 * (2 * mid - lo - hi) + 1e-9)
+    return (a1 + i - search + part(r[j, i - 1], q, r[j, i + 1]) + p0[0] - a0,
+            b1 + j - search + part(r[j - 1, i], q, r[j + 1, i]) + p0[1] - b0)
+
+
 def at(segments: list, t: float) -> CameraCalibration:
     return next((s.cal for s in segments if s.t0 <= t < s.t1), segments[-1].cal)
 
@@ -271,6 +389,9 @@ def install(event_key: str, video, cals: Optional[dict] = None) -> dict:
     ev = load_event(event_key)
     cals = cals or solve_event(event_key, video)
     composite_layout.save_event_layout(event_key, ev, status="confirmed", source="chargedup")
+    if Path(video).stem.endswith(f"_{ev.get('landmarks_from')}"):      # the picture main_aim() compares with
+        main_picture(event_key).parent.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(main_picture(event_key)), empty_field(video, ev["cameras"]["main"]["crop"]))
     return {n: store.save_version(event_key, n, c, label="2023 landmarks + tags",
                                   source={"method": "chargedup"}) for n, c in cals.items()}
 

@@ -7,6 +7,8 @@ from __future__ import annotations
 
 from itertools import combinations
 
+from web.chargedup.scorebox import video_second
+
 LAG_S = (0.0, 4.0)                    # from the piece to its points on the screen
 LINK = 5
 ENDGAME_S = 30.0                      # the game's endgame: robots head for the charge station
@@ -47,7 +49,7 @@ def check(pieces: list, box: list, start: float, end: float) -> dict:
 
 def match_check(res: dict) -> dict:
     """{alliance: check()} with indices into res["pieces"]."""
-    out, a, b = {}, res["clock"]["teleop"] + 2.0, res["clock"]["end"] - 12.0
+    out, a, b = {}, res["clock"]["teleop"] + 2.0, video_second(res["clock"], 12.0)
     for al in ("red", "blue"):
         idx = [i for i, p in enumerate(res["pieces"]) if p["alliance"] == al]
         c = check([res["pieces"][i] for i in idx], (res.get("score_box") or {}).get(al) or [], a, b)
@@ -65,8 +67,8 @@ def lookalikes(res: dict) -> list:
     if not any(behind.values()):
         return []
     ok = {i for al in match_check(res).values() for i in al["confirmed"]}
-    end = res["clock"]["end"]
+    endgame = video_second(res["clock"], ENDGAME_S)
     return [i for i, p in enumerate(res["pieces"])
             if p["row"] == "low" and p["column"] in behind.get(p["alliance"], ())
             and p["piece"] in LOOKALIKE.get(p["alliance"], ())
-            and p["video_s"] >= end - ENDGAME_S and i not in ok]
+            and p["video_s"] >= endgame and i not in ok]

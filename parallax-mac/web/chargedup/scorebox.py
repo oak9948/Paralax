@@ -296,3 +296,20 @@ def steps(rows: list, alliance: str) -> list:
             out.append((r.t, v - prev, v))
         prev = v
     return out
+
+
+def match_seconds(clock: dict, t: float) -> float:
+    """Seconds since the match started at video second ``t``. ``clock``: match.match_clock();
+    the stretches missing from the video (``cuts``) count too."""
+    return t - clock["start"] + sum(c["lost"] for c in clock.get("cuts") or () if c["t"] <= t)
+
+
+def video_second(clock: dict, left: float) -> float:
+    """The video second when ``left`` seconds of the match remain; where the video
+    skips, if it skips over that moment."""
+    t = clock["end"] - left
+    for c in sorted(clock.get("cuts") or (), key=lambda c: -c["t"]):
+        if t >= c["t"]:
+            break
+        t = min(t + c["lost"], c["t"])
+    return t

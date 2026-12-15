@@ -17,6 +17,7 @@ import numpy as np
 
 from web.chargedup import balance, calibrate, deduce, nodes, robots, scorebox, scorecheck, scoring
 from web.chargedup import field as F
+from web.chargedup.scorebox import match_seconds
 
 AUTO_S, TELEOP_S = 15.0, 135.0
 CUT_S = 2.5                            # the clock this far off its own count: video is missing there
@@ -113,11 +114,6 @@ def _ends(run: list, rows: Optional[list] = None) -> float:
     return float(np.median(big if len(big) >= 5 else [e for _t, e in run]))
 
 
-def match_seconds(clock: dict, t: float) -> float:
-    """Seconds since the match started at video second ``t``, missing video counted."""
-    return t - clock["start"] + sum(c["lost"] for c in clock.get("cuts") or () if c["t"] <= t)
-
-
 def tracker_rows(meta: Optional[dict], fps: float) -> list:
     """[(video s, team, (x, y))] of the robots in a replay's meta.json. One without
     a name has the team "?red" or "?blue"."""
@@ -169,6 +165,10 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
             raise RuntimeError(f"no 2023 calibration for {event}/{cam}: run "
                                f"scripts/chargedup.py calibrate {event} <video>")
         bases[cam] = base["calibration"]
+    bases["main"], main_moved = calibrate.main_aim(event, video, bases["main"], clock["start"] + 5, clock["end"] - 5)
+    if main_moved is None or main_moved >= calibrate.REAIM_PX:
+        log("[chargedup] the main camera was " + ("not compared with the event's calibration" if main_moved is None else
+            f"re-aimed: the field moved {main_moved:.0f} px in its picture, calibration turned to match"))
     behind = {}
     for al, cam in nodes.VIEW.items():          # floor spots robots on the charge station hide
         try:
@@ -222,6 +222,7 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
             "stations": stations, "tracks": scoring.link(seen), "grid_tags": tags,
             "corner_pictures": len(seen), "seconds": time.time() - t_begin, "behind_station": behind,
             "traces": traces, "segments": segs, "seen": seen,     # all of it, to try rules on without the video
+            "main_moved_px": main_moved,
             "clock_rows": [(r.t, r.clock) for r in box["readings"] if r.clock is not None],
             "score_box": {al: scorebox.steps(box["readings"], al) for al in ("red", "blue")}}
 

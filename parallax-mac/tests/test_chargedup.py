@@ -121,6 +121,9 @@ def test_a_video_that_misses_the_end_of_the_match_ends_when_the_clock_gets_to_0(
     assert cut["end"] == 24.5 + 121.0 and len(cut["cuts"]) == 1
     assert abs(cut["cuts"][0]["lost"] - 14.0) <= 1.0
     assert abs(match.match_seconds(cut, cut["end"]) - (whole["end"] - whole["start"])) <= 1.0
+    assert scorebox.video_second(whole, 30.0) == whole["end"] - 30.0
+    assert abs(scorebox.video_second(cut, 30.0) - (whole["end"] - 30.0)) <= 1.0     # 30 s left is still shown
+    assert scorebox.video_second(cut, 5.0) == cut["cuts"][0]["t"]                   # 5 s left is not
 
 
 def test_a_jump_in_the_middle_of_teleop_is_missing_video_but_a_misread_is_not():
