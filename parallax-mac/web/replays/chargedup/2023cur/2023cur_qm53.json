@@ -709,38 +709,6 @@
     "3526": 0.0,
     "115": 6.37
    }
-  },
-  {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 9,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 154.7,
-   "view": "corner_right",
-   "match_s": 147.2,
-   "evidence": {}
-  },
-  {
-   "alliance": "blue",
-   "team": "9168",
-   "sure": 0.99,
-   "piece": "cube",
-   "row": "low",
-   "column": 8,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 158.7,
-   "view": "corner_right",
-   "match_s": 151.2,
-   "evidence": {
-    "4270": 0.0,
-    "3990": 0.11,
-    "9168": 7.58
-   }
   }
  ],
  "balance": [
@@ -823,7 +791,7 @@
  },
  "links": {
   "red": 5,
-  "blue": 8
+  "blue": 7
  },
  "score_box": {
   "red": [
@@ -1067,6 +1035,23 @@
   ]
  },
  "set_aside": [],
+ "by_score_box": {
+  "added": [],
+  "dropped": [
+   [
+    "blue",
+    "low",
+    9,
+    "cube"
+   ],
+   [
+    "blue",
+    "low",
+    8,
+    "cube"
+   ]
+  ]
+ },
  "teams": {
   "3008": {
    "alliance": "red",
@@ -1155,16 +1140,16 @@
   },
   "9168": {
    "alliance": "blue",
-   "pieces": 3,
+   "pieces": 2,
    "auto": 1,
-   "teleop": 2,
+   "teleop": 1,
    "cones": 0,
-   "cubes": 3,
+   "cubes": 2,
    "high": 0,
    "mid": 0,
-   "low": 3,
-   "points": 7,
-   "cycle_s": 121.5,
+   "low": 2,
+   "points": 5,
+   "cycle_s": null,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -1172,24 +1157,9 @@
   }
  },
  "official": {
-  "node_right": 52,
+  "node_right": 54,
   "node_total": 54,
-  "node_wrong": [
-   [
-    "blue",
-    "low",
-    8,
-    null,
-    "cube"
-   ],
-   [
-    "blue",
-    "low",
-    9,
-    null,
-    "cube"
-   ]
-  ],
+  "node_wrong": [],
   "dock_right": 12,
   "dock_total": 12,
   "dock_wrong": [],
@@ -1218,11 +1188,11 @@
      4
     ],
     "match_pieces": [
-     24,
+     22,
      22
     ],
     "links": [
-     8,
+     7,
      7
     ],
     "left_community_right": 1,

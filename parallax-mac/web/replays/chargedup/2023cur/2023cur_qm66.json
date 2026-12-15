@@ -1115,6 +1115,10 @@
   ]
  },
  "set_aside": [],
+ "by_score_box": {
+  "added": [],
+  "dropped": []
+ },
  "teams": {
   "2370": {
    "alliance": "red",

@@ -15,7 +15,7 @@ from typing import Optional
 
 import numpy as np
 
-from web.chargedup import balance, calibrate, deduce, nodes, robots, scorebox, scorecheck, scoring
+from web.chargedup import balance, calibrate, deduce, ledger, nodes, robots, scorebox, scorecheck, scoring
 from web.chargedup import field as F
 from web.chargedup.scorebox import match_seconds
 
@@ -233,7 +233,12 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
     clock, tracks, roster, rows = obs["clock"], obs["tracks"], obs["roster"], rows or []
     tracks = copy.deepcopy(tracks)           # obs stays as it was seen
     deduced = deduce.name_tracks(tracks, rows, roster)
-    pieces = scoring.score_pieces(obs["fills"], tracks, clock["start"], clock["teleop"], rows, roster)
+    fills, spot = obs["fills"], lambda f: [f.alliance, F.ROW_NAMES[f.row], nodes.tba_column(f.alliance, f.col) + 1, f.piece]
+    if obs.get("traces"):
+        fills = ledger.settle(fills, obs.get("score_box"), clock, ledger.dark(obs["traces"], clock))
+    paid = {"added": [spot(f) for f in fills if f not in obs["fills"]],
+            "dropped": [spot(f) for f in obs["fills"] if f not in fills]}
+    pieces = scoring.score_pieces(fills, tracks, clock["start"], clock["teleop"], rows, roster)
     for p in pieces:
         p.match_s = match_seconds(clock, p.fill.t)
     behind, set_aside = obs.get("behind_station") or {}, []
@@ -254,7 +259,7 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
            "score_box": obs["score_box"], "grid_tags": obs["grid_tags"],
            "corner_pictures": obs["corner_pictures"], "tracker_used": bool(rows), "deduced_robots": deduced,
            "seconds": round(obs["seconds"], 1), "stages": obs.get("stages"),
-           "behind_station": behind, "set_aside": set_aside}
+           "behind_station": behind, "set_aside": set_aside, "by_score_box": paid}
     out["teams"] = per_team(out)
     if official:
         out["official"] = compare(out, official)

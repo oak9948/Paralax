@@ -604,21 +604,17 @@
   },
   {
    "alliance": "red",
-   "team": "7042",
-   "sure": 1.0,
-   "piece": "cone",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
    "row": "low",
-   "column": 4,
+   "column": 1,
    "period": "teleop",
    "points": 2,
-   "video_s": 149.7,
+   "video_s": 141.0,
    "view": "corner_left",
-   "match_s": 143.7,
-   "evidence": {
-    "3847": 0.0,
-    "7042": 8.33,
-    "9168": 0.0
-   }
+   "match_s": 135.0,
+   "evidence": {}
   }
  ],
  "balance": [
@@ -922,27 +918,31 @@
    4
   ]
  },
- "set_aside": [
-  {
-   "alliance": "blue",
-   "team": "7021",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 4,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 146.1,
-   "view": "corner_right",
-   "match_s": 140.1,
-   "evidence": {
-    "9085": 0.0,
-    "7021": 5.03,
-    "1100": 0.0
-   },
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  }
- ],
+ "set_aside": [],
+ "by_score_box": {
+  "added": [
+   [
+    "red",
+    "low",
+    1,
+    "cube"
+   ]
+  ],
+  "dropped": [
+   [
+    "blue",
+    "low",
+    4,
+    "cube"
+   ],
+   [
+    "red",
+    "low",
+    4,
+    "cone"
+   ]
+  ]
+ },
  "teams": {
   "3847": {
    "alliance": "red",
@@ -963,16 +963,16 @@
   },
   "7042": {
    "alliance": "red",
-   "pieces": 5,
+   "pieces": 4,
    "auto": 0,
-   "teleop": 5,
-   "cones": 4,
+   "teleop": 4,
+   "cones": 3,
    "cubes": 1,
    "high": 3,
    "mid": 0,
-   "low": 2,
-   "points": 19,
-   "cycle_s": 28.3,
+   "low": 1,
+   "points": 17,
+   "cycle_s": 27.6,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "docked",
@@ -1048,23 +1048,9 @@
   }
  },
  "official": {
-  "node_right": 50,
+  "node_right": 52,
   "node_total": 54,
   "node_wrong": [
-   [
-    "red",
-    "low",
-    1,
-    "cube",
-    null
-   ],
-   [
-    "red",
-    "low",
-    4,
-    null,
-    "cone"
-   ],
    [
     "red",
     "low",

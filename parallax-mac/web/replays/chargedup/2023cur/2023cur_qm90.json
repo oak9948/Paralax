@@ -902,6 +902,10 @@
    "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
   }
  ],
+ "by_score_box": {
+  "added": [],
+  "dropped": []
+ },
  "teams": {
   "2791": {
    "alliance": "red",

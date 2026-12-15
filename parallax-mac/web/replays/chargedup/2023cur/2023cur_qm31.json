@@ -918,61 +918,30 @@
    4
   ]
  },
- "set_aside": [
-  {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 1,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 144.7,
-   "view": "corner_right",
-   "match_s": 139.2,
-   "evidence": {},
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  },
-  {
-   "alliance": "blue",
-   "team": "4270",
-   "sure": 0.91,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 145.8,
-   "view": "corner_right",
-   "match_s": 140.3,
-   "evidence": {
-    "5414": 0.01,
-    "6586": 0.01,
-    "4270": 0.14
-   },
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  },
-  {
-   "alliance": "blue",
-   "team": "4270",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 147.7,
-   "view": "corner_right",
-   "match_s": 142.2,
-   "evidence": {
-    "5414": 0.0,
-    "6586": 0.0,
-    "4270": 0.96
-   },
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  }
- ],
+ "set_aside": [],
+ "by_score_box": {
+  "added": [],
+  "dropped": [
+   [
+    "blue",
+    "low",
+    1,
+    "cube"
+   ],
+   [
+    "blue",
+    "low",
+    2,
+    "cube"
+   ],
+   [
+    "blue",
+    "low",
+    3,
+    "cube"
+   ]
+  ]
+ },
  "teams": {
   "7890": {
    "alliance": "red",

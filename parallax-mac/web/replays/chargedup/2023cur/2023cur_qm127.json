@@ -680,6 +680,20 @@
   },
   {
    "alliance": "red",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 9,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 143.145,
+   "view": "corner_left",
+   "match_s": 138.1,
+   "evidence": {}
+  },
+  {
+   "alliance": "red",
    "team": "3990",
    "sure": 0.68,
    "piece": "cube",
@@ -782,7 +796,7 @@
   "1868": null
  },
  "links": {
-  "red": 5,
+  "red": 6,
   "blue": 5
  },
  "score_box": {
@@ -1026,46 +1040,31 @@
    4
   ]
  },
- "set_aside": [
-  {
-   "alliance": "blue",
-   "team": "2637",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 1,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 134.03,
-   "view": "corner_right",
-   "match_s": 129.0,
-   "evidence": {
-    "7021": 0.0,
-    "2637": 0.13,
-    "1868": 0.0
-   },
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  },
-  {
-   "alliance": "blue",
-   "team": "2637",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 134.43,
-   "view": "corner_right",
-   "match_s": 129.4,
-   "evidence": {
-    "7021": 0.0,
-    "2637": 0.84,
-    "1868": 0.0
-   },
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  }
- ],
+ "set_aside": [],
+ "by_score_box": {
+  "added": [
+   [
+    "red",
+    "low",
+    9,
+    "cone"
+   ]
+  ],
+  "dropped": [
+   [
+    "blue",
+    "low",
+    1,
+    "cube"
+   ],
+   [
+    "blue",
+    "low",
+    2,
+    "cube"
+   ]
+  ]
+ },
  "teams": {
   "8739": {
    "alliance": "red",
@@ -1179,7 +1178,7 @@
     "low",
     9,
     "cube",
-    null
+    "cone"
    ],
    [
     "blue",
@@ -1201,11 +1200,11 @@
      4
     ],
     "match_pieces": [
-     20,
+     21,
      21
     ],
     "links": [
-     5,
+     6,
      6
     ],
     "left_community_right": 1,

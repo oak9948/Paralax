@@ -10,7 +10,7 @@ import pytest
 from web.chargedup import balance as B
 from web.chargedup import calibrate as C
 from web.chargedup import field as F
-from web.chargedup import job, match, names, nodes, robots, scorebox, scorecheck, scoring, summary
+from web.chargedup import job, ledger, match, names, nodes, robots, scorebox, scorecheck, scoring, summary
 from web.field.calibration import CameraCalibration
 from web.field.field_model import FieldModel
 from web.field.season import load_wireframe, season_for_event
@@ -515,3 +515,16 @@ def test_one_robot_docks_in_auto_the_one_the_corner_camera_saw_on_it():
     looks = {"1": ({1.0, 1.2}, {1.0, 1.2, 1.4, 1.6}), "2": (set(), {1.0, 1.2, 1.4, 1.6})}
     assert B.one_in_auto(robots, looks) == {"1": 1.0, "2": 0.0, "3": 0.0}
     assert B.one_in_auto({"1": 1.0, "2": 0.2}, looks) == {"1": 1.0, "2": 0.2}      # one already
+
+
+# ------------------------------------------------------------------ the score on screen
+def test_the_score_on_screen_drops_a_floor_piece_never_paid_and_adds_one_that_was():
+    clock = {"start": 5.0, "auto_end": 20.0, "teleop": 23.5, "end": 158.5}
+    fill = lambda row, col, t: nodes.Fill("blue", row, col, "cone", t, t - 1, t, 50, 1.0, "corner_right")
+    real, high, ghost = fill("B", 4, 40.0), fill("T", 0, 60.0), fill("B", 8, 50.0)
+    box = {"blue": [(42.0, 2, 2), (62.0, 5, 7)]}
+    assert ledger.settle([real, high, ghost], box, clock, {}) == [real, high]
+    assert ledger.settle([real, high], {"blue": []}, clock, {}) == [real, high]
+    box["blue"].append((90.0, 2, 9))
+    got = ledger.settle([real, high], box, clock, {("blue", 7): ("cube", 85.0)})
+    assert [(f.col, f.piece) for f in got if f not in (real, high)] == [(7, "cube")]

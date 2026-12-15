@@ -25,8 +25,8 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
-**The whole event** (all 130 quals): grid spots 6,776 / 7,020 (96.5%; floor spots alone 2,126 / 2,340, 90.9%), each
-robot docked or not 1,441 / 1,560 (92.4%), charge station level or not 456 / 469 (97.2%), links 181 / 260 (69.6%).
+**The whole event** (all 130 quals): grid spots 6,816 / 7,020 (97.1%; floor spots alone 2,166 / 2,340, 92.6%), each
+robot docked or not 1,441 / 1,560 (92.4%), charge station level or not 456 / 469 (97.2%), links 208 / 260 (80.0%).
 
 These rules came from looking at where it went wrong:
 
@@ -50,6 +50,10 @@ These rules came from looking at where it went wrong:
 - Floor spots: a quarter of the spot in yellow is enough for a cone (it lies down or is half hidden), the spot is empty
   only when neither piece shows, and a piece that is gone in the last clear looks does not count: +13 on the odd quals,
   where it was chosen, +6 on the even ones; links 175 -> 181.
+- The score on screen decides doubtful floor pieces (`ledger.py`): one the score never paid for is dropped, and points
+  nothing explains add one on a spot that stopped looking empty. +22 on the odd quals, where it was chosen, +18 on the
+  even ones; links 181 -> 208. People enter that score by hand, so these spots are not from the pictures alone; each
+  result lists them under `by_score_box`.
 - **A station that cannot be read but has robots docked counts as level** (`level_assumed` in the result): chosen on 10
   matches; over all 130, charge station level or not 449 -> 456 of 469 (odd quals +3, even quals +4).
 - **A standing floor piece must rest on the spot:** on it or up to 10 cm toward the alliance wall, at most 7 cm sideways

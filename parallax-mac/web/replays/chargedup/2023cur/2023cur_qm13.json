@@ -252,24 +252,6 @@
   },
   {
    "alliance": "blue",
-   "team": "3284",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 50.9,
-   "view": "corner_right",
-   "match_s": 44.9,
-   "evidence": {
-    "4392": 0.0,
-    "3616": 0.0,
-    "3284": 1.34
-   }
-  },
-  {
-   "alliance": "blue",
    "team": "4392",
    "sure": 0.99,
    "piece": "cone",
@@ -284,24 +266,6 @@
     "4392": 9.0,
     "3616": 0.0,
     "3284": 0.13
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "3616",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 1,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 61.3,
-   "view": "corner_right",
-   "match_s": 55.3,
-   "evidence": {
-    "4392": 0.0,
-    "3616": 0.14,
-    "3284": 0.0
    }
   },
   {
@@ -375,20 +339,6 @@
     "3616": 0.04,
     "3284": 0.04
    }
-  },
-  {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 74.9,
-   "view": "corner_right",
-   "match_s": 68.9,
-   "evidence": {}
   },
   {
    "alliance": "red",
@@ -814,7 +764,7 @@
  },
  "links": {
   "red": 6,
-  "blue": 5
+  "blue": 4
  },
  "score_box": {
   "red": [
@@ -1083,6 +1033,29 @@
    "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
   }
  ],
+ "by_score_box": {
+  "added": [],
+  "dropped": [
+   [
+    "blue",
+    "low",
+    2,
+    "cube"
+   ],
+   [
+    "blue",
+    "low",
+    1,
+    "cube"
+   ],
+   [
+    "blue",
+    "low",
+    3,
+    "cube"
+   ]
+  ]
+ },
  "teams": {
   "343": {
    "alliance": "red",
@@ -1154,16 +1127,16 @@
   },
   "3616": {
    "alliance": "blue",
-   "pieces": 6,
+   "pieces": 5,
    "auto": 1,
-   "teleop": 5,
+   "teleop": 4,
    "cones": 3,
-   "cubes": 3,
+   "cubes": 2,
    "high": 0,
    "mid": 3,
-   "low": 3,
-   "points": 16,
-   "cycle_s": 20.3,
+   "low": 2,
+   "points": 14,
+   "cycle_s": 18.9,
    "left_community": null,
    "auto_balance": "engaged",
    "endgame_balance": "engaged",
@@ -1171,16 +1144,16 @@
   },
   "3284": {
    "alliance": "blue",
-   "pieces": 2,
+   "pieces": 1,
    "auto": 0,
-   "teleop": 2,
+   "teleop": 1,
    "cones": 1,
-   "cubes": 1,
+   "cubes": 0,
    "high": 0,
    "mid": 1,
-   "low": 1,
-   "points": 5,
-   "cycle_s": 13.5,
+   "low": 0,
+   "points": 3,
+   "cycle_s": null,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -1188,7 +1161,7 @@
   }
  },
  "official": {
-  "node_right": 49,
+  "node_right": 51,
   "node_total": 54,
   "node_wrong": [
    [
@@ -1196,21 +1169,7 @@
     "low",
     1,
     "cone",
-    "cube"
-   ],
-   [
-    "blue",
-    "low",
-    2,
-    null,
-    "cube"
-   ],
-   [
-    "blue",
-    "low",
-    3,
-    null,
-    "cube"
+    null
    ],
    [
     "blue",
@@ -1268,11 +1227,11 @@
      4
     ],
     "match_pieces": [
-     19,
+     16,
      17
     ],
     "links": [
-     5,
+     4,
      4
     ],
     "left_community_right": 1,
