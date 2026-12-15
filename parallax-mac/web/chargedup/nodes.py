@@ -224,6 +224,12 @@ MIN_FILLED_S = {"T": 2.0, "M": 2.0, "B": 2.0}   # time a piece must be seen on t
 # soon hidden by robots; FLOOR_SURE keeps out what comes and goes (2023cur, all 130 quals: floor
 # spots wrong 262 -> 235; 2 s chosen on the odd quals, +9 on the even ones)
 
+# A cone on a pole can be nowhere else, so a quarter of the patch in yellow is enough when
+# it stays 10 s: the camera sways, and part of the patch then misses the cone. 2023cur, all
+# 130 quals: 6 more right, none wrong (nor at any of 20-35% and 5-20 s). Not for cubes, which
+# can lie anywhere on their shelf: none right, 3 wrong on the odd quals.
+STEADY_CONE = (0.25, 10.0)
+
 
 @dataclass
 class Fill:
@@ -243,18 +249,27 @@ class Fill:
         return {**asdict(self), "tba_column": tba_column(self.alliance, self.col)}
 
 
-def _states(tr: Trace) -> np.ndarray:
+def _states(tr: Trace, filled: Optional[float] = None) -> np.ndarray:
     """+1 filled, -1 empty, 0 hidden, per sample."""
-    f = tr.share >= FILLED[tr.piece]
+    f = tr.share >= (FILLED[tr.piece] if filled is None else filled)
     e = (tr.share < 0.15) & (tr.look >= EMPTY_LOOK)
     return np.where(f, 1, np.where(e, -1, 0))
 
 
 def find_fill(tr: Trace, start: Optional[float] = None) -> Optional[Fill]:
-    """When the node went from empty to filled for good, or None. The moment is
-    the one that disagrees with the fewest looks: filled ones before it (a robot
-    carrying a piece past) and empty ones after it."""
-    st = _states(tr)
+    """When the node went from empty to filled for good, or None. A cone on its
+    pole also counts with less of the patch in yellow, when it stays (STEADY_CONE)."""
+    f = _find_fill(tr, start, FILLED[tr.piece], MIN_FILLED_S[tr.row])
+    if f is None and tr.piece == "cone" and tr.row != "B":
+        f = _find_fill(tr, start, *STEADY_CONE)
+    return f
+
+
+def _find_fill(tr: Trace, start: Optional[float], filled: float, least_s: float) -> Optional[Fill]:
+    """The moment that disagrees with the fewest looks: filled ones before it (a robot
+    carrying a piece past) and empty ones after it. ``filled``: share of the patch
+    that counts as filled; ``least_s``: seconds it must be seen filled."""
+    st = _states(tr, filled)
     if start is not None:                # a title card or a robot parked in the way, not a piece
         st = np.where(tr.t < start, np.minimum(st, 0), st)
     if not len(st):
@@ -267,7 +282,7 @@ def find_fill(tr: Trace, start: Optional[float] = None) -> Optional[Fill]:
         k -= 1
     after = st[k:]
     seen = float((after > 0).sum() * dt)
-    if seen < MIN_FILLED_S[tr.row]:
+    if seen < least_s:
         return None
     on = np.nonzero(after > 0)[0]
     first = k + int(on[0])

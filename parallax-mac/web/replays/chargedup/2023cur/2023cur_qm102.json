@@ -617,11 +617,16 @@
    "state": "level",
    "sure": 1.0,
    "docked": [
-    "6413"
+    "6413",
+    "343",
+    "302"
    ],
    "engaged": true,
-   "points": 10,
-   "hidden": [],
+   "points": 30,
+   "hidden": [
+    "343",
+    "302"
+   ],
    "level_assumed": false,
    "looks": {
     "6413": 1.0
@@ -985,7 +990,7 @@
    "cycle_s": 16.2,
    "left_community": null,
    "auto_balance": "docked",
-   "endgame_balance": "no",
+   "endgame_balance": "engaged",
    "unsure": 0
   },
   "302": {
@@ -1002,7 +1007,7 @@
    "cycle_s": 40.0,
    "left_community": null,
    "auto_balance": "no",
-   "endgame_balance": "no",
+   "endgame_balance": "engaged",
    "unsure": 0
   }
  },
@@ -1018,7 +1023,7 @@
     "cube"
    ]
   ],
-  "dock_right": 9,
+  "dock_right": 11,
   "dock_total": 12,
   "dock_wrong": [
    [
@@ -1026,18 +1031,6 @@
     "auto",
     "343",
     "not docked"
-   ],
-   [
-    "blue",
-    "endgame",
-    "343",
-    "docked"
-   ],
-   [
-    "blue",
-    "endgame",
-    "302",
-    "docked"
    ]
   ],
   "level_right": 3,

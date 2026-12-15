@@ -653,11 +653,12 @@
    ],
    "engaged": true,
    "points": 20,
-   "hidden": [],
+   "hidden": [
+    "7534"
+   ],
    "level_assumed": false,
    "looks": {
-    "2199": 1.0,
-    "7534": 1.0
+    "2199": 1.0
    }
   }
  ],

@@ -22,20 +22,6 @@
  "pieces": [
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cone",
-   "row": "high",
-   "column": 1,
-   "period": "auto",
-   "points": 6,
-   "video_s": 7.91,
-   "view": "main",
-   "match_s": 0.9,
-   "evidence": {}
-  },
-  {
-   "alliance": "red",
    "team": "8046",
    "sure": 1.0,
    "piece": "cube",
@@ -133,11 +119,11 @@
    "column": 2,
    "period": "auto",
    "points": 6,
-   "video_s": 13.71,
+   "video_s": 13.51,
    "view": "main",
-   "match_s": 6.7,
+   "match_s": 6.5,
    "evidence": {
-    "4253": 3.38,
+    "4253": 3.36,
     "8046": 0.0,
     "3847": 0.0
    }
@@ -169,13 +155,13 @@
    "column": 2,
    "period": "teleop",
    "points": 3,
-   "video_s": 30.43,
+   "video_s": 30.33,
    "view": "main",
-   "match_s": 23.4,
+   "match_s": 23.3,
    "evidence": {
     "4253": 0.0,
     "8046": 0.0,
-    "3847": 6.66
+    "3847": 6.82
    }
   },
   {
@@ -323,24 +309,6 @@
    }
   },
   {
-   "alliance": "red",
-   "team": "3847",
-   "sure": 1.0,
-   "piece": "cone",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 57.96,
-   "view": "main",
-   "match_s": 51.0,
-   "evidence": {
-    "4253": 0.0,
-    "8046": 0.0,
-    "3847": 1.76
-   }
-  },
-  {
    "alliance": "blue",
    "team": "7565",
    "sure": 1.0,
@@ -356,6 +324,24 @@
     "9016": 0.0,
     "7565": 6.62,
     "4270": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "3847",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 2,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 61.76,
+   "view": "main",
+   "match_s": 54.8,
+   "evidence": {
+    "4253": 0.0,
+    "8046": 0.0,
+    "3847": 8.26
    }
   },
   {
@@ -439,6 +425,24 @@
    "view": "corner_right",
    "match_s": 68.0,
    "evidence": {}
+  },
+  {
+   "alliance": "red",
+   "team": "3847",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 1,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 77.98,
+   "view": "main",
+   "match_s": 71.0,
+   "evidence": {
+    "4253": 0.0,
+    "8046": 0.0,
+    "3847": 0.35
+   }
   },
   {
    "alliance": "red",
@@ -839,18 +843,16 @@
    "sure": 1.0,
    "docked": [
     "3847",
-    "4253",
     "8046"
    ],
    "engaged": true,
-   "points": 30,
+   "points": 20,
    "hidden": [
     "8046"
    ],
    "level_assumed": false,
    "looks": {
-    "3847": 1.0,
-    "4253": 1.0
+    "3847": 1.0
    }
   },
   {
@@ -875,11 +877,14 @@
    "state": "level",
    "sure": 1.0,
    "docked": [
-    "7565"
+    "7565",
+    "4270"
    ],
    "engaged": true,
-   "points": 10,
-   "hidden": [],
+   "points": 20,
+   "hidden": [
+    "4270"
+   ],
    "level_assumed": false,
    "looks": {
     "4270": 0.35,
@@ -896,7 +901,7 @@
   "4270": null
  },
  "links": {
-  "red": 5,
+  "red": 6,
   "blue": 7
  },
  "score_box": {
@@ -1221,7 +1226,7 @@
    "cycle_s": 15.2,
    "left_community": true,
    "auto_balance": "no",
-   "endgame_balance": "engaged",
+   "endgame_balance": "no",
    "unsure": 0
   },
   "8046": {
@@ -1243,16 +1248,16 @@
   },
   "3847": {
    "alliance": "red",
-   "pieces": 6,
+   "pieces": 7,
    "auto": 1,
-   "teleop": 5,
-   "cones": 3,
+   "teleop": 6,
+   "cones": 4,
    "cubes": 3,
    "high": 0,
    "mid": 2,
-   "low": 4,
-   "points": 15,
-   "cycle_s": 16.6,
+   "low": 5,
+   "points": 17,
+   "cycle_s": 16.2,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -1306,7 +1311,7 @@
    "cycle_s": 16.1,
    "left_community": null,
    "auto_balance": "no",
-   "endgame_balance": "no",
+   "endgame_balance": "engaged",
    "unsure": 2
   }
  },
@@ -1316,7 +1321,7 @@
   "node_wrong": [
    [
     "red",
-    "low",
+    "high",
     1,
     "cone",
     null
@@ -1333,9 +1338,9 @@
   "dock_total": 12,
   "dock_wrong": [
    [
-    "blue",
+    "red",
     "endgame",
-    "4270",
+    "4253",
     "docked"
    ]
   ],
@@ -1344,7 +1349,7 @@
   "alliances": {
    "red": {
     "auto_pieces": [
-     4,
+     3,
      4
     ],
     "match_pieces": [
@@ -1352,7 +1357,7 @@
      23
     ],
     "links": [
-     5,
+     6,
      7
     ],
     "left_community_right": 1,

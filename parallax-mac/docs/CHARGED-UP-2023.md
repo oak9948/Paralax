@@ -25,8 +25,8 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
-**The whole event** (all 130 quals): grid spots 6,751 / 7,020 (96.2%; floor spots alone 2,105 / 2,340, 90.0%), each
-robot docked or not 1,432 / 1,560 (91.8%), charge station level or not 456 / 469 (97.2%), links 173 / 260 (66.5%).
+**The whole event** (all 130 quals): grid spots 6,757 / 7,020 (96.3%; floor spots alone 2,107 / 2,340, 90.0%), each
+robot docked or not 1,441 / 1,560 (92.4%), charge station level or not 456 / 469 (97.2%), links 175 / 260 (67.3%).
 
 These rules came from looking at where it went wrong:
 
@@ -44,6 +44,9 @@ These rules came from looking at where it went wrong:
   (`ON_EDGE_M`). And **one robot docks in auto**: the points count one robot an alliance and the record never names two,
   yet two were said 13 times; the one the corner camera saw on the platform most is kept (`balance.one_in_auto()`).
   Chosen on the odd quals (+10), checked on the even ones (+3): docking 1,419 -> 1,432 of 1,560.
+- The main camera is re-aimed now and then during an event (Curie: qual 24 and from 32 on; Galileo: between 27 and 53).
+  Its calibration is now turned and zoomed to each match: docking 1,432 -> 1,441 on Curie, 42 -> 46 of 48 on Galileo.
+- A mid or high cone also counts with a quarter of its spot in yellow when it stays 10 s: 6 more right, none wrong.
 - **A station that cannot be read but has robots docked counts as level** (`level_assumed` in the result): chosen on 10
   matches; over all 130, charge station level or not 449 -> 456 of 469 (odd quals +3, even quals +4).
 - **A standing floor piece must rest on the spot:** on it or up to 10 cm toward the alliance wall, at most 7 cm sideways
@@ -175,7 +178,9 @@ full-field camera only the robots are tracked.
 
 ## Limits
 
-- Only Curie has been set up and tested.
+- Curie is tested on all 130 quals; Galileo (`2023gal`) on 4 so far: grid 209/216, docked 46/48, level 14/15.
+- Some official videos skip the last seconds of a match. The end is then where the clock reaches 0; what happened in
+  the missing part is only seen by what is left afterwards.
 - Floor pieces next to a spot, or tipped cones the referees did or did not count, cause most of the differences.
 - Floor spots are the weakest: cones tip over, and the barrier and docked robots hide them. Blue bumpers in front of
   a floor spot can pass for a cube; in the endgame such a cube needs the score box to agree (see Accuracy).

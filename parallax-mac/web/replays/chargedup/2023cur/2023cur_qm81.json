@@ -818,12 +818,11 @@
    ],
    "engaged": true,
    "points": 20,
-   "hidden": [
-    "3132"
-   ],
+   "hidden": [],
    "level_assumed": false,
    "looks": {
-    "4253": 1.0
+    "4253": 1.0,
+    "3132": 1.0
    }
   }
  ],

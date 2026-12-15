@@ -149,9 +149,10 @@ def test_a_robot_is_never_inside_the_grid():
 
 # ------------------------------------------------------------------ pieces
 def trace(state, piece="cone", hz=5):
-    """``state``: one character per second: . empty, # hidden, X filled."""
+    """``state``: one character per second: . empty, # hidden, X filled, x partly
+    the piece's colour."""
     s = np.repeat(list(state), hz)
-    return nodes.Trace("blue", "T", 0, piece, np.arange(len(s)) / hz, np.where(s == "X", 0.9, 0.0),
+    return nodes.Trace("blue", "T", 0, piece, np.arange(len(s)) / hz, np.select([s == "X", s == "x"], [0.9, 0.3], 0.0),
                        np.where(s == ".", 1.0, 0.1))
 
 
@@ -186,6 +187,13 @@ def test_a_floor_piece_that_comes_and_goes_is_not_counted():
     f = nodes.find_fill(a)
     assert f is not None and f.sure < nodes.FLOOR_SURE
     assert nodes.fills([a]) == []
+
+
+def test_a_cone_partly_out_of_its_patch_counts_when_it_stays():
+    f = nodes.find_fill(trace("....xxxx#xxxxxxx"))                # 2023cur_qm115: 34% yellow for a minute
+    assert f is not None and f.t_filled == pytest.approx(4.0)
+    assert nodes.find_fill(trace("....xxxxx#######")) is None     # 5 s: someone in yellow walking by
+    assert nodes.find_fill(trace("....xxxxxxxxxxxx", "cube")) is None
 
 
 def test_colour_behind_the_grid_is_not_a_piece():

@@ -722,12 +722,12 @@
    "engaged": true,
    "points": 20,
    "hidden": [
-    "9016",
     "4392"
    ],
    "level_assumed": true,
    "looks": {
-    "9085": 0.1
+    "9085": 0.1,
+    "9016": 1.0
    }
   }
  ],

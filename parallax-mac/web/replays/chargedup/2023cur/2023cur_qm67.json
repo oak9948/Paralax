@@ -605,6 +605,20 @@
     "649": 6.28,
     "8426": 0.07
    }
+  },
+  {
+   "alliance": "red",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cone",
+   "row": "mid",
+   "column": 7,
+   "period": "teleop",
+   "points": 3,
+   "video_s": 146.45,
+   "view": "corner_left",
+   "match_s": 141.4,
+   "evidence": {}
   }
  ],
  "balance": [
@@ -662,11 +676,13 @@
    "sure": 1.0,
    "docked": [
     "5901",
+    "3616",
     "9019"
    ],
    "engaged": true,
-   "points": 20,
+   "points": 30,
    "hidden": [
+    "3616",
     "9019"
    ],
    "level_assumed": false,
@@ -684,7 +700,7 @@
   "9019": null
  },
  "links": {
-  "red": 5,
+  "red": 6,
   "blue": 2
  },
  "score_box": {
@@ -1007,7 +1023,7 @@
    "cycle_s": 19.1,
    "left_community": null,
    "auto_balance": "no",
-   "endgame_balance": "no",
+   "endgame_balance": "engaged",
    "unsure": 0
   },
   "9019": {
@@ -1029,7 +1045,7 @@
   }
  },
  "official": {
-  "node_right": 50,
+  "node_right": 51,
   "node_total": 54,
   "node_wrong": [
    [
@@ -1047,13 +1063,6 @@
     "cube"
    ],
    [
-    "red",
-    "mid",
-    7,
-    "cone",
-    null
-   ],
-   [
     "blue",
     "low",
     6,
@@ -1061,16 +1070,9 @@
     "cone"
    ]
   ],
-  "dock_right": 11,
+  "dock_right": 12,
   "dock_total": 12,
-  "dock_wrong": [
-   [
-    "blue",
-    "endgame",
-    "3616",
-    "docked"
-   ]
-  ],
+  "dock_wrong": [],
   "level_right": 3,
   "level_total": 3,
   "alliances": {
@@ -1080,11 +1082,11 @@
      4
     ],
     "match_pieces": [
-     21,
+     22,
      22
     ],
     "links": [
-     5,
+     6,
      6
     ],
     "left_community_right": 1,

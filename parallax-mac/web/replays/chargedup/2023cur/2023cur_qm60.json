@@ -603,16 +603,12 @@
    "period": "auto",
    "state": "tilted",
    "sure": 0.92,
-   "docked": [
-    "3489"
-   ],
+   "docked": [],
    "engaged": false,
-   "points": 8,
+   "points": 0,
    "hidden": [],
    "level_assumed": false,
-   "looks": {
-    "3489": 1.0
-   }
+   "looks": {}
   },
   {
    "alliance": "red",
@@ -635,16 +631,12 @@
    "period": "auto",
    "state": "tilted",
    "sure": 1.0,
-   "docked": [
-    "6995"
-   ],
+   "docked": [],
    "engaged": false,
-   "points": 8,
+   "points": 0,
    "hidden": [],
    "level_assumed": false,
-   "looks": {
-    "6995": 1.0
-   }
+   "looks": {}
   },
   {
    "alliance": "blue",
@@ -652,14 +644,16 @@
    "state": "level",
    "sure": 1.0,
    "docked": [
-    "2945"
+    "2945",
+    "6413"
    ],
    "engaged": true,
-   "points": 10,
+   "points": 20,
    "hidden": [],
    "level_assumed": false,
    "looks": {
-    "2945": 1.0
+    "2945": 1.0,
+    "6413": 1.0
    }
   }
  ],
@@ -903,7 +897,7 @@
    "points": 11,
    "cycle_s": 22.8,
    "left_community": null,
-   "auto_balance": "docked",
+   "auto_balance": "no",
    "endgame_balance": "no",
    "unsure": 1
   },
@@ -954,7 +948,7 @@
    "points": 30,
    "cycle_s": 22.4,
    "left_community": true,
-   "auto_balance": "docked",
+   "auto_balance": "no",
    "endgame_balance": "no",
    "unsure": 0
   },
@@ -972,7 +966,7 @@
    "cycle_s": 22.0,
    "left_community": null,
    "auto_balance": "no",
-   "endgame_balance": "no",
+   "endgame_balance": "engaged",
    "unsure": 0
   }
  },
@@ -1002,15 +996,9 @@
     "cone"
    ]
   ],
-  "dock_right": 7,
+  "dock_right": 10,
   "dock_total": 12,
   "dock_wrong": [
-   [
-    "red",
-    "auto",
-    "3489",
-    "not docked"
-   ],
    [
     "red",
     "endgame",
@@ -1022,18 +1010,6 @@
     "endgame",
     "4253",
     "not docked"
-   ],
-   [
-    "blue",
-    "auto",
-    "6995",
-    "not docked"
-   ],
-   [
-    "blue",
-    "endgame",
-    "6413",
-    "docked"
    ]
   ],
   "level_right": 2,

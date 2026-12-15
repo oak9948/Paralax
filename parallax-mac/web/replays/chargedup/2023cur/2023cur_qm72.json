@@ -306,6 +306,24 @@
   },
   {
    "alliance": "red",
+   "team": "2451",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "high",
+   "column": 7,
+   "period": "teleop",
+   "points": 5,
+   "video_s": 56.66,
+   "view": "corner_left",
+   "match_s": 50.6,
+   "evidence": {
+    "2451": 0.75,
+    "9016": 0.0,
+    "3132": 0.0
+   }
+  },
+  {
+   "alliance": "red",
    "team": "3132",
    "sure": 1.0,
    "piece": "cube",
@@ -703,16 +721,12 @@
    "period": "auto",
    "state": "level",
    "sure": 1.0,
-   "docked": [
-    "2451"
-   ],
-   "engaged": true,
-   "points": 12,
+   "docked": [],
+   "engaged": false,
+   "points": 0,
    "hidden": [],
    "level_assumed": false,
-   "looks": {
-    "2451": 1.0
-   }
+   "looks": {}
   },
   {
    "alliance": "red",
@@ -774,7 +788,7 @@
   "6998": null
  },
  "links": {
-  "red": 4,
+  "red": 5,
   "blue": 6
  },
  "score_box": {
@@ -1047,18 +1061,18 @@
  "teams": {
   "2451": {
    "alliance": "red",
-   "pieces": 6,
+   "pieces": 7,
    "auto": 1,
-   "teleop": 5,
-   "cones": 5,
+   "teleop": 6,
+   "cones": 6,
    "cubes": 1,
-   "high": 4,
+   "high": 5,
    "mid": 0,
    "low": 2,
-   "points": 25,
-   "cycle_s": 27.6,
+   "points": 30,
+   "cycle_s": 18.1,
    "left_community": null,
-   "auto_balance": "engaged",
+   "auto_balance": "no",
    "endgame_balance": "no",
    "unsure": 0
   },
@@ -1149,7 +1163,7 @@
   }
  },
  "official": {
-  "node_right": 48,
+  "node_right": 49,
   "node_total": 54,
   "node_wrong": [
    [
@@ -1174,13 +1188,6 @@
     "cone"
    ],
    [
-    "red",
-    "high",
-    7,
-    "cone",
-    null
-   ],
-   [
     "blue",
     "low",
     3,
@@ -1195,15 +1202,9 @@
     "cube"
    ]
   ],
-  "dock_right": 9,
+  "dock_right": 10,
   "dock_total": 12,
   "dock_wrong": [
-   [
-    "red",
-    "auto",
-    "2451",
-    "not docked"
-   ],
    [
     "red",
     "endgame",
@@ -1226,11 +1227,11 @@
      3
     ],
     "match_pieces": [
-     16,
+     17,
      14
     ],
     "links": [
-     4,
+     5,
      4
     ],
     "left_community_right": 0,
