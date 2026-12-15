@@ -739,14 +739,11 @@
    "state": "tilted",
    "sure": 1.0,
    "docked": [
-    "4003",
-    "4010"
+    "4003"
    ],
    "engaged": false,
-   "points": 12,
-   "hidden": [
-    "4010"
-   ],
+   "points": 6,
+   "hidden": [],
    "looks": {
     "4003": 1.0
    }
@@ -1060,7 +1057,7 @@
    "cycle_s": null,
    "left_community": false,
    "auto_balance": "no",
-   "endgame_balance": "docked",
+   "endgame_balance": "no",
    "unsure": 0
   },
   "333": {
@@ -1148,15 +1145,9 @@
     "cube"
    ]
   ],
-  "dock_right": 10,
+  "dock_right": 11,
   "dock_total": 12,
   "dock_wrong": [
-   [
-    "red",
-    "endgame",
-    "4010",
-    "not docked"
-   ],
    [
     "blue",
     "endgame",

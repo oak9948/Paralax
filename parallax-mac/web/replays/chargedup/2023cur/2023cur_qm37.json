@@ -847,16 +847,11 @@
    "state": "tilted",
    "sure": 1.0,
    "docked": [
-    "8177",
-    "2451",
-    "1756"
+    "8177"
    ],
    "engaged": false,
-   "points": 18,
-   "hidden": [
-    "2451",
-    "1756"
-   ],
+   "points": 6,
+   "hidden": [],
    "looks": {
     "8177": 0.9
    }
@@ -1203,7 +1198,7 @@
    "cycle_s": 14.4,
    "left_community": false,
    "auto_balance": "docked",
-   "endgame_balance": "docked",
+   "endgame_balance": "no",
    "unsure": 1
   },
   "1756": {
@@ -1220,7 +1215,7 @@
    "cycle_s": 11.1,
    "left_community": false,
    "auto_balance": "no",
-   "endgame_balance": "docked",
+   "endgame_balance": "no",
    "unsure": 0
   }
  },
@@ -1249,8 +1244,8 @@
    [
     "blue",
     "endgame",
-    "1756",
-    "not docked"
+    "2451",
+    "docked"
    ]
   ],
   "level_right": 4,
