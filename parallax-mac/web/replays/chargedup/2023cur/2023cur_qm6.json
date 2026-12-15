@@ -29,9 +29,9 @@
    "column": 2,
    "period": "auto",
    "points": 3,
-   "video_s": 4.6,
+   "video_s": 6.3,
    "view": "corner_right",
-   "match_s": -1.9,
+   "match_s": -0.2,
    "evidence": {}
   },
   {
@@ -908,7 +908,16 @@
  },
  "corner_pictures": 2465,
  "tracker_used": false,
- "seconds": 173.7,
+ "deduced_robots": 0,
+ "seconds": 148.2,
+ "stages": {
+  "score box": 14.1,
+  "cameras": 33.3,
+  "grids": 6.0,
+  "charge stations": 6.0,
+  "robots": 81.1,
+  "close-ups": 7.8
+ },
  "teams": {
   "8711": {
    "alliance": "red",
