@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallax · Live</title>
+<link rel="icon" href="/static/brand/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css?v=20261203a">
+<style>
+  main { max-width: 1100px; margin: 0 auto; padding: 1.2rem; display: grid; gap: 1rem; }
+  h1 { font-size: 1.4rem; margin: 0; }
+  .note { color: var(--text-secondary); font-size: .9rem; margin: 0; }
+  code { background: var(--bg-tertiary); padding: .1rem .35rem; border-radius: 4px; font-size: .85rem; }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; min-width: 0; }
+  .panel h2 { font-size: 1.1rem; margin: 0 0 .6rem; display: flex; gap: .6rem; align-items: baseline; flex-wrap: wrap; }
+  .now { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: baseline; margin-bottom: .8rem; }
+  .big { font-size: 1.6rem; font-weight: 600; }
+  .pill { font-size: .8rem; padding: .15rem .55rem; border-radius: 999px; border: 1px solid var(--border); color: var(--text-secondary); }
+  .pill.on { color: var(--foreground); border-color: var(--foreground); }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text-secondary); font-weight: 500; }
+  td.num { font-variant-numeric: tabular-nums; }
+  button { background: var(--bg-tertiary); color: var(--foreground); border: 1px solid var(--input); border-radius: 6px;
+           padding: .35rem .7rem; min-height: 36px; cursor: pointer; font-size: .9rem; }
+  video { width: 100%; max-height: 60vh; background: #000; border-radius: 8px; margin-top: .6rem; }
+  .cols { display: grid; grid-template-columns: 3fr 2fr; gap: 1rem; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  .empty { color: var(--text-secondary); }
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Live: match starts and clips</h1>
+    <p class="note">Start watching a stream from the command line, then leave this page open:
+      <code>.venv/bin/python scripts/chargedup.py live 2023cur &lt;YouTube/Twitch page, .m3u8 or file&gt; --score</code>.
+      It updates every few seconds.</p>
+  </div>
+  <div id="player" class="panel" hidden><h2 id="playing"></h2><video controls></video></div>
+  <div id="events"><p class="empty">Nothing watched yet.</p></div>
+</main>
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const clock = t => t == null ? "?" : (t >= 3600 ? Math.floor(t / 3600) + ":" : "") +
+  String(Math.floor(t % 3600 / 60)).padStart(t >= 3600 ? 2 : 1, "0") + ":" + String(Math.floor(t % 60)).padStart(2, "0");
+
+function phase(st) {
+  const m = st.match;
+  if (!m) return st.running ? "Waiting for a match" : "Stopped";
+  const t = st.stream_s;
+  if (t < m.start + 15) return "Auto";
+  if (m.teleop == null || t < m.teleop) return "Between auto and teleop";
+  if (t < m.end) return "Teleop, " + clock(m.end - t) + " left";
+  return "Match over, cutting the clip";
+}
+
+function render(all) {
+  const box = $("#events");
+  if (!all.length) { box.innerHTML = '<p class="empty">Nothing watched yet.</p>'; return; }
+  box.innerHTML = all.map(st => {
+    const m = st.match;
+    const scored = Object.fromEntries((st.scored || []).map(s => [s.match, s]));
+    const clips = (st.clips || []).slice().reverse().map(c => {
+      const name = (c.clip || "").split("/").pop();
+      const s = scored[c.match];
+      const state = s ? (s.ok ? "scored" : "scoring failed") : ((st.waiting_to_score || []).includes(c.match) ? "waiting to score" : "");
+      return `<tr><td>${esc(c.label || c.match || "?")}</td><td class="num">${esc(c.made.slice(11, 16))}</td>
+        <td class="num">${clock(c.start_in_clip)} to ${clock(c.end_in_clip)}</td><td>${esc(state)}</td>
+        <td><button data-folder="${esc(st.folder)}" data-clip="${esc(name)}" data-label="${esc(c.label || c.match || name)}">Play</button></td></tr>`;
+    }).join("");
+    const events = (st.events || []).slice(-12).reverse().map(e => {
+      const what = {start: "started", teleop: "teleop", end: "ended", cancel: "not a match"}[e.event] || e.event;
+      return `<tr><td class="num">${esc((e.wall || "").slice(11, 19))}</td><td>${esc(e.label || e.match || "?")}</td><td>${esc(what)}</td></tr>`;
+    }).join("");
+    return `<section class="panel">
+      <h2>${esc(st.event)} <span class="pill ${st.running ? "on" : ""}">${st.running ? "watching" : "stopped"}</span>
+        <span class="note">${esc(st.source)} · stream ${clock(st.stream_s)} · updated ${esc((st.updated || "").slice(11, 19))}</span></h2>
+      <div class="now"><div class="big">${esc(phase(st))}</div>
+        <div>${m ? esc(m.label || "a match") + (m.late ? " (joined during teleop)" : "") : ""}</div>
+        <div class="note">${st.score_box_found ? "score box found" : "looking for the score box"}</div></div>
+      <div class="cols">
+        <div><table><thead><tr><th>Clip</th><th>Made</th><th>Match in clip</th><th></th><th></th></tr></thead>
+          <tbody>${clips || '<tr><td colspan="5" class="empty">No clip yet.</td></tr>'}</tbody></table></div>
+        <div><table><thead><tr><th>Time</th><th>Match</th><th>What</th></tr></thead>
+          <tbody>${events || '<tr><td colspan="3" class="empty">No events yet.</td></tr>'}</tbody></table></div>
+      </div></section>`;
+  }).join("");
+}
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("button[data-clip]");
+  if (!b) return;
+  const player = $("#player"), video = $("#player video");
+  $("#playing").textContent = b.dataset.label;
+  video.src = `/api/live/${encodeURIComponent(b.dataset.folder)}/clips/${encodeURIComponent(b.dataset.clip)}`;
+  player.hidden = false;
+  video.play().catch(() => {});
+  player.scrollIntoView({behavior: "smooth", block: "start"});
+});
+
+async function tick() {
+  try { render(await (await fetch("/api/live")).json()); } catch (e) { /* the app restarted: next time */ }
+}
+tick();
+setInterval(tick, 3000);
+</script>
+</body>
+</html>

@@ -25,7 +25,9 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
 **The whole event** (128 of 130 quals; qm99's video was taken down and qm77's link is a team's own camera): grid spots
-6,570 / 6,912 (95.1%), each robot docked or not 1,381 / 1,536 (89.9%). Of the 342 grid spots that differ, 308 are on
+6,570 / 6,912 (95.1%), each robot docked or not 1,388 / 1,536 (90.4%; 89.9% before a robot "worked out" to be hidden
+on the charge station stopped being counted when the station is tilted: there that guess was wrong 15 times and right 8,
+on the same matches). Of the 342 grid spots that differ, 308 are on
 the floor row, and one place stands out: blue floor spots 1-3 get a cube that is not there 81 times, 63 of them in the
 last 30 seconds. Blue robots park in front of those spots for the endgame, and their bumpers fall inside cube purple
 (hue 114-140). A narrower purple does not help: from 120 up it loses real cubes on every row. The next step is to

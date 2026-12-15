@@ -288,7 +288,9 @@ def assess(station: Station, period: str, t_end: float, tracks: list,
         # rest of the field is on the platform too
         up = [t for t in teams if robots.get(t, 0.0) >= 0.5]
         missing = [t for t in teams if t not in up and not (t in robots and robots[t] < 0.2)]
-        if period == "endgame" and missing:
+        # ... but not on a tilted station: there a missing robot was more often
+        # elsewhere (2023cur, 128 quals: 8 right, 15 wrong; level or unclear: 133 / 26)
+        if period == "endgame" and missing and state != "tilted":
             away = elsewhere(close, al, t_end, t_end + 5.0)
             room = len(teams) - len(up) - away       # robots of theirs not accounted for
             if len(up) + away > 0 and room >= len(missing):

@@ -14285,6 +14285,46 @@ async def get_chargedup(event_key: str):
     return await asyncio.to_thread(chargedup_summary.event, event_key, REPLAYS_DIR)
 
 
+LIVE_DIR = Path(__file__).resolve().parent.parent / "data" / "live"
+
+
+@app.get("/live")
+async def serve_live():
+    """Live streams: match starts and clips (scripts/chargedup.py live)."""
+    return FileResponse(STATIC_DIR / "live.html")
+
+
+@app.get("/api/live")
+async def get_live():
+    """Every event watched by web/chargedup/live.py: its status.json and the last
+    events of events.jsonl."""
+    def read():
+        out = []
+        for d in sorted(LIVE_DIR.glob("*/status.json")):
+            try:
+                st = json.loads(d.read_text())
+            except (OSError, ValueError):
+                continue
+            ev = d.parent / "events.jsonl"
+            lines = ev.read_text().splitlines()[-40:] if ev.exists() else []
+            st["events"] = [json.loads(x) for x in lines if x.strip()]
+            st["folder"] = d.parent.name
+            out.append(st)
+        return out
+    return await asyncio.to_thread(read)
+
+
+@app.get("/api/live/{folder}/clips/{name}")
+async def get_live_clip(folder: str, name: str):
+    """One clip, to play in the page."""
+    if not re.fullmatch(r"[A-Za-z0-9_-]+", folder) or not re.fullmatch(r"[A-Za-z0-9_-]+\.mp4", name):
+        raise HTTPException(status_code=400, detail="invalid name")
+    path = LIVE_DIR / folder / "clips" / name
+    if not path.is_file():
+        raise HTTPException(status_code=404, detail="no such clip")
+    return FileResponse(path, media_type="video/mp4")
+
+
 @app.get("/scouting")
 async def scouting_page():
     return FileResponse(STATIC_DIR / "scouting.html")
