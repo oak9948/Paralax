@@ -29,12 +29,12 @@
    "column": 6,
    "period": "auto",
    "points": 3,
-   "video_s": 5.11,
+   "video_s": 4.91,
    "view": "corner_left",
-   "match_s": 0.1,
+   "match_s": -0.1,
    "evidence": {
     "9019": 0.0,
-    "2451": 2.18,
+    "2451": 1.65,
     "399": 0.0
    }
   },
@@ -205,12 +205,12 @@
    "column": 9,
    "period": "teleop",
    "points": 2,
-   "video_s": 41.34,
+   "video_s": 40.34,
    "view": "corner_left",
-   "match_s": 36.3,
+   "match_s": 35.3,
    "evidence": {
     "9019": 0.0,
-    "2451": 0.88,
+    "2451": 1.55,
     "399": 0.0
    }
   },

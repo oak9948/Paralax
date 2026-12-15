@@ -23,18 +23,18 @@
   {
    "alliance": "red",
    "team": "4010",
-   "sure": 0.94,
+   "sure": 0.93,
    "piece": "cone",
    "row": "low",
    "column": 8,
    "period": "auto",
    "points": 3,
-   "video_s": 5.7,
+   "video_s": 5.5,
    "view": "corner_left",
-   "match_s": 0.2,
+   "match_s": 0.0,
    "evidence": {
-    "8739": 0.09,
-    "4010": 1.38,
+    "8739": 0.08,
+    "4010": 1.03,
     "649": 0.0
    }
   },

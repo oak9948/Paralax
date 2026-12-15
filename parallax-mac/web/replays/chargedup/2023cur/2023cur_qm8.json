@@ -223,12 +223,12 @@
    "column": 8,
    "period": "teleop",
    "points": 2,
-   "video_s": 75.8,
+   "video_s": 75.7,
    "view": "corner_left",
-   "match_s": 70.8,
+   "match_s": 70.7,
    "evidence": {
     "5907": 0.0,
-    "449": 2.85,
+    "449": 2.28,
     "6586": 0.0
    }
   },
@@ -635,7 +635,7 @@
    "mid": 0,
    "low": 2,
    "points": 30,
-   "cycle_s": 23.0,
+   "cycle_s": 23.1,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",

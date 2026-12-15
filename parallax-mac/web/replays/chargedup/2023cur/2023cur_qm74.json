@@ -307,6 +307,24 @@
   {
    "alliance": "blue",
    "team": "1756",
+   "sure": 0.86,
+   "piece": "cone",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 69.17,
+   "view": "corner_right",
+   "match_s": 63.7,
+   "evidence": {
+    "840": 0.0,
+    "1756": 3.02,
+    "8393": 0.49
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "1756",
    "sure": 1.0,
    "piece": "cone",
    "row": "high",
@@ -319,24 +337,6 @@
    "evidence": {
     "840": 0.0,
     "1756": 9.07,
-    "8393": 0.0
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "1756",
-   "sure": 1.0,
-   "piece": "cone",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 73.37,
-   "view": "corner_right",
-   "match_s": 67.9,
-   "evidence": {
-    "840": 0.0,
-    "1756": 4.04,
     "8393": 0.0
    }
   },
@@ -457,13 +457,13 @@
    "column": 2,
    "period": "teleop",
    "points": 2,
-   "video_s": 97.6,
+   "video_s": 96.8,
    "view": "corner_left",
-   "match_s": 92.1,
+   "match_s": 91.3,
    "evidence": {
     "6995": 0.0,
     "6348": 0.0,
-    "7021": 10.41
+    "7021": 9.69
    }
   },
   {
@@ -583,12 +583,12 @@
    "column": 6,
    "period": "teleop",
    "points": 2,
-   "video_s": 145.85,
+   "video_s": 145.65,
    "view": "corner_right",
-   "match_s": 140.3,
+   "match_s": 140.1,
    "evidence": {
     "840": 0.0,
-    "1756": 4.77,
+    "1756": 5.08,
     "8393": 0.0
    }
   }
@@ -1036,7 +1036,7 @@
    "mid": 6,
    "low": 2,
    "points": 44,
-   "cycle_s": 10.7,
+   "cycle_s": 11.4,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",

@@ -29,12 +29,12 @@
    "column": 9,
    "period": "auto",
    "points": 3,
-   "video_s": 8.11,
+   "video_s": 7.11,
    "view": "corner_left",
-   "match_s": 1.1,
+   "match_s": 0.1,
    "evidence": {
     "4270": 0.0,
-    "2451": 1.98,
+    "2451": 1.69,
     "2637": 0.0
    }
   },
@@ -127,20 +127,6 @@
     "1100": 0.0,
     "6358": 8.38
    }
-  },
-  {
-   "alliance": "red",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 1,
-   "period": "auto",
-   "points": 3,
-   "video_s": 17.52,
-   "view": "corner_left",
-   "match_s": 10.5,
-   "evidence": {}
   },
   {
    "alliance": "red",
@@ -271,19 +257,19 @@
   {
    "alliance": "red",
    "team": "2451",
-   "sure": 0.96,
+   "sure": 0.97,
    "piece": "cone",
    "row": "low",
    "column": 4,
    "period": "teleop",
    "points": 2,
-   "video_s": 60.56,
+   "video_s": 60.36,
    "view": "corner_left",
-   "match_s": 53.5,
+   "match_s": 53.3,
    "evidence": {
-    "4270": 0.13,
-    "2451": 3.74,
-    "2637": 0.05
+    "4270": 0.14,
+    "2451": 4.04,
+    "2637": 0.0
    }
   },
   {
@@ -493,13 +479,13 @@
    "column": 8,
    "period": "teleop",
    "points": 2,
-   "video_s": 128.53,
+   "video_s": 128.43,
    "view": "corner_right",
-   "match_s": 121.5,
+   "match_s": 121.4,
    "evidence": {
     "9015": 0.0,
     "1100": 0.0,
-    "6358": 3.64
+    "6358": 3.51
    }
   },
   {
@@ -635,7 +621,7 @@
   "6358": null
  },
  "links": {
-  "red": 4,
+  "red": 3,
   "blue": 3
  },
  "score_box": {
@@ -894,7 +880,7 @@
    "mid": 0,
    "low": 5,
    "points": 26,
-   "cycle_s": 19.1,
+   "cycle_s": 19.0,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -970,9 +956,16 @@
   }
  },
  "official": {
-  "node_right": 53,
+  "node_right": 52,
   "node_total": 54,
   "node_wrong": [
+   [
+    "red",
+    "low",
+    1,
+    "cube",
+    null
+   ],
    [
     "red",
     "mid",
@@ -989,15 +982,15 @@
   "alliances": {
    "red": {
     "auto_pieces": [
-     4,
+     3,
      2
     ],
     "match_pieces": [
-     16,
+     15,
      15
     ],
     "links": [
-     4,
+     3,
      4
     ],
     "left_community_right": 1,

@@ -39,6 +39,24 @@
    }
   },
   {
+   "alliance": "blue",
+   "team": "2451",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 4,
+   "period": "auto",
+   "points": 3,
+   "video_s": 8.1,
+   "view": "corner_right",
+   "match_s": 0.6,
+   "evidence": {
+    "8177": 0.0,
+    "2451": 5.53,
+    "1756": 0.0
+   }
+  },
+  {
    "alliance": "red",
    "team": "4392",
    "sure": 1.0,
@@ -89,24 +107,6 @@
    "evidence": {
     "8177": 9.64,
     "2451": 0.0,
-    "1756": 0.0
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "2451",
-   "sure": 1.0,
-   "piece": "cone",
-   "row": "low",
-   "column": 4,
-   "period": "auto",
-   "points": 3,
-   "video_s": 10.9,
-   "view": "corner_right",
-   "match_s": 3.4,
-   "evidence": {
-    "8177": 0.0,
-    "2451": 5.89,
     "1756": 0.0
    }
   },

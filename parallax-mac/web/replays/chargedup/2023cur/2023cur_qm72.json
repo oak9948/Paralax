@@ -47,11 +47,11 @@
    "column": 1,
    "period": "auto",
    "points": 3,
-   "video_s": 6.31,
+   "video_s": 6.21,
    "view": "corner_left",
-   "match_s": 0.3,
+   "match_s": 0.2,
    "evidence": {
-    "2451": 2.06,
+    "2451": 1.87,
     "9016": 0.0,
     "3132": 0.0
    }
@@ -559,19 +559,19 @@
   {
    "alliance": "blue",
    "team": "3310",
-   "sure": 0.93,
+   "sure": 0.96,
    "piece": "cone",
    "row": "low",
    "column": 6,
    "period": "teleop",
    "points": 2,
-   "video_s": 111.41,
+   "video_s": 110.21,
    "view": "corner_right",
-   "match_s": 105.4,
+   "match_s": 104.2,
    "evidence": {
-    "3990": 0.16,
-    "3310": 5.12,
-    "6998": 0.23
+    "3990": 0.14,
+    "3310": 9.22,
+    "6998": 0.2
    }
   },
   {
@@ -709,9 +709,9 @@
    "column": 7,
    "period": "teleop",
    "points": 2,
-   "video_s": 150.05,
+   "video_s": 149.85,
    "view": "corner_left",
-   "match_s": 144.0,
+   "match_s": 143.8,
    "evidence": {}
   }
  ],

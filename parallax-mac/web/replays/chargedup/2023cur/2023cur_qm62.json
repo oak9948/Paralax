@@ -112,6 +112,24 @@
   },
   {
    "alliance": "blue",
+   "team": "4788",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 9,
+   "period": "auto",
+   "points": 3,
+   "video_s": 15.9,
+   "view": "corner_right",
+   "match_s": 7.9,
+   "evidence": {
+    "4788": 12.43,
+    "8393": 0.0,
+    "4738": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
    "team": null,
    "sure": 0.0,
    "piece": "cube",
@@ -141,20 +159,6 @@
     "8393": 0.0,
     "4738": 0.04
    }
-  },
-  {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cone",
-   "row": "low",
-   "column": 9,
-   "period": "auto",
-   "points": 3,
-   "video_s": 26.5,
-   "view": "corner_right",
-   "match_s": 18.5,
-   "evidence": {}
   },
   {
    "alliance": "blue",
@@ -280,6 +284,24 @@
   },
   {
    "alliance": "red",
+   "team": "9016",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 63.9,
+   "view": "corner_left",
+   "match_s": 55.9,
+   "evidence": {
+    "1100": 0.0,
+    "9219": 0.0,
+    "9016": 7.99
+   }
+  },
+  {
+   "alliance": "red",
    "team": "1100",
    "sure": 0.97,
    "piece": "cone",
@@ -348,24 +370,6 @@
     "4788": 0.0,
     "8393": 0.81,
     "4738": 0.59
-   }
-  },
-  {
-   "alliance": "red",
-   "team": "9219",
-   "sure": 1.0,
-   "piece": "cone",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 81.1,
-   "view": "corner_left",
-   "match_s": 73.1,
-   "evidence": {
-    "1100": 0.0,
-    "9219": 7.26,
-    "9016": 0.0
    }
   },
   {
@@ -496,6 +500,24 @@
   },
   {
    "alliance": "blue",
+   "team": "4738",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 111.3,
+   "view": "corner_right",
+   "match_s": 103.3,
+   "evidence": {
+    "4788": 0.0,
+    "8393": 0.0,
+    "4738": 1.34
+   }
+  },
+  {
+   "alliance": "blue",
    "team": "4788",
    "sure": 1.0,
    "piece": "cone",
@@ -622,7 +644,7 @@
  },
  "links": {
   "red": 1,
-  "blue": 5
+  "blue": 6
  },
  "score_box": {
   "red": [
@@ -856,16 +878,16 @@
   },
   "9219": {
    "alliance": "red",
-   "pieces": 3,
+   "pieces": 2,
    "auto": 0,
-   "teleop": 3,
-   "cones": 1,
+   "teleop": 2,
+   "cones": 0,
    "cubes": 2,
    "high": 0,
    "mid": 1,
-   "low": 2,
-   "points": 7,
-   "cycle_s": 11.4,
+   "low": 1,
+   "points": 5,
+   "cycle_s": 22.8,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -873,16 +895,16 @@
   },
   "9016": {
    "alliance": "red",
-   "pieces": 2,
+   "pieces": 3,
    "auto": 1,
-   "teleop": 1,
-   "cones": 1,
+   "teleop": 2,
+   "cones": 2,
    "cubes": 1,
    "high": 1,
    "mid": 1,
-   "low": 0,
-   "points": 9,
-   "cycle_s": null,
+   "low": 1,
+   "points": 11,
+   "cycle_s": 26.6,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -890,15 +912,15 @@
   },
   "4788": {
    "alliance": "blue",
-   "pieces": 4,
-   "auto": 0,
+   "pieces": 5,
+   "auto": 1,
    "teleop": 4,
-   "cones": 2,
+   "cones": 3,
    "cubes": 2,
    "high": 2,
    "mid": 2,
-   "low": 0,
-   "points": 16,
+   "low": 1,
+   "points": 19,
    "cycle_s": 31.6,
    "left_community": null,
    "auto_balance": "no",
@@ -924,16 +946,16 @@
   },
   "4738": {
    "alliance": "blue",
-   "pieces": 5,
+   "pieces": 6,
    "auto": 1,
-   "teleop": 4,
-   "cones": 5,
+   "teleop": 5,
+   "cones": 6,
    "cubes": 0,
    "high": 2,
    "mid": 2,
-   "low": 1,
-   "points": 19,
-   "cycle_s": 35.6,
+   "low": 2,
+   "points": 21,
+   "cycle_s": 23.7,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -941,17 +963,9 @@
   }
  },
  "official": {
-  "node_right": 53,
+  "node_right": 54,
   "node_total": 54,
-  "node_wrong": [
-   [
-    "blue",
-    "low",
-    3,
-    "cone",
-    null
-   ]
-  ],
+  "node_wrong": [],
   "dock_right": 12,
   "dock_total": 12,
   "dock_wrong": [],
@@ -980,11 +994,11 @@
      5
     ],
     "match_pieces": [
-     19,
+     20,
      20
     ],
     "links": [
-     5,
+     6,
      6
     ],
     "left_community_right": 0,

@@ -137,12 +137,12 @@
    "column": 9,
    "period": "auto",
    "points": 3,
-   "video_s": 15.52,
+   "video_s": 15.12,
    "view": "corner_left",
-   "match_s": 9.0,
+   "match_s": 8.6,
    "evidence": {
     "2945": 0.0,
-    "9153": 2.07,
+    "9153": 2.69,
     "148": 0.0
    }
   },

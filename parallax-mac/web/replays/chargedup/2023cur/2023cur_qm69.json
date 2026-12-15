@@ -143,6 +143,24 @@
    }
   },
   {
+   "alliance": "blue",
+   "team": "8177",
+   "sure": 0.91,
+   "piece": "cone",
+   "row": "low",
+   "column": 4,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 33.53,
+   "view": "corner_right",
+   "match_s": 27.5,
+   "evidence": {
+    "4131": 0.09,
+    "8177": 0.97,
+    "3489": 0.0
+   }
+  },
+  {
    "alliance": "red",
    "team": "3526",
    "sure": 1.0,
@@ -158,24 +176,6 @@
     "2637": 0.0,
     "3526": 10.31,
     "7565": 0.0
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "8177",
-   "sure": 0.92,
-   "piece": "cone",
-   "row": "low",
-   "column": 4,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 34.13,
-   "view": "corner_right",
-   "match_s": 28.1,
-   "evidence": {
-    "4131": 0.07,
-    "8177": 0.76,
-    "3489": 0.0
    }
   },
   {
@@ -205,11 +205,11 @@
    "column": 9,
    "period": "teleop",
    "points": 2,
-   "video_s": 42.64,
+   "video_s": 42.54,
    "view": "corner_left",
-   "match_s": 36.6,
+   "match_s": 36.5,
    "evidence": {
-    "2637": 1.09,
+    "2637": 1.17,
     "3526": 0.0,
     "7565": 0.0
    }
@@ -393,20 +393,6 @@
     "8177": 0.0,
     "3489": 0.0
    }
-  },
-  {
-   "alliance": "red",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 6,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 87.79,
-   "view": "corner_left",
-   "match_s": 81.8,
-   "evidence": {}
   },
   {
    "alliance": "blue",
@@ -1005,7 +991,7 @@
    "mid": 2,
    "low": 3,
    "points": 33,
-   "cycle_s": 18.5,
+   "cycle_s": 18.6,
    "left_community": null,
    "auto_balance": "engaged",
    "endgame_balance": "no",
@@ -1073,7 +1059,7 @@
    "mid": 1,
    "low": 2,
    "points": 24,
-   "cycle_s": 14.6,
+   "cycle_s": 15.2,
    "left_community": true,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -1098,16 +1084,9 @@
   }
  },
  "official": {
-  "node_right": 52,
+  "node_right": 53,
   "node_total": 54,
   "node_wrong": [
-   [
-    "red",
-    "low",
-    6,
-    null,
-    "cube"
-   ],
    [
     "red",
     "mid",
@@ -1147,7 +1126,7 @@
      2
     ],
     "match_pieces": [
-     17,
+     16,
      17
     ],
     "links": [

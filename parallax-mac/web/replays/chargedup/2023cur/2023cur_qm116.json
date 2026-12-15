@@ -39,6 +39,24 @@
    }
   },
   {
+   "alliance": "blue",
+   "team": "8739",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 5,
+   "period": "auto",
+   "points": 3,
+   "video_s": 6.91,
+   "view": "corner_right",
+   "match_s": 1.4,
+   "evidence": {
+    "840": 0.0,
+    "8739": 9.44,
+    "449": 0.0
+   }
+  },
+  {
    "alliance": "red",
    "team": "4392",
    "sure": 1.0,
@@ -54,24 +72,6 @@
     "3008": 0.0,
     "4392": 8.88,
     "7534": 0.0
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "8739",
-   "sure": 1.0,
-   "piece": "cone",
-   "row": "low",
-   "column": 5,
-   "period": "auto",
-   "points": 3,
-   "video_s": 7.31,
-   "view": "corner_right",
-   "match_s": 1.8,
-   "evidence": {
-    "840": 0.0,
-    "8739": 8.33,
-    "449": 0.0
    }
   },
   {
@@ -112,6 +112,24 @@
   },
   {
    "alliance": "blue",
+   "team": "840",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 9,
+   "period": "auto",
+   "points": 3,
+   "video_s": 12.31,
+   "view": "corner_right",
+   "match_s": 6.8,
+   "evidence": {
+    "840": 10.13,
+    "8739": 0.0,
+    "449": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
    "team": "8739",
    "sure": 1.0,
    "piece": "cube",
@@ -126,24 +144,6 @@
     "840": 0.0,
     "8739": 5.77,
     "449": 0.0
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "840",
-   "sure": 0.99,
-   "piece": "cone",
-   "row": "low",
-   "column": 9,
-   "period": "auto",
-   "points": 3,
-   "video_s": 23.92,
-   "view": "corner_right",
-   "match_s": 18.4,
-   "evidence": {
-    "840": 8.49,
-    "8739": 0.04,
-    "449": 0.04
    }
   },
   {
@@ -513,12 +513,12 @@
    "column": 3,
    "period": "teleop",
    "points": 2,
-   "video_s": 141.44,
+   "video_s": 140.44,
    "view": "corner_left",
-   "match_s": 135.9,
+   "match_s": 134.9,
    "evidence": {
     "3008": 0.0,
-    "4392": 8.89,
+    "4392": 8.09,
     "7534": 0.0
    }
   }
@@ -834,7 +834,7 @@
    "mid": 1,
    "low": 2,
    "points": 38,
-   "cycle_s": 17.3,
+   "cycle_s": 16.6,
    "left_community": null,
    "auto_balance": "engaged",
    "endgame_balance": "engaged",

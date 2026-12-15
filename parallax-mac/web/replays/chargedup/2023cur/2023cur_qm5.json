@@ -137,31 +137,31 @@
    "column": 2,
    "period": "auto",
    "points": 3,
-   "video_s": 13.7,
+   "video_s": 13.5,
    "view": "corner_left",
-   "match_s": 7.7,
+   "match_s": 7.5,
    "evidence": {
-    "4003": 5.95,
+    "4003": 6.32,
     "399": 0.04,
     "4010": 0.04
    }
   },
   {
    "alliance": "red",
-   "team": "4003",
-   "sure": 1.0,
-   "piece": "cone",
+   "team": "4010",
+   "sure": 0.81,
+   "piece": "cube",
    "row": "low",
    "column": 3,
    "period": "teleop",
    "points": 2,
-   "video_s": 24.9,
+   "video_s": 29.9,
    "view": "corner_left",
-   "match_s": 18.9,
+   "match_s": 23.9,
    "evidence": {
-    "4003": 8.72,
+    "4003": 0.17,
     "399": 0.0,
-    "4010": 0.0
+    "4010": 0.71
    }
   },
   {
@@ -421,6 +421,24 @@
    "team": "1756",
    "sure": 1.0,
    "piece": "cone",
+   "row": "low",
+   "column": 2,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 90.6,
+   "view": "corner_right",
+   "match_s": 84.6,
+   "evidence": {
+    "333": 0.0,
+    "1756": 0.24,
+    "2370": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "1756",
+   "sure": 1.0,
+   "piece": "cone",
    "row": "mid",
    "column": 4,
    "period": "teleop",
@@ -469,20 +487,6 @@
     "399": 7.46,
     "4010": 0.0
    }
-  },
-  {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 102.7,
-   "view": "corner_right",
-   "match_s": 96.7,
-   "evidence": {}
   },
   {
    "alliance": "blue",
@@ -547,11 +551,11 @@
    "column": 7,
    "period": "teleop",
    "points": 2,
-   "video_s": 114.7,
+   "video_s": 114.1,
    "view": "corner_left",
-   "match_s": 108.7,
+   "match_s": 108.1,
    "evidence": {
-    "4003": 1.03,
+    "4003": 1.38,
     "399": 0.0,
     "4010": 0.0
    }
@@ -649,19 +653,19 @@
   {
    "alliance": "blue",
    "team": "333",
-   "sure": 0.6,
+   "sure": 0.56,
    "piece": "cone",
    "row": "low",
    "column": 4,
    "period": "teleop",
    "points": 2,
-   "video_s": 130.4,
+   "video_s": 130.3,
    "view": "corner_right",
-   "match_s": 124.4,
+   "match_s": 124.3,
    "evidence": {
-    "333": 0.2,
+    "333": 0.16,
     "1756": 0.11,
-    "2370": 0.03
+    "2370": 0.01
    }
   },
   {
@@ -673,11 +677,11 @@
    "column": 6,
    "period": "teleop",
    "points": 2,
-   "video_s": 138.5,
+   "video_s": 138.3,
    "view": "corner_left",
-   "match_s": 132.5,
+   "match_s": 132.3,
    "evidence": {
-    "4003": 6.15,
+    "4003": 6.76,
     "399": 0.0,
     "4010": 0.0
    }
@@ -1058,16 +1062,16 @@
  "teams": {
   "4003": {
    "alliance": "red",
-   "pieces": 10,
+   "pieces": 9,
    "auto": 2,
-   "teleop": 8,
-   "cones": 9,
+   "teleop": 7,
+   "cones": 8,
    "cubes": 1,
    "high": 4,
    "mid": 0,
-   "low": 6,
-   "points": 34,
-   "cycle_s": 19.6,
+   "low": 5,
+   "points": 32,
+   "cycle_s": 19.4,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "docked",
@@ -1092,16 +1096,16 @@
   },
   "4010": {
    "alliance": "red",
-   "pieces": 2,
+   "pieces": 3,
    "auto": 1,
-   "teleop": 1,
+   "teleop": 2,
    "cones": 0,
-   "cubes": 2,
+   "cubes": 3,
    "high": 1,
    "mid": 0,
-   "low": 1,
-   "points": 8,
-   "cycle_s": null,
+   "low": 2,
+   "points": 10,
+   "cycle_s": 0.2,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -1126,16 +1130,16 @@
   },
   "1756": {
    "alliance": "blue",
-   "pieces": 12,
+   "pieces": 13,
    "auto": 1,
-   "teleop": 11,
-   "cones": 7,
+   "teleop": 12,
+   "cones": 8,
    "cubes": 5,
    "high": 3,
    "mid": 7,
-   "low": 2,
-   "points": 41,
-   "cycle_s": 11.4,
+   "low": 3,
+   "points": 43,
+   "cycle_s": 10.5,
    "left_community": true,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -1166,6 +1170,13 @@
    [
     "red",
     "low",
+    3,
+    "cone",
+    "cube"
+   ],
+   [
+    "red",
+    "low",
     7,
     null,
     "cone"
@@ -1176,13 +1187,6 @@
     8,
     null,
     "cone"
-   ],
-   [
-    "blue",
-    "low",
-    2,
-    "cone",
-    "cube"
    ]
   ],
   "dock_right": 11,

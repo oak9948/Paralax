@@ -665,13 +665,13 @@
    "column": 1,
    "period": "teleop",
    "points": 2,
-   "video_s": 96.6,
+   "video_s": 96.4,
    "view": "corner_left",
-   "match_s": 91.1,
+   "match_s": 90.9,
    "evidence": {
     "4270": 0.0,
     "3749": 0.0,
-    "4738": 4.68
+    "4738": 4.98
    }
   },
   {
@@ -773,13 +773,13 @@
    "column": 9,
    "period": "teleop",
    "points": 2,
-   "video_s": 113.61,
+   "video_s": 113.41,
    "view": "corner_right",
-   "match_s": 108.1,
+   "match_s": 107.9,
    "evidence": {
     "4010": 0.0,
     "4131": 0.0,
-    "5940": 6.6
+    "5940": 7.35
    }
   },
   {

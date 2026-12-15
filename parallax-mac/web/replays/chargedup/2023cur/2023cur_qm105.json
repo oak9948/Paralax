@@ -385,13 +385,13 @@
    "column": 9,
    "period": "teleop",
    "points": 2,
-   "video_s": 115.42,
+   "video_s": 115.22,
    "view": "corner_right",
-   "match_s": 107.9,
+   "match_s": 107.7,
    "evidence": {
     "399": 0.0,
     "9168": 0.0,
-    "4738": 6.74
+    "4738": 7.49
    }
   },
   {
@@ -773,23 +773,7 @@
    4
   ]
  },
- "set_aside": [
-  {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 136.14,
-   "view": "corner_right",
-   "match_s": 128.6,
-   "evidence": {},
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  }
- ],
+ "set_aside": [],
  "teams": {
   "6998": {
    "alliance": "red",

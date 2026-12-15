@@ -25,8 +25,8 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
-**The whole event** (all 130 quals): grid spots 6,757 / 7,020 (96.3%; floor spots alone 2,107 / 2,340, 90.0%), each
-robot docked or not 1,441 / 1,560 (92.4%), charge station level or not 456 / 469 (97.2%), links 175 / 260 (67.3%).
+**The whole event** (all 130 quals): grid spots 6,776 / 7,020 (96.5%; floor spots alone 2,126 / 2,340, 90.9%), each
+robot docked or not 1,441 / 1,560 (92.4%), charge station level or not 456 / 469 (97.2%), links 181 / 260 (69.6%).
 
 These rules came from looking at where it went wrong:
 
@@ -47,6 +47,9 @@ These rules came from looking at where it went wrong:
 - The main camera is re-aimed now and then during an event (Curie: qual 24 and from 32 on; Galileo: between 27 and 53).
   Its calibration is now turned and zoomed to each match: docking 1,432 -> 1,441 on Curie, 42 -> 46 of 48 on Galileo.
 - A mid or high cone also counts with a quarter of its spot in yellow when it stays 10 s: 6 more right, none wrong.
+- Floor spots: a quarter of the spot in yellow is enough for a cone (it lies down or is half hidden), the spot is empty
+  only when neither piece shows, and a piece that is gone in the last clear looks does not count: +13 on the odd quals,
+  where it was chosen, +6 on the even ones; links 175 -> 181.
 - **A station that cannot be read but has robots docked counts as level** (`level_assumed` in the result): chosen on 10
   matches; over all 130, charge station level or not 449 -> 456 of 469 (odd quals +3, even quals +4).
 - **A standing floor piece must rest on the spot:** on it or up to 10 cm toward the alliance wall, at most 7 cm sideways

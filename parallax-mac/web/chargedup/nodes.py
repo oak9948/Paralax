@@ -218,6 +218,10 @@ def watch_segments(video, segments: dict, crops: dict, t0: float, t1: float, hz:
 # ------------------------------------------------------------------- fills
 FILLED = {"cone": 0.45, "cube": 0.45}    # share of the patch in the piece's colour
 EMPTY_LOOK = 0.60
+# A cone on the floor lies down or is half hidden: less yellow will do. 2023cur, all 130 quals,
+# with floor_fill(): 19 more floor spots right (odd +13, where it was chosen; even +6); 15-36%
+# and 0.4-10 s alike. Not for purple: blue bumpers look like part of a cube.
+FLOOR_YELLOW, CLEAR_S = 0.25, 2.0
 FLOOR_SURE = 0.80                        # of the later looks that must agree, floor only
 MIN_FILLED_S = {"T": 2.0, "M": 2.0, "B": 2.0}   # time a piece must be seen on the node. The
 # floor used to need 7 s (robots, shadows and loose pieces pass by), but a piece put there late is
@@ -265,6 +269,16 @@ def find_fill(tr: Trace, start: Optional[float] = None) -> Optional[Fill]:
     return f
 
 
+def _moment(st: np.ndarray) -> int:
+    """The index that splits ``st`` best into before and after a piece was placed."""
+    up, down = (st > 0).astype(float), (st < 0).astype(float)
+    cost = np.concatenate([[0.0], np.cumsum(up)]) + (down.sum() - np.concatenate([[0.0], np.cumsum(down)]))
+    k = len(st) - int(np.argmin(cost[::-1]))        # ties: the latest moment
+    while k > 0 and st[k - 1] == 1:
+        k -= 1
+    return k
+
+
 def _find_fill(tr: Trace, start: Optional[float], filled: float, least_s: float) -> Optional[Fill]:
     """The moment that disagrees with the fewest looks: filled ones before it (a robot
     carrying a piece past) and empty ones after it. ``filled``: share of the patch
@@ -275,11 +289,7 @@ def _find_fill(tr: Trace, start: Optional[float], filled: float, least_s: float)
     if not len(st):
         return None
     dt = float(np.median(np.diff(tr.t))) if len(tr.t) > 1 else 0.2
-    up, down = (st > 0).astype(float), (st < 0).astype(float)
-    cost = np.concatenate([[0.0], np.cumsum(up)]) + (down.sum() - np.concatenate([[0.0], np.cumsum(down)]))
-    k = len(st) - int(np.argmin(cost[::-1]))        # ties: the latest moment
-    while k > 0 and st[k - 1] == 1:
-        k -= 1
+    k = _moment(st)
     after = st[k:]
     seen = float((after > 0).sum() * dt)
     if seen < least_s:
@@ -294,15 +304,60 @@ def _find_fill(tr: Trace, start: Optional[float], filled: float, least_s: float)
                 round(last_empty, 2), round(t_filled, 2), round(seen, 1), round(agree, 2), tr.cam)
 
 
+def floor_fill(spot: dict, start: Optional[float] = None, next_cone_t: Optional[float] = None) -> Optional[Fill]:
+    """The piece on one floor spot, or None. ``spot``: {piece: Trace}. A cone there may lie
+    down or be half hidden, so FLOOR_YELLOW of the patch is enough, unless the next spot
+    toward the camera has one since ``next_cone_t`` (it shows in both patches). The spot is
+    empty only when the cone's and the cube's patch both look it; when the last CLEAR_S of
+    clear looks are empty, the piece is gone. Of two pieces, the one with the most colour x time."""
+    states: dict = {}
+    for piece, tr in spot.items():
+        st = _states(tr)
+        if piece == "cone":
+            part = tr.share >= FLOOR_YELLOW
+            st = np.where(part if next_cone_t is None else part & (tr.t < next_cone_t), 1, st)
+        states[piece] = st if start is None else np.where(tr.t < start, np.minimum(st, 0), st)
+    both = len(states) == 2 and len({len(st) for st in states.values()}) == 1
+    best, most = None, 0.0
+    for piece, tr in spot.items():
+        st = states[piece]
+        if len(st) < 2:
+            continue
+        empty = np.all([x < 0 for x in states.values()], axis=0) if both else st < 0
+        dt, k = float(np.median(np.diff(tr.t))), _moment(st)
+        on = k + np.nonzero(st[k:] > 0)[0]
+        seen, sure = len(on) * dt, len(on) / max(1, len(on) + int(empty[k:].sum()))
+        if seen < MIN_FILLED_S["B"] or sure < FLOOR_SURE:    # on and off: a loose piece or a robot
+            continue
+        clear, n = np.nonzero((st > 0) | empty)[0], int(round(CLEAR_S / dt))
+        if both and len(clear) >= n and empty[clear[-n:]].all():
+            continue
+        colour = float(tr.share[on].sum() * dt)
+        if colour <= most:
+            continue
+        before = np.nonzero(st[:on[0]] < 0)[0]
+        t0, t1 = float(tr.t[before[-1]]) if len(before) else float(tr.t[0]), float(tr.t[on[0]])
+        best, most = Fill(tr.alliance, tr.row, tr.col, piece, round(max(t1 - 0.3, (t0 + t1) / 2), 2), round(t0, 2),
+                          round(t1, 2), round(seen, 1), round(sure, 2), tr.cam), colour
+    return best
+
+
 def fills(traces: list, start: Optional[float] = None) -> list:
-    """One Fill at most per node, the piece type seen longer. Nothing is scored
-    before ``start`` (video seconds), the match's first."""
-    best: dict = {}
+    """One Fill at most per node. Nothing is scored before ``start`` (video seconds), the
+    match's first."""
+    best, floor, cones = {}, {}, {}
     for tr in traces:
         f = find_fill(tr, start)
         key = (tr.alliance, tr.row, tr.col)
-        if f and tr.row == "B" and f.sure < FLOOR_SURE:      # on and off: a loose piece or a robot
-            continue
+        if tr.row == "B":
+            floor.setdefault(key, {})[tr.piece] = tr
+            if f and f.sure < FLOOR_SURE:
+                continue
         if f and (key not in best or f.seen_s * f.sure > best[key].seen_s * best[key].sure):
             best[key] = f
-    return sorted(best.values(), key=lambda f: f.t)
+    for (al, row, col), spot in floor.items():   # the cameras stand past our last column
+        near = best.get((al, row, col + 1))
+        cones[al, row, col] = near.t_filled if near and near.piece == "cone" else None
+    for key, spot in floor.items():
+        best[key] = floor_fill(spot, start, cones[key])
+    return sorted((f for f in best.values() if f), key=lambda f: f.t)

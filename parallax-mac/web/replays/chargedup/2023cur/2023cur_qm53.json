@@ -101,13 +101,13 @@
    "column": 6,
    "period": "auto",
    "points": 3,
-   "video_s": 10.5,
+   "video_s": 9.3,
    "view": "corner_left",
-   "match_s": 3.0,
+   "match_s": 1.8,
    "evidence": {
     "3008": 0.0,
     "3526": 0.0,
-    "115": 4.95
+    "115": 6.63
    }
   },
   {
@@ -467,13 +467,13 @@
    "column": 2,
    "period": "teleop",
    "points": 2,
-   "video_s": 98.1,
+   "video_s": 97.9,
    "view": "corner_left",
-   "match_s": 90.6,
+   "match_s": 90.4,
    "evidence": {
     "3008": 0.01,
     "3526": 0.01,
-    "115": 5.63
+    "115": 5.91
    }
   },
   {
@@ -1113,7 +1113,7 @@
    "mid": 0,
    "low": 3,
    "points": 32,
-   "cycle_s": 16.6,
+   "cycle_s": 16.5,
    "left_community": null,
    "auto_balance": "engaged",
    "endgame_balance": "no",

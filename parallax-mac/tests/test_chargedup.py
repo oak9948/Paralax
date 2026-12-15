@@ -181,6 +181,25 @@ def test_a_floor_piece_seen_briefly_before_robots_hide_it_counts():
     assert nodes.find_fill(trace("........X#######")) is None     # under 2 s: not enough
 
 
+def floor(cone, cube, col=0):
+    a, b = trace(cone, "cone"), trace(cube, "cube")
+    for tr in (a, b):
+        tr.row, tr.col = "B", col
+    return [a, b]
+
+
+def test_a_cone_lying_on_the_floor_spot_counts_but_not_the_one_next_door():
+    lying = floor("....xxxx####", "....########")
+    assert [f.piece for f in nodes.fills(lying)] == ["cone"]
+    beside = floor("...XXXXXXXXX", "...#########", col=1)         # nearer the camera, shows in both
+    assert [f.col for f in nodes.fills(lying + beside)] == [1]
+
+
+def test_a_floor_piece_that_is_gone_at_the_end_does_not_count():
+    assert nodes.fills(floor("....XXXXXXXXXXXXXXXX...", "....################...")) == []
+    assert len(nodes.fills(floor("....XXXXXXXXXXXXXXXX...", "....###################"))) == 1   # one patch alone
+
+
 def test_a_floor_piece_that_comes_and_goes_is_not_counted():
     a = trace("....XX.XX.XX.XX", "cube")
     a.row = "B"

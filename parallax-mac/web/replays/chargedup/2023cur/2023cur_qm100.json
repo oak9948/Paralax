@@ -83,11 +83,11 @@
    "column": 9,
    "period": "auto",
    "points": 3,
-   "video_s": 8.51,
+   "video_s": 8.31,
    "view": "corner_left",
-   "match_s": 1.5,
+   "match_s": 1.3,
    "evidence": {
-    "1756": 2.57,
+    "1756": 2.94,
     "3132": 0.0,
     "6647": 0.0
    }
@@ -597,6 +597,24 @@
    }
   },
   {
+   "alliance": "blue",
+   "team": "5687",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 4,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 117.62,
+   "view": "corner_right",
+   "match_s": 110.6,
+   "evidence": {
+    "5687": 6.1,
+    "5727": 0.0,
+    "7042": 0.0
+   }
+  },
+  {
    "alliance": "red",
    "team": "6647",
    "sure": 0.96,
@@ -612,24 +630,6 @@
     "1756": 0.0,
     "3132": 0.31,
     "6647": 7.75
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "5687",
-   "sure": 1.0,
-   "piece": "cone",
-   "row": "low",
-   "column": 4,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 118.62,
-   "view": "corner_right",
-   "match_s": 111.6,
-   "evidence": {
-    "5687": 3.16,
-    "5727": 0.0,
-    "7042": 0.0
    }
   },
   {
@@ -735,6 +735,20 @@
     "3132": 0.0,
     "6647": 0.0
    }
+  },
+  {
+   "alliance": "red",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 4,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 158.46,
+   "view": "corner_left",
+   "match_s": 151.4,
+   "evidence": {}
   }
  ],
  "balance": [
@@ -818,7 +832,7 @@
   "7042": null
  },
  "links": {
-  "red": 6,
+  "red": 7,
   "blue": 5
  },
  "score_box": {
@@ -1200,7 +1214,7 @@
    "mid": 1,
    "low": 2,
    "points": 34,
-   "cycle_s": 20.4,
+   "cycle_s": 19.4,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -1242,9 +1256,16 @@
   }
  },
  "official": {
-  "node_right": 52,
+  "node_right": 51,
   "node_total": 54,
   "node_wrong": [
+   [
+    "red",
+    "low",
+    4,
+    null,
+    "cone"
+   ],
    [
     "blue",
     "low",
@@ -1272,11 +1293,11 @@
      4
     ],
     "match_pieces": [
-     23,
+     24,
      23
     ],
     "links": [
-     6,
+     7,
      6
     ],
     "left_community_right": 0,

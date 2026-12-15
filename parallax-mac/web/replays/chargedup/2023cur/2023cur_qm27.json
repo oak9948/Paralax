@@ -661,13 +661,13 @@
    "column": 7,
    "period": "teleop",
    "points": 2,
-   "video_s": 130.3,
+   "video_s": 129.9,
    "view": "corner_left",
-   "match_s": 124.8,
+   "match_s": 124.4,
    "evidence": {
     "3990": 0.0,
     "399": 0.0,
-    "6995": 6.18
+    "6995": 7.08
    }
   },
   {
@@ -1136,7 +1136,7 @@
    "mid": 3,
    "low": 2,
    "points": 41,
-   "cycle_s": 16.4,
+   "cycle_s": 16.2,
    "left_community": true,
    "auto_balance": "no",
    "endgame_balance": "engaged",

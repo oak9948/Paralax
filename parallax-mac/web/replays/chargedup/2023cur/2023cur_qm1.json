@@ -125,6 +125,24 @@
    }
   },
   {
+   "alliance": "blue",
+   "team": "3847",
+   "sure": 0.99,
+   "piece": "cone",
+   "row": "low",
+   "column": 9,
+   "period": "auto",
+   "points": 3,
+   "video_s": 21.3,
+   "view": "corner_right",
+   "match_s": 14.1,
+   "evidence": {
+    "3847": 3.84,
+    "649": 0.03,
+    "4788": 0.03
+   }
+  },
+  {
    "alliance": "red",
    "team": "8177",
    "sure": 1.0,
@@ -140,24 +158,6 @@
     "6868": 0.0,
     "8177": 6.17,
     "2199": 0.0
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "3847",
-   "sure": 1.0,
-   "piece": "cone",
-   "row": "low",
-   "column": 9,
-   "period": "auto",
-   "points": 3,
-   "video_s": 24.9,
-   "view": "corner_right",
-   "match_s": 17.6,
-   "evidence": {
-    "3847": 5.0,
-    "649": 0.0,
-    "4788": 0.0
    }
   },
   {

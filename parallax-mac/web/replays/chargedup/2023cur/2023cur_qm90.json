@@ -263,11 +263,11 @@
    "column": 7,
    "period": "teleop",
    "points": 2,
-   "video_s": 52.15,
+   "video_s": 51.75,
    "view": "corner_left",
-   "match_s": 46.6,
+   "match_s": 46.2,
    "evidence": {
-    "2791": 1.68,
+    "2791": 2.25,
     "333": 0.0,
     "6413": 0.0
    }

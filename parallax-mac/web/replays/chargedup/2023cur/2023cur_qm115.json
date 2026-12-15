@@ -241,12 +241,12 @@
    "column": 8,
    "period": "teleop",
    "points": 2,
-   "video_s": 47.55,
+   "video_s": 47.35,
    "view": "corner_left",
-   "match_s": 42.0,
+   "match_s": 41.8,
    "evidence": {
     "5907": 0.02,
-    "9085": 0.0,
+    "9085": 0.02,
     "115": 0.0
    }
   },

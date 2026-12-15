@@ -245,11 +245,11 @@
    "column": 9,
    "period": "teleop",
    "points": 2,
-   "video_s": 61.96,
+   "video_s": 61.76,
    "view": "corner_left",
-   "match_s": 55.5,
+   "match_s": 55.2,
    "evidence": {
-    "1403": 0.12,
+    "1403": 0.18,
     "649": 0.0,
     "9153": 0.0
    }
@@ -517,6 +517,24 @@
    "evidence": {
     "1403": 0.0,
     "649": 8.53,
+    "9153": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "649",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 7,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 155.66,
+   "view": "corner_left",
+   "match_s": 149.2,
+   "evidence": {
+    "1403": 0.0,
+    "649": 0.42,
     "9153": 0.0
    }
   }
@@ -813,27 +831,7 @@
    4
   ]
  },
- "set_aside": [
-  {
-   "alliance": "blue",
-   "team": "3008",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 1,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 135.24,
-   "view": "corner_right",
-   "match_s": 128.7,
-   "evidence": {
-    "3341": 0.0,
-    "3008": 2.17,
-    "840": 0.0
-   },
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  }
- ],
+ "set_aside": [],
  "teams": {
   "1403": {
    "alliance": "red",
@@ -854,16 +852,16 @@
   },
   "649": {
    "alliance": "red",
-   "pieces": 11,
+   "pieces": 12,
    "auto": 2,
-   "teleop": 9,
-   "cones": 3,
+   "teleop": 10,
+   "cones": 4,
    "cubes": 8,
    "high": 5,
    "mid": 1,
-   "low": 5,
-   "points": 40,
-   "cycle_s": 12.5,
+   "low": 6,
+   "points": 42,
+   "cycle_s": 12.6,
    "left_community": true,
    "auto_balance": "no",
    "endgame_balance": "docked",
@@ -939,16 +937,9 @@
   }
  },
  "official": {
-  "node_right": 52,
+  "node_right": 53,
   "node_total": 54,
   "node_wrong": [
-   [
-    "red",
-    "low",
-    7,
-    "cone",
-    null
-   ],
    [
     "red",
     "low",
@@ -982,7 +973,7 @@
      2
     ],
     "match_pieces": [
-     17,
+     18,
      19
     ],
     "links": [

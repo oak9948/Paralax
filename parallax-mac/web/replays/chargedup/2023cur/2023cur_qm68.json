@@ -129,11 +129,11 @@
    "column": 8,
    "period": "auto",
    "points": 3,
-   "video_s": 18.92,
+   "video_s": 18.72,
    "view": "corner_right",
-   "match_s": 11.9,
+   "match_s": 11.7,
    "evidence": {
-    "4003": 6.12,
+    "4003": 6.41,
     "3284": 0.04,
     "8711": 0.04
    }

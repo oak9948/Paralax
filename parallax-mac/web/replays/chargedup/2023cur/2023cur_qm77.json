@@ -65,13 +65,13 @@
    "column": 5,
    "period": "auto",
    "points": 3,
-   "video_s": 7.11,
+   "video_s": 6.91,
    "view": "corner_right",
-   "match_s": 1.1,
+   "match_s": 0.9,
    "evidence": {
     "7220": 0.0,
     "4738": 0.0,
-    "8739": 6.31
+    "8739": 6.56
    }
   },
   {

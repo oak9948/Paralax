@@ -119,13 +119,13 @@
    "column": 7,
    "period": "auto",
    "points": 3,
-   "video_s": 10.1,
+   "video_s": 9.7,
    "view": "corner_left",
-   "match_s": 4.1,
+   "match_s": 3.7,
    "evidence": {
     "6358": 0.0,
     "4788": 0.0,
-    "2199": 5.89
+    "2199": 7.17
    }
   },
   {
@@ -191,12 +191,12 @@
    "column": 9,
    "period": "auto",
    "points": 3,
-   "video_s": 20.9,
+   "video_s": 20.2,
    "view": "main",
-   "match_s": 14.9,
+   "match_s": 14.2,
    "evidence": {
     "5687": 0.0,
-    "6329": 3.38,
+    "6329": 2.63,
     "2945": 0.0
    }
   },

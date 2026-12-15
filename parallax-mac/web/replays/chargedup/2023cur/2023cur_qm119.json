@@ -619,12 +619,12 @@
    "column": 7,
    "period": "teleop",
    "points": 2,
-   "video_s": 102.8,
+   "video_s": 102.4,
    "view": "corner_right",
-   "match_s": 96.8,
+   "match_s": 96.4,
    "evidence": {
     "8177": 0.0,
-    "3310": 8.51,
+    "3310": 9.81,
     "5687": 0.0
    }
   },

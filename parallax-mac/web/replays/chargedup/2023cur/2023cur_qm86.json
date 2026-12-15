@@ -169,13 +169,13 @@
    "column": 3,
    "period": "teleop",
    "points": 2,
-   "video_s": 32.13,
+   "video_s": 30.73,
    "view": "corner_left",
-   "match_s": 24.6,
+   "match_s": 23.2,
    "evidence": {
     "840": 0.0,
     "9019": 0.0,
-    "8177": 3.34
+    "8177": 0.8
    }
   },
   {

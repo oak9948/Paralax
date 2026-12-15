@@ -453,9 +453,9 @@
    "column": 6,
    "period": "teleop",
    "points": 2,
-   "video_s": 110.21,
+   "video_s": 110.01,
    "view": "corner_left",
-   "match_s": 105.2,
+   "match_s": 105.0,
    "evidence": {}
   },
   {
@@ -557,13 +557,13 @@
    "column": 4,
    "period": "teleop",
    "points": 2,
-   "video_s": 149.25,
+   "video_s": 148.25,
    "view": "corner_right",
-   "match_s": 144.2,
+   "match_s": 143.2,
    "evidence": {
     "3526": 0.0,
     "2199": 0.0,
-    "1771": 1.16
+    "1771": 1.72
    }
   },
   {
