@@ -593,14 +593,15 @@
   {
    "alliance": "red",
    "period": "auto",
-   "state": "unclear",
+   "state": "level",
    "sure": 0.54,
    "docked": [
     "7565"
    ],
-   "engaged": false,
-   "points": 8,
+   "engaged": true,
+   "points": 12,
    "hidden": [],
+   "level_assumed": true,
    "looks": {
     "7565": 1.0
    }
@@ -899,7 +900,7 @@
    "points": 24,
    "cycle_s": 37.7,
    "left_community": false,
-   "auto_balance": "docked",
+   "auto_balance": "engaged",
    "endgame_balance": "no",
    "unsure": 1
   },

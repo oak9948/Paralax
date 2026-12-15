@@ -414,3 +414,13 @@ def test_spots_behind_the_charge_station_on_curie():
         cal = select_epoch(vs, "2023cur_qm60")["calibration"]
         got[al] = nodes.behind_station(cal, al, calibrate.camera_xyz(cal))
     assert got == {"blue": [1, 2, 3, 4], "red": [6, 7, 8, 9]}
+
+
+def test_an_unclear_station_with_robots_on_it_counts_as_level():
+    res = result()
+    b = next(x for x in res["balance"] if x["alliance"] == "blue" and x["period"] == "endgame")
+    b.update(state="unclear", engaged=False)
+    out = match.revise(res)
+    nb = next(x for x in out["balance"] if x["alliance"] == "blue" and x["period"] == "endgame")
+    assert nb["docked"] and nb["state"] == "level" and nb["level_assumed"] and nb["engaged"]
+    assert match.revise(out) == out

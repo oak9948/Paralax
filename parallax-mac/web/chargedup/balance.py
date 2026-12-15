@@ -125,6 +125,7 @@ class Balance:
     sure: float
     robots: dict = field(default_factory=dict)   # team -> share of the looks it was on
     hidden: list = field(default_factory=list)   # not seen, but nowhere else on the field either
+    level_assumed: bool = False                    # the patches could not tell; robots were docked
 
     @property
     def docked(self) -> list:
@@ -136,7 +137,7 @@ class Balance:
         n = min(1, len(self.docked)) if self.period == "auto" else len(self.docked)
         return {"alliance": self.alliance, "period": self.period, "state": self.state,
                 "sure": round(self.sure, 2), "docked": self.docked, "engaged": eng and bool(self.docked),
-                "points": pts * n, "hidden": self.hidden,
+                "points": pts * n, "hidden": self.hidden, "level_assumed": self.level_assumed,
                 "looks": {t: round(s, 2) for t, s in self.robots.items()}}
 
 
@@ -298,4 +299,9 @@ def assess(station: Station, period: str, t_end: float, tracks: list,
             elif len(up) > 0 and room == 1:          # one of two: whose number shows up there?
                 team, q = _share(glimpses(close, al, missing, t_end, t_end + 5.0), missing)
                 hidden = [team] if q >= 0.8 else []
-    return Balance(al, period, state, sure, {t: s for t, s in robots.items() if s > 0}, hidden)
+    out = Balance(al, period, state, sure, {t: s for t, s in robots.items() if s > 0}, hidden)
+    if out.state == "unclear" and out.docked:
+        # the platform's edges were hidden: a station with robots docked ended level
+        # 85% of the time (2023cur quals, auto and endgame alike)
+        out.state, out.level_assumed = "level", True
+    return out

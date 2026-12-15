@@ -870,19 +870,20 @@
   {
    "alliance": "red",
    "period": "endgame",
-   "state": "unclear",
+   "state": "level",
    "sure": 0.59,
    "docked": [
     "8046",
     "7890",
     "7220"
    ],
-   "engaged": false,
-   "points": 18,
+   "engaged": true,
+   "points": 30,
    "hidden": [
     "7890",
     "7220"
    ],
+   "level_assumed": true,
    "looks": {
     "8046": 1.0
    }
@@ -1208,7 +1209,7 @@
    "cycle_s": 18.4,
    "left_community": false,
    "auto_balance": "no",
-   "endgame_balance": "docked",
+   "endgame_balance": "engaged",
    "unsure": 0
   },
   "7220": {
@@ -1225,7 +1226,7 @@
    "cycle_s": 19.2,
    "left_community": false,
    "auto_balance": "no",
-   "endgame_balance": "docked",
+   "endgame_balance": "engaged",
    "unsure": 0
   },
   "8046": {
@@ -1242,7 +1243,7 @@
    "cycle_s": 17.3,
    "left_community": false,
    "auto_balance": "no",
-   "endgame_balance": "docked",
+   "endgame_balance": "engaged",
    "unsure": 0
   },
   "6329": {
@@ -1333,7 +1334,7 @@
     "docked"
    ]
   ],
-  "level_right": 3,
+  "level_right": 4,
   "level_total": 4,
   "alliances": {
    "red": {

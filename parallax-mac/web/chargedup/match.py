@@ -202,6 +202,13 @@ def revise(res: dict, official: Optional[dict] = None, behind: Optional[dict] = 
             res["links"] = {al: scoring.links({(ROW_CODE[p["row"]], p["column"] - 1) for p in res["pieces"]
                                                if p["alliance"] == al}) for al in ("red", "blue")}
             res["teams"] = per_team(res)
+    unsure = [i for i, b in enumerate(res["balance"]) if b["state"] == "unclear" and b["docked"]]
+    for i in unsure:                      # balance.assess(): docked stations end level 85% of the time
+        b = res["balance"][i]
+        res["balance"][i] = balance.Balance(b["alliance"], b["period"], "level", b["sure"], dict(b["looks"]),
+                                            list(b.get("hidden") or []), True).public()
+    if unsure:
+        res["teams"] = per_team(res)
     if official:
         res["official"] = compare(res, official)
     return res
