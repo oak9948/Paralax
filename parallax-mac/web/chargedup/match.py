@@ -15,10 +15,13 @@ from typing import Optional
 
 import numpy as np
 
-from web.chargedup import balance, calibrate, deduce, nodes, robots, scorebox, scoring
+from web.chargedup import balance, calibrate, deduce, nodes, robots, scorebox, scorecheck, scoring
 from web.chargedup import field as F
 
 AUTO_S, TELEOP_S = 15.0, 135.0
+SET_ASIDE = ("more likely a robot on the charge station than a piece: endgame, a floor spot the station hides "
+             "from the corner camera, the colour of the alliance's bumpers, and no score box jump")
+ROW_CODE = {name: code for code, name in F.ROW_NAMES.items()}
 VERSION = 1
 
 
@@ -93,6 +96,13 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
             raise RuntimeError(f"no 2023 calibration for {event}/{cam}: run "
                                f"scripts/chargedup.py calibrate {event} <video>")
         bases[cam] = base["calibration"]
+    behind = {}
+    for al, cam in nodes.VIEW.items():          # floor spots robots on the charge station hide
+        try:
+            behind[al] = nodes.behind_station(bases[cam], al, calibrate.camera_xyz(bases[cam]))
+        except Exception as e:                   # no rule then: nothing is set aside
+            log(f"[chargedup] {al}: spots behind the charge station not worked out ({e})")
+            behind[al] = []
 
     def corner(cam):                     # each corner camera on its own core: the same work
         seg = calibrate.follow(video, crops[cam], bases[cam], t0, t1)
@@ -135,7 +145,7 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
     done("close-ups")
     return {"stages": stages, "match_key": match_key, "roster": roster, "clock": clock, "fills": fills, "close": close,
             "stations": stations, "tracks": scoring.link(seen), "grid_tags": tags,
-            "corner_pictures": len(seen), "seconds": time.time() - t_begin,
+            "corner_pictures": len(seen), "seconds": time.time() - t_begin, "behind_station": behind,
             "score_box": {al: scorebox.steps(box["readings"], al) for al in ("red", "blue")}}
 
 
@@ -146,6 +156,13 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
     tracks = copy.deepcopy(tracks)           # obs stays as it was seen
     deduced = deduce.name_tracks(tracks, rows, roster)
     pieces = scoring.score_pieces(obs["fills"], tracks, clock["start"], clock["teleop"], rows, roster)
+    behind, set_aside = obs.get("behind_station") or {}, []
+    if any(behind.values()):
+        draft = {"pieces": [p.public() for p in pieces], "clock": clock, "score_box": obs["score_box"],
+                 "behind_station": behind}
+        drop = set(scorecheck.lookalikes(draft))
+        set_aside = [dict(draft["pieces"][i], reason=SET_ASIDE) for i in sorted(drop)]
+        pieces = [p for i, p in enumerate(pieces) if i not in drop]
     rows = [r for r in rows if not r[1].startswith(scoring.UNNAMED)]
     balances = [balance.assess(obs["stations"][al], period, clock[k], tracks, rows,
                                obs.get("close"), roster[al])
@@ -156,11 +173,35 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
            "links": {al: links_of(pieces, al) for al in ("red", "blue")},
            "score_box": obs["score_box"], "grid_tags": obs["grid_tags"],
            "corner_pictures": obs["corner_pictures"], "tracker_used": bool(rows), "deduced_robots": deduced,
-           "seconds": round(obs["seconds"], 1), "stages": obs.get("stages")}
+           "seconds": round(obs["seconds"], 1), "stages": obs.get("stages"),
+           "behind_station": behind, "set_aside": set_aside}
     out["teams"] = per_team(out)
     if official:
         out["official"] = compare(out, official)
     return out
+
+
+def revise(res: dict, official: Optional[dict] = None, behind: Optional[dict] = None) -> dict:
+    """A saved result (a copy) with the rules that need no video applied again:
+    pieces more likely a robot on the charge station are set aside
+    (scorecheck.lookalikes), then links, teams and the comparison with
+    ``official`` are worked out again. ``behind``: nodes.behind_station() per
+    alliance, for a result made before it was kept. Applied once: a result that
+    already has its set-aside pieces keeps them."""
+    res = copy.deepcopy(res)
+    if behind is not None and not res.get("behind_station"):
+        res["behind_station"] = behind
+    if "set_aside" not in res:
+        drop = set(scorecheck.lookalikes(res))
+        res["set_aside"] = [dict(res["pieces"][i], reason=SET_ASIDE) for i in sorted(drop)]
+        if drop:
+            res["pieces"] = [p for i, p in enumerate(res["pieces"]) if i not in drop]
+            res["links"] = {al: scoring.links({(ROW_CODE[p["row"]], p["column"] - 1) for p in res["pieces"]
+                                               if p["alliance"] == al}) for al in ("red", "blue")}
+            res["teams"] = per_team(res)
+    if official:
+        res["official"] = compare(res, official)
+    return res
 
 
 def analyse(match_key: str, video, roster: dict, meta: Optional[dict] = None,

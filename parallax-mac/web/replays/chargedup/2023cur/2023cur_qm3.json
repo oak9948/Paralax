@@ -463,24 +463,6 @@
    }
   },
   {
-   "alliance": "blue",
-   "team": "6358",
-   "sure": 0.99,
-   "piece": "cube",
-   "row": "low",
-   "column": 1,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 145.3,
-   "view": "corner_right",
-   "match_s": 137.3,
-   "evidence": {
-    "2637": 0.0,
-    "6358": 0.57,
-    "9019": 0.0
-   }
-  },
-  {
    "alliance": "red",
    "team": null,
    "sure": 0.0,
@@ -593,7 +575,7 @@
  },
  "links": {
   "red": 5,
-  "blue": 2
+  "blue": 1
  },
  "score_box": {
   "red": [
@@ -838,16 +820,16 @@
   },
   "6358": {
    "alliance": "blue",
-   "pieces": 4,
+   "pieces": 3,
    "auto": 1,
-   "teleop": 3,
+   "teleop": 2,
    "cones": 2,
-   "cubes": 2,
+   "cubes": 1,
    "high": 1,
    "mid": 2,
-   "low": 1,
-   "points": 14,
-   "cycle_s": 49.4,
+   "low": 0,
+   "points": 12,
+   "cycle_s": 41.2,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -872,20 +854,13 @@
   }
  },
  "official": {
-  "node_right": 50,
+  "node_right": 51,
   "node_total": 54,
   "node_wrong": [
    [
     "red",
     "low",
     9,
-    null,
-    "cube"
-   ],
-   [
-    "blue",
-    "low",
-    1,
     null,
     "cube"
    ],
@@ -956,15 +931,50 @@
      2
     ],
     "match_pieces": [
-     11,
+     10,
      9
     ],
     "links": [
-     2,
+     1,
      1
     ],
     "left_community_right": 1
    }
   }
- }
+ },
+ "behind_station": {
+  "red": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "blue": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "set_aside": [
+  {
+   "alliance": "blue",
+   "team": "6358",
+   "sure": 0.99,
+   "piece": "cube",
+   "row": "low",
+   "column": 1,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 145.3,
+   "view": "corner_right",
+   "match_s": 137.3,
+   "evidence": {
+    "2637": 0.0,
+    "6358": 0.57,
+    "9019": 0.0
+   },
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  }
+ ]
 }

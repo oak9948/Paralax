@@ -585,24 +585,6 @@
    }
   },
   {
-   "alliance": "blue",
-   "team": "302",
-   "sure": 0.83,
-   "piece": "cube",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 139.24,
-   "view": "corner_right",
-   "match_s": 132.2,
-   "evidence": {
-    "6413": 0.15,
-    "343": 0.01,
-    "302": 0.79
-   }
-  },
-  {
    "alliance": "red",
    "team": "840",
    "sure": 0.98,
@@ -696,7 +678,7 @@
  },
  "links": {
   "red": 3,
-  "blue": 6
+  "blue": 5
  },
  "score_box": {
   "red": [
@@ -997,16 +979,16 @@
   },
   "302": {
    "alliance": "blue",
-   "pieces": 6,
+   "pieces": 5,
    "auto": 2,
-   "teleop": 4,
+   "teleop": 3,
    "cones": 4,
-   "cubes": 2,
+   "cubes": 1,
    "high": 4,
    "mid": 1,
-   "low": 1,
-   "points": 27,
-   "cycle_s": 32.8,
+   "low": 0,
+   "points": 25,
+   "cycle_s": 40.0,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -1014,7 +996,7 @@
   }
  },
  "official": {
-  "node_right": 50,
+  "node_right": 51,
   "node_total": 54,
   "node_wrong": [
    [
@@ -1028,13 +1010,6 @@
     "blue",
     "low",
     2,
-    null,
-    "cube"
-   ],
-   [
-    "blue",
-    "low",
-    3,
     null,
     "cube"
    ],
@@ -1092,15 +1067,50 @@
      3
     ],
     "match_pieces": [
-     21,
+     20,
      17
     ],
     "links": [
-     6,
+     5,
      5
     ],
     "left_community_right": 0
    }
   }
- }
+ },
+ "behind_station": {
+  "red": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "blue": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "set_aside": [
+  {
+   "alliance": "blue",
+   "team": "302",
+   "sure": 0.83,
+   "piece": "cube",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 139.24,
+   "view": "corner_right",
+   "match_s": 132.2,
+   "evidence": {
+    "6413": 0.15,
+    "343": 0.01,
+    "302": 0.79
+   },
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  }
+ ]
 }

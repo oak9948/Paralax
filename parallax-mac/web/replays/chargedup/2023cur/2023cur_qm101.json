@@ -613,20 +613,6 @@
    }
   },
   {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 138.34,
-   "view": "corner_right",
-   "match_s": 132.8,
-   "evidence": {}
-  },
-  {
    "alliance": "red",
    "team": "180",
    "sure": 1.0,
@@ -643,20 +629,6 @@
     "8739": 0.0,
     "333": 0.0
    }
-  },
-  {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 138.64,
-   "view": "corner_right",
-   "match_s": 133.1,
-   "evidence": {}
   },
   {
    "alliance": "red",
@@ -1112,7 +1084,7 @@
   }
  },
  "official": {
-  "node_right": 52,
+  "node_right": 53,
   "node_total": 54,
   "node_wrong": [
    [
@@ -1120,14 +1092,7 @@
     "low",
     2,
     "cone",
-    "cube"
-   ],
-   [
-    "blue",
-    "low",
-    3,
-    null,
-    "cube"
+    null
    ]
   ],
   "dock_right": 10,
@@ -1170,7 +1135,7 @@
      4
     ],
     "match_pieces": [
-     18,
+     16,
      17
     ],
     "links": [
@@ -1180,5 +1145,51 @@
     "left_community_right": 0
    }
   }
- }
+ },
+ "behind_station": {
+  "red": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "blue": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "set_aside": [
+  {
+   "alliance": "blue",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 2,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 138.34,
+   "view": "corner_right",
+   "match_s": 132.8,
+   "evidence": {},
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  },
+  {
+   "alliance": "blue",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 138.64,
+   "view": "corner_right",
+   "match_s": 133.1,
+   "evidence": {},
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  }
+ ]
 }

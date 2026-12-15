@@ -65,6 +65,36 @@ def patches(cal, alliance: str, row: str, col: int, piece: str) -> list:
     return out
 
 
+STATION_ROBOT_Z = 1.4                    # top of a robot standing on the charge station, metres
+
+
+def behind_station(cal, alliance: str, cam_xyz) -> list:
+    """TBA columns (1-9) of the alliance's floor spots that robots on its charge
+    station hide from ``cal``'s camera (at ``cam_xyz``, field metres): most of
+    the spot's resting places fall inside the station's robot volume (CS_X x
+    CS_Y x 0..STATION_ROBOT_Z) as the camera sees it, and the station is nearer
+    the camera. Curie's corner cameras stand near the center line: blue 1-4, red 6-9."""
+    X = lambda x: F.to_field(alliance, x)
+    box = [(X(x), y, z) for x in F.CS_X for y in F.CS_Y for z in (0.0, STATION_ROBOT_Z)]
+    uv, ok = cal.project_checked(box, margin_px=None)
+    if int(np.sum(ok)) < 4:
+        return []
+    hull = cv2.convexHull(np.float32(np.asarray(uv)[np.asarray(ok)])).reshape(-1, 2)
+    cam = np.asarray(cam_xyz, float)
+    station = np.array([X(sum(F.CS_X) / 2), sum(F.CS_Y) / 2, STATION_ROBOT_Z / 2])
+    out = []
+    for col in range(F.COLUMNS):
+        polys = patches(cal, alliance, "B", col, "cube")
+        if not polys:
+            continue
+        inside = np.mean([cv2.pointPolygonTest(hull, (float(c[0]), float(c[1])), False) >= 0
+                          for c in (q.mean(axis=0) for q in polys)])
+        spot = np.asarray(F.node_xyz(alliance, "B", col, "cube"), float)
+        if inside >= 0.5 and np.linalg.norm(spot - cam) > np.linalg.norm(station - cam):
+            out.append(tba_column(alliance, col) + 1)
+    return sorted(out)
+
+
 def colour_masks(view: np.ndarray) -> dict:
     hsv = cv2.cvtColor(view, cv2.COLOR_BGR2HSV)
     return {"cone": cv2.inRange(hsv, np.array(YELLOW[0]), np.array(YELLOW[1])),

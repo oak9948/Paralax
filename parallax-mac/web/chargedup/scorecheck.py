@@ -9,6 +9,11 @@ from itertools import combinations
 
 LAG_S = (0.0, 4.0)                    # from the piece to its points on the screen
 LINK = 5
+ENDGAME_S = 30.0                      # the game's endgame: robots head for the charge station
+# A bumper of this alliance's colour can pass for this piece on a floor spot: blue
+# bumpers fall inside cube purple (nodes.PURPLE starts at hue 114), red ones match
+# neither piece's colour.
+LOOKALIKE = {"blue": ("cube",), "red": ()}
 
 
 def explains(jump: int, points: list) -> bool:
@@ -45,6 +50,23 @@ def match_check(res: dict) -> dict:
     out, a, b = {}, res["clock"]["teleop"] + 2.0, res["clock"]["end"] - 12.0
     for al in ("red", "blue"):
         idx = [i for i, p in enumerate(res["pieces"]) if p["alliance"] == al]
-        c = check([res["pieces"][i] for i in idx], res["score_box"][al], a, b)
+        c = check([res["pieces"][i] for i in idx], (res.get("score_box") or {}).get(al) or [], a, b)
         out[al] = {**c, "confirmed": [idx[i] for i in c["confirmed"]], "unconfirmed": [idx[i] for i in c["unconfirmed"]]}
     return out
+
+
+def lookalikes(res: dict) -> list:
+    """Indices of res["pieces"] more likely to be a robot on the charge station
+    than a piece: on a floor spot the station's robots hide from the corner camera
+    (res["behind_station"]: {alliance: [TBA columns]}), of the colour the
+    alliance's bumpers can pass for, first seen in the endgame, and with no score
+    box jump for it. 2023cur, 128 quals: of 63 such pieces 50 were not there."""
+    behind = res.get("behind_station") or {}
+    if not any(behind.values()):
+        return []
+    ok = {i for al in match_check(res).values() for i in al["confirmed"]}
+    end = res["clock"]["end"]
+    return [i for i, p in enumerate(res["pieces"])
+            if p["row"] == "low" and p["column"] in behind.get(p["alliance"], ())
+            and p["piece"] in LOOKALIKE.get(p["alliance"], ())
+            and p["video_s"] >= end - ENDGAME_S and i not in ok]

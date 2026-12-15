@@ -633,20 +633,6 @@
    }
   },
   {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 131.3,
-   "view": "corner_right",
-   "match_s": 124.3,
-   "evidence": {}
-  },
-  {
    "alliance": "red",
    "team": "302",
    "sure": 1.0,
@@ -1152,13 +1138,20 @@
   }
  },
  "official": {
-  "node_right": 49,
+  "node_right": 48,
   "node_total": 54,
   "node_wrong": [
    [
     "red",
     "low",
     8,
+    "cube",
+    null
+   ],
+   [
+    "blue",
+    "low",
+    3,
     "cube",
     null
    ],
@@ -1225,7 +1218,7 @@
      4
     ],
     "match_pieces": [
-     19,
+     18,
      17
     ],
     "links": [
@@ -1235,5 +1228,36 @@
     "left_community_right": 2
    }
   }
- }
+ },
+ "behind_station": {
+  "red": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "blue": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "set_aside": [
+  {
+   "alliance": "blue",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 131.3,
+   "view": "corner_right",
+   "match_s": 124.3,
+   "evidence": {},
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  }
+ ]
 }

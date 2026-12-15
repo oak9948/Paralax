@@ -510,24 +510,6 @@
   },
   {
    "alliance": "blue",
-   "team": "8046",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 141.84,
-   "view": "corner_right",
-   "match_s": 136.8,
-   "evidence": {
-    "7021": 0.0,
-    "3526": 0.0,
-    "8046": 0.36
-   }
-  },
-  {
-   "alliance": "blue",
    "team": "7021",
    "sure": 1.0,
    "piece": "cube",
@@ -560,24 +542,6 @@
     "7021": 0.0,
     "3526": 0.0,
     "8046": 0.9
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "8046",
-   "sure": 0.77,
-   "piece": "cube",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 147.25,
-   "view": "corner_right",
-   "match_s": 142.2,
-   "evidence": {
-    "7021": 0.04,
-    "3526": 0.09,
-    "8046": 0.43
    }
   }
  ],
@@ -658,7 +622,7 @@
  },
  "links": {
   "red": 2,
-  "blue": 7
+  "blue": 6
  },
  "score_box": {
   "red": [
@@ -959,16 +923,16 @@
   },
   "8046": {
    "alliance": "blue",
-   "pieces": 7,
+   "pieces": 5,
    "auto": 1,
-   "teleop": 6,
+   "teleop": 4,
    "cones": 2,
-   "cubes": 5,
+   "cubes": 3,
    "high": 3,
    "mid": 2,
-   "low": 2,
-   "points": 26,
-   "cycle_s": 20.6,
+   "low": 0,
+   "points": 22,
+   "cycle_s": 36.2,
    "left_community": false,
    "auto_balance": "engaged",
    "endgame_balance": "engaged",
@@ -976,7 +940,7 @@
   }
  },
  "official": {
-  "node_right": 50,
+  "node_right": 52,
   "node_total": 54,
   "node_wrong": [
    [
@@ -991,20 +955,6 @@
     "low",
     1,
     "cone",
-    "cube"
-   ],
-   [
-    "blue",
-    "low",
-    2,
-    null,
-    "cube"
-   ],
-   [
-    "blue",
-    "low",
-    3,
-    null,
     "cube"
    ]
   ],
@@ -1035,15 +985,69 @@
      3
     ],
     "match_pieces": [
-     22,
+     20,
      20
     ],
     "links": [
-     7,
+     6,
      6
     ],
     "left_community_right": 1
    }
   }
- }
+ },
+ "behind_station": {
+  "red": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "blue": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "set_aside": [
+  {
+   "alliance": "blue",
+   "team": "8046",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 2,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 141.84,
+   "view": "corner_right",
+   "match_s": 136.8,
+   "evidence": {
+    "7021": 0.0,
+    "3526": 0.0,
+    "8046": 0.36
+   },
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  },
+  {
+   "alliance": "blue",
+   "team": "8046",
+   "sure": 0.77,
+   "piece": "cube",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 147.25,
+   "view": "corner_right",
+   "match_s": 142.2,
+   "evidence": {
+    "7021": 0.04,
+    "3526": 0.09,
+    "8046": 0.43
+   },
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  }
+ ]
 }

@@ -9,7 +9,7 @@ import pytest
 from web.chargedup import balance as B
 from web.chargedup import calibrate as C
 from web.chargedup import field as F
-from web.chargedup import job, match, names, nodes, robots, scorebox, scoring, summary
+from web.chargedup import job, match, names, nodes, robots, scorebox, scorecheck, scoring, summary
 from web.field.calibration import CameraCalibration
 from web.field.field_model import FieldModel
 from web.field.season import load_wireframe, season_for_event
@@ -365,3 +365,52 @@ def test_2023_jobs_cap_sam_unless_the_job_chose():
 
 def test_an_event_that_is_not_set_up_says_so():
     assert "2023none.json" in job.calibration_note("2023none")
+
+
+def station_case(piece="cube", alliance="blue", col=2, t=140.0, jump=False):
+    p = {"alliance": alliance, "team": "1", "sure": 1.0, "piece": piece, "row": "low", "column": col,
+         "period": "teleop", "points": 2, "video_s": t, "view": "corner_right", "match_s": t - 6.5, "evidence": {}}
+    box = {"red": [], "blue": []}
+    if jump:
+        box[alliance] = [(t + 1.8, 2, 100)]
+    return {"pieces": [p], "clock": {"start": 6.5, "auto_end": 21.5, "teleop": 24.5, "end": 159.5},
+            "score_box": box, "behind_station": {"blue": [1, 2, 3, 4], "red": [6, 7, 8, 9]}}
+
+
+@pytest.mark.parametrize("kw,set_aside", [
+    ({}, True),                                    # endgame, behind the station, no points for it
+    ({"jump": True}, False),                       # the score box has its 2 points
+    ({"t": 120.0}, False),                         # before the endgame
+    ({"alliance": "red", "col": 7}, False),        # red bumpers do not look like a cube
+    ({"piece": "cone"}, False),                    # nor blue ones like a cone
+    ({"col": 6}, False),                           # a spot the station does not hide
+    ({"t": 150.0, "jump": True}, True),            # the last 12 s cannot be checked: not enough
+])
+def test_a_robot_on_the_charge_station_is_not_a_cube(kw, set_aside):
+    assert scorecheck.lookalikes(station_case(**kw)) == ([0] if set_aside else [])
+
+
+def test_revise_sets_aside_once_and_adds_up_again():
+    res = result()
+    extra = station_case()["pieces"][0]
+    res["pieces"].append(dict(extra, team="1"))
+    res.pop("set_aside", None)
+    out = match.revise(res, behind={"blue": [1, 2, 3, 4], "red": [6, 7, 8, 9]})
+    assert len(out["pieces"]) == len(res["pieces"]) - 1 and out["set_aside"][0]["column"] == 2
+    assert "charge station" in out["set_aside"][0]["reason"]
+    assert out["teams"]["1"] == result()["teams"]["1"]          # as if the cube had never been seen
+    assert match.revise(out) == out                               # applied once
+
+
+def test_spots_behind_the_charge_station_on_curie():
+    from web.chargedup import calibrate
+    from web.field import store
+    from web.field.match_order import select_epoch
+    got = {}
+    for al, cam in nodes.VIEW.items():
+        vs = [v for v in store.load_versions("2023cur", cam) if (v.get("source") or {}).get("method") == "chargedup"]
+        if not vs:
+            pytest.skip("no Curie calibration here")
+        cal = select_epoch(vs, "2023cur_qm60")["calibration"]
+        got[al] = nodes.behind_station(cal, al, calibrate.camera_xyz(cal))
+    assert got == {"blue": [1, 2, 3, 4], "red": [6, 7, 8, 9]}

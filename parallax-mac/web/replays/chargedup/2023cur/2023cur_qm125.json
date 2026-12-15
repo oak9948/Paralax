@@ -720,24 +720,6 @@
   },
   {
    "alliance": "blue",
-   "team": "6348",
-   "sure": 0.95,
-   "piece": "cube",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 132.93,
-   "view": "corner_right",
-   "match_s": 126.4,
-   "evidence": {
-    "4738": 0.01,
-    "4392": 0.05,
-    "6348": 1.25
-   }
-  },
-  {
-   "alliance": "blue",
    "team": "4738",
    "sure": 1.0,
    "piece": "cone",
@@ -871,7 +853,7 @@
  },
  "links": {
   "red": 6,
-  "blue": 6
+  "blue": 5
  },
  "score_box": {
   "red": [
@@ -1257,16 +1239,16 @@
   },
   "6348": {
    "alliance": "blue",
-   "pieces": 5,
+   "pieces": 4,
    "auto": 1,
-   "teleop": 4,
+   "teleop": 3,
    "cones": 2,
-   "cubes": 3,
+   "cubes": 2,
    "high": 4,
    "mid": 0,
-   "low": 1,
-   "points": 23,
-   "cycle_s": 26.2,
+   "low": 0,
+   "points": 21,
+   "cycle_s": 31.4,
    "left_community": false,
    "auto_balance": "engaged",
    "endgame_balance": "engaged",
@@ -1274,16 +1256,9 @@
   }
  },
  "official": {
-  "node_right": 51,
+  "node_right": 52,
   "node_total": 54,
   "node_wrong": [
-   [
-    "blue",
-    "low",
-    3,
-    null,
-    "cube"
-   ],
    [
     "blue",
     "low",
@@ -1333,15 +1308,50 @@
      5
     ],
     "match_pieces": [
-     24,
+     23,
      25
     ],
     "links": [
-     6,
+     5,
      7
     ],
     "left_community_right": 1
    }
   }
- }
+ },
+ "behind_station": {
+  "red": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "blue": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "set_aside": [
+  {
+   "alliance": "blue",
+   "team": "6348",
+   "sure": 0.95,
+   "piece": "cube",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 132.93,
+   "view": "corner_right",
+   "match_s": 126.4,
+   "evidence": {
+    "4738": 0.01,
+    "4392": 0.05,
+    "6348": 1.25
+   },
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  }
+ ]
 }

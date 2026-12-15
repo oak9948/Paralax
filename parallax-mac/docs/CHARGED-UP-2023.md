@@ -25,13 +25,21 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
 **The whole event** (128 of 130 quals; qm99's video was taken down and qm77's link is a team's own camera): grid spots
-6,570 / 6,912 (95.1%), each robot docked or not 1,388 / 1,536 (90.4%; 89.9% before a robot "worked out" to be hidden
-on the charge station stopped being counted when the station is tilted: there that guess was wrong 15 times and right 8,
-on the same matches). Of the 342 grid spots that differ, 308 are on
-the floor row, and one place stands out: blue floor spots 1-3 get a cube that is not there 81 times, 63 of them in the
-last 30 seconds. Blue robots park in front of those spots for the endgame, and their bumpers fall inside cube purple
-(hue 114-140). A narrower purple does not help: from 120 up it loses real cubes on every row. The next step is to
-discount a fill while a robot stands in front of the spot (the corner pass already has its box).
+6,614 / 6,912 (95.7%; floor spots alone 2,040 / 2,304, 88.5%), each robot docked or not 1,388 / 1,536 (90.4%).
+
+Two rules came from looking at where it went wrong, both chosen on these same matches:
+
+- **Robots on the charge station.** Blue floor spots 1-3 used to get a cube that was not there 81 times, 63 of them in
+  the last 30 seconds. The corner cameras stand near the center line, so the robots on a charge station are right in
+  front of four floor spots (blue 1-4, red 6-9: `nodes.behind_station()` works them out from the camera), and blue
+  bumpers fall inside cube purple (hue 114-140; a narrower purple loses real cubes). A cube that turns up on such a spot
+  in the endgame, from the alliance whose bumpers look like it (blue: cube; red: neither), with no score box jump for
+  it, is now set aside (`scorecheck.lookalikes()`; kept in the result's `set_aside`): 50 of the 63 set aside were not
+  there. Grid spots 95.1% -> 95.7%.
+- **A robot worked out to be hidden** on the charge station is no longer counted when the station is tilted: there that
+  guess was wrong 15 times and right 8. Docking 89.9% -> 90.4%.
+
+The most frequent mistakes now: red floor spots 8 and 9 missed (15 and 14 times), behind the red charge station.
 
 Who scored a piece is in no official record. Checked by eye, without seeing the answer, on 24 random pieces from two
 matches (qm33, qm42): 21 of the 22 that could be judged were right. The miss was a robot reaching diagonally past a
@@ -139,7 +147,7 @@ full-field camera only the robots are tracked.
 - Only Curie has been set up and tested.
 - Floor pieces next to a spot, or tipped cones the referees did or did not count, cause most of the differences.
 - Floor spots are the weakest: cones tip over, and the barrier and docked robots hide them. Blue bumpers in front of
-  a floor spot can pass for a cube (see Accuracy).
+  a floor spot can pass for a cube; in the endgame such a cube needs the score box to agree (see Accuracy).
 - Live: a broadcast without the score box, or with a different overlay, gives no starts. YouTube sometimes asks the
   Mac to sign in "to confirm you're not a bot"; Parallax does not, so such a stream or video cannot be read until it
   stops asking.

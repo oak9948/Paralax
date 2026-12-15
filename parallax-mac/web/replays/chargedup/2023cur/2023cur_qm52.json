@@ -505,34 +505,6 @@
     "3132": 0.0,
     "9219": 1.93
    }
-  },
-  {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 149.6,
-   "view": "corner_right",
-   "match_s": 142.1,
-   "evidence": {}
-  },
-  {
-   "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 149.7,
-   "view": "corner_right",
-   "match_s": 142.2,
-   "evidence": {}
   }
  ],
  "balance": [
@@ -882,7 +854,7 @@
   }
  },
  "official": {
-  "node_right": 50,
+  "node_right": 52,
   "node_total": 54,
   "node_wrong": [
    [
@@ -898,20 +870,6 @@
     9,
     null,
     "cone"
-   ],
-   [
-    "blue",
-    "low",
-    2,
-    null,
-    "cube"
-   ],
-   [
-    "blue",
-    "low",
-    3,
-    null,
-    "cube"
    ]
   ],
   "dock_right": 11,
@@ -948,7 +906,7 @@
      4
     ],
     "match_pieces": [
-     13,
+     11,
      11
     ],
     "links": [
@@ -958,5 +916,51 @@
     "left_community_right": 2
    }
   }
- }
+ },
+ "behind_station": {
+  "red": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "blue": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "set_aside": [
+  {
+   "alliance": "blue",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 2,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 149.6,
+   "view": "corner_right",
+   "match_s": 142.1,
+   "evidence": {},
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  },
+  {
+   "alliance": "blue",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 149.7,
+   "view": "corner_right",
+   "match_s": 142.2,
+   "evidence": {},
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  }
+ ]
 }
