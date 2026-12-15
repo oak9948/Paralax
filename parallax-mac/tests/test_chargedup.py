@@ -442,3 +442,10 @@ def test_mobility_is_left_or_unknown_never_a_guess_that_it_stayed():
             *[(10.5 + i, "2", (near, 4.0)) for i in range(14)]]          # seen at home all auto long
     got = match.mobility([], rows, {"blue": ["1", "2", "3"], "red": []}, clock)
     assert got == {"1": True, "2": None, "3": None}
+
+
+def test_one_robot_docks_in_auto_the_one_the_corner_camera_saw_on_it():
+    robots = {"1": 1.0, "2": 1.0, "3": 0.0}
+    looks = {"1": ({1.0, 1.2}, {1.0, 1.2, 1.4, 1.6}), "2": (set(), {1.0, 1.2, 1.4, 1.6})}
+    assert B.one_in_auto(robots, looks) == {"1": 1.0, "2": 0.0, "3": 0.0}
+    assert B.one_in_auto({"1": 1.0, "2": 0.2}, looks) == {"1": 1.0, "2": 0.2}      # one already

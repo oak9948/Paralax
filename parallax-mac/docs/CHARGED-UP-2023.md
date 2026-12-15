@@ -26,7 +26,7 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
 **The whole event** (all 130 quals): grid spots 6,751 / 7,020 (96.2%; floor spots alone 2,105 / 2,340, 90.0%), each
-robot docked or not 1,419 / 1,560 (91.0%), charge station level or not 456 / 469 (97.2%), links 173 / 260 (66.5%).
+robot docked or not 1,432 / 1,560 (91.8%), charge station level or not 456 / 469 (97.2%), links 173 / 260 (66.5%).
 
 These rules came from looking at where it went wrong:
 
@@ -39,6 +39,11 @@ These rules came from looking at where it went wrong:
   there. Grid spots 95.1% -> 95.7%.
 - **A robot worked out to be hidden** on the charge station is no longer counted when the station is tilted: there that
   guess was wrong 15 times and right 8. Docking 89.9% -> 90.4%.
+- **Robots beside the charge station are not docked.** The close-ups let a robot's centre be 0.6 m past the
+  platform's open long edge and still count it on; robots parked just beside the station counted as docked. Now 0.2 m
+  (`ON_EDGE_M`). And **one robot docks in auto**: the points count one robot an alliance and the record never names two,
+  yet two were said 13 times; the one the corner camera saw on the platform most is kept (`balance.one_in_auto()`).
+  Chosen on the odd quals (+10), checked on the even ones (+3): docking 1,419 -> 1,432 of 1,560.
 - **A station that cannot be read but has robots docked counts as level** (`level_assumed` in the result): chosen on 10
   matches; over all 130, charge station level or not 449 -> 456 of 469 (odd quals +3, even quals +4).
 - **A standing floor piece must rest on the spot:** on it or up to 10 cm toward the alliance wall, at most 7 cm sideways

@@ -32,6 +32,10 @@ END_LOOK_S = (0.5, 4.0)               # after the final buzzer: at rest
 # Of 53 clearly numbered robots in 10 matches, those on it were at 3.3-4.1 m (but
 # one), those beside it under 2.3 or over 4.9 m (but one, half off a tilted one).
 ON_WALL_M = (2.75, 4.55)
+# How far a robot's centre may be past the platform's open long edge (y) and still be on
+# it. 0.6 m let robots parked just beside the station count as docked (2023cur, all 130
+# quals: 0.2 m, chosen on the odd quals, docking calls +9 there and +2 on the even ones).
+ON_EDGE_M = 0.2
 CLEAR_READ = 0.70                     # mean reader probability over a place's looks
 CLOSE_UP_S = {"auto": (0.6, 1.1, 1.6, 2.1, 2.6), "endgame": (1.0, 1.7, 2.4, 3.1, 3.8)}
 
@@ -179,7 +183,7 @@ def _standing(rows: list) -> list:
                 logp[t] = logp.get(t, 0.0) + float(np.log(max(q, 0.05)))
         wall = float(np.median([F.from_wall(s.alliance, s.xy[0]) for s in p["rows"]]))
         y = float(np.median([s.xy[1] for s in p["rows"]]))
-        on = ON_WALL_M[0] <= wall <= ON_WALL_M[1] and y <= F.CS_Y[1] + 0.6
+        on = ON_WALL_M[0] <= wall <= ON_WALL_M[1] and y <= F.CS_Y[1] + ON_EDGE_M
         read = {t: float(np.mean([s.probs.get(t, 0.0) for s in p["rows"]])) for t in logp}
         out.append({**p, "on": on, "logp": logp, "read": read, "looks": len(p["rows"])})
     return out
@@ -250,6 +254,18 @@ def elsewhere(rows: list, alliance: str, t0: float, t1: float) -> int:
     return len(kept)
 
 
+def one_in_auto(robots: dict, looks: dict) -> dict:
+    """In auto the station scores for one robot an alliance (Balance.public() counts
+    one) and the record names one: of several on it, keep the one the corner camera
+    saw on it most (then the surest). ``looks``: team -> (times on it, times seen)."""
+    up = [t for t, s in robots.items() if s >= 0.5]
+    if len(up) < 2:
+        return robots
+    corner = {t: len(on) / len(seen) for t, (on, seen) in looks.items() if len(seen) >= 3}
+    keep = max(up, key=lambda t: (corner.get(t, -1.0), robots[t]))
+    return {t: (s if t == keep or t not in up else 0.0) for t, s in robots.items()}
+
+
 def assess(station: Station, period: str, t_end: float, tracks: list,
            tracker_rows: Optional[list] = None, close: Optional[list] = None,
            teams: Optional[list] = None) -> Balance:
@@ -299,6 +315,8 @@ def assess(station: Station, period: str, t_end: float, tracks: list,
             elif len(up) > 0 and room == 1:          # one of two: whose number shows up there?
                 team, q = _share(glimpses(close, al, missing, t_end, t_end + 5.0), missing)
                 hidden = [team] if q >= 0.8 else []
+    if period == "auto":                 # 2023cur: never two in the record; said 13 times
+        robots = one_in_auto(robots, looks)
     out = Balance(al, period, state, sure, {t: s for t, s in robots.items() if s > 0}, hidden)
     if out.state == "unclear" and out.docked:
         # the platform's edges were hidden: a station with robots docked ended level
