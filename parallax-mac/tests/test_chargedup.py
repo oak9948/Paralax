@@ -352,5 +352,16 @@ def test_2023_jobs_keep_their_corner_views():
     assert not (cfg.corner_per_match_calib or cfg.corner_drop_on_fail or cfg.calib_auto_on_move)
 
 
+def test_2023_jobs_cap_sam_unless_the_job_chose():
+    from web.job_config import JobConfig
+    cfg = JobConfig()
+    job.set_config(cfg)
+    assert cfg.selective_sam_budget_frac == cfg.selective_corner_budget_frac == job.SAM_BUDGET
+    cfg = JobConfig()
+    cfg.selective_sam_budget_frac = 0.5
+    job.set_config(cfg)
+    assert cfg.selective_sam_budget_frac == 0.5 and cfg.selective_corner_budget_frac == job.SAM_BUDGET
+
+
 def test_an_event_that_is_not_set_up_says_so():
     assert "2023none.json" in job.calibration_note("2023none")

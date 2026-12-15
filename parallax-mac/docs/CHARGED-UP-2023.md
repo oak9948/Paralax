@@ -75,9 +75,20 @@ The app does all of it when it tracks a 2023 match. From the command line:
 
 On a Mac mini M4, `score` (no full-field tracker) takes about 2 minutes a match (qm126: 143 s before December 14,
 113 s after, with the same result: the score box's text is read 8 crops at a time, the two corner cameras are followed
-side by side, and the grids and charge stations are watched while the robot pass runs). The app takes 16 to 37
-minutes, most of it SAM 2 following robots in the main view. Close other apps, and run one match at a time: two jobs at
-once run a 16 GB Mac out of memory and fill its disk with swap.
+side by side, and the grids and charge stations are watched while the robot pass runs).
+
+The app (full-field tracking, for the driving maps) took 16 to 37 minutes a match, most of it SAM 2 following robots
+in the main view. For 2023 events it now lets SAM 2 work on at most 10% of the frames in each view
+(`web/chargedup/job.py`, `SAM_BUDGET`; a job that sets `selective_sam_budget_frac` keeps its own) and the
+detector-based tracks fill in. Checked against full runs:
+
+| | Seconds | Robot time with a team | Shared looks within 1 m | Scoring and balancing vs TBA |
+|---|---|---|---|---|
+| qm1, full / 10% | 2006 / 327 | 78% / 77% | 93% | the same (grid 53/54, docked 11/12) |
+| qm2, full / 10% | 748 / 376 | 40% / 40% | 95% | the same (grid 54/54, docked 10/12) |
+
+Close other apps, and run one match at a time: two jobs at once run a 16 GB Mac out of memory and fill its disk with
+swap.
 
 The app switches off its own per-match camera checks for 2023 events (they look for 2026 tags) and re-poses the corner
 cameras on the grid tags instead.
