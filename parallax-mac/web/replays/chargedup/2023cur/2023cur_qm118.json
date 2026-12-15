@@ -748,18 +748,18 @@
    "state": "level",
    "sure": 1.0,
    "docked": [
-    "399",
     "4131",
+    "399",
     "9015"
    ],
    "engaged": true,
    "points": 30,
    "hidden": [
+    "399",
     "9015"
    ],
    "level_assumed": false,
    "looks": {
-    "399": 1.0,
     "4131": 1.0
    }
   }

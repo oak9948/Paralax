@@ -781,12 +781,12 @@
    "engaged": true,
    "points": 30,
    "hidden": [
+    "818",
     "1756"
    ],
    "level_assumed": false,
    "looks": {
-    "3526": 1.0,
-    "818": 1.0
+    "3526": 1.0
    }
   },
   {
@@ -819,7 +819,7 @@
    "hidden": [],
    "level_assumed": false,
    "looks": {
-    "2199": 0.9,
+    "2199": 1.0,
     "9153": 1.0
    }
   }

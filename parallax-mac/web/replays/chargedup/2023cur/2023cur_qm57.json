@@ -653,15 +653,13 @@
    "period": "auto",
    "state": "tilted",
    "sure": 1.0,
-   "docked": [
-    "5414"
-   ],
+   "docked": [],
    "engaged": false,
-   "points": 8,
+   "points": 0,
    "hidden": [],
    "level_assumed": false,
    "looks": {
-    "5414": 0.8
+    "5414": 0.0
    }
   },
   {
@@ -690,15 +688,13 @@
    "period": "auto",
    "state": "level",
    "sure": 1.0,
-   "docked": [
-    "180"
-   ],
-   "engaged": true,
-   "points": 12,
+   "docked": [],
+   "engaged": false,
+   "points": 0,
    "hidden": [],
    "level_assumed": false,
    "looks": {
-    "180": 1.0
+    "180": 0.0
    }
   },
   {
@@ -707,15 +703,13 @@
    "state": "level",
    "sure": 1.0,
    "docked": [
-    "180",
     "9019"
    ],
    "engaged": true,
-   "points": 20,
+   "points": 10,
    "hidden": [],
    "level_assumed": false,
    "looks": {
-    "180": 1.0,
     "9019": 1.0
    }
   }
@@ -1022,7 +1016,7 @@
    "points": 27,
    "cycle_s": 14.2,
    "left_community": null,
-   "auto_balance": "docked",
+   "auto_balance": "no",
    "endgame_balance": "engaged",
    "unsure": 3
   },
@@ -1073,8 +1067,8 @@
    "points": 24,
    "cycle_s": 23.2,
    "left_community": null,
-   "auto_balance": "engaged",
-   "endgame_balance": "engaged",
+   "auto_balance": "no",
+   "endgame_balance": "no",
    "unsure": 0
   }
  },
@@ -1090,14 +1084,20 @@
     "cube"
    ]
   ],
-  "dock_right": 11,
+  "dock_right": 10,
   "dock_total": 12,
   "dock_wrong": [
    [
-    "red",
+    "blue",
     "auto",
-    "5414",
-    "not docked"
+    "180",
+    "docked"
+   ],
+   [
+    "blue",
+    "endgame",
+    "180",
+    "docked"
    ]
   ],
   "level_right": 3,

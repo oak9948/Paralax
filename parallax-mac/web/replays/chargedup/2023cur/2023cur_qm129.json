@@ -788,14 +788,16 @@
    "state": "level",
    "sure": 1.0,
    "docked": [
-    "180"
+    "180",
+    "6647"
    ],
    "engaged": true,
-   "points": 10,
+   "points": 20,
    "hidden": [],
    "level_assumed": false,
    "looks": {
-    "180": 1.0
+    "180": 1.0,
+    "6647": 1.0
    }
   }
  ],
@@ -1180,7 +1182,7 @@
    "cycle_s": 29.8,
    "left_community": null,
    "auto_balance": "no",
-   "endgame_balance": "no",
+   "endgame_balance": "engaged",
    "unsure": 1
   }
  },
@@ -1196,19 +1198,13 @@
     "cube"
    ]
   ],
-  "dock_right": 10,
+  "dock_right": 11,
   "dock_total": 12,
   "dock_wrong": [
    [
     "red",
     "endgame",
     "7534",
-    "docked"
-   ],
-   [
-    "blue",
-    "endgame",
-    "6647",
     "docked"
    ]
   ],

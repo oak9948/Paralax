@@ -877,17 +877,15 @@
    "state": "level",
    "sure": 1.0,
    "docked": [
-    "7565",
-    "4270"
+    "4270",
+    "7565"
    ],
    "engaged": true,
    "points": 20,
-   "hidden": [
-    "4270"
-   ],
+   "hidden": [],
    "level_assumed": false,
    "looks": {
-    "4270": 0.35,
+    "4270": 1.0,
     "7565": 1.0
    }
   }
