@@ -528,3 +528,9 @@ def test_the_score_on_screen_drops_a_floor_piece_never_paid_and_adds_one_that_wa
     box["blue"].append((90.0, 2, 9))
     got = ledger.settle([real, high], box, clock, {("blue", 7): ("cube", 85.0)})
     assert [(f.col, f.piece) for f in got if f not in (real, high)] == [(7, "cube")]
+
+
+def test_in_auto_the_score_box_says_whether_a_robot_docked():
+    b = lambda: B.Balance("blue", "auto", "level", 1.0, {"1": 0.9, "2": 0.6})
+    assert B._scored_in_auto(b(), 20.0, [], [(22.0, 12, 30)]).docked == ["1"]
+    assert B._scored_in_auto(b(), 20.0, [], [(12.0, 12, 30), (21.0, 6, 36)]).docked == []

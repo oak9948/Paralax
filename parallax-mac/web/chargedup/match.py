@@ -250,7 +250,7 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
         pieces = [p for i, p in enumerate(pieces) if i not in drop]
     rows = [r for r in rows if not r[1].startswith(scoring.UNNAMED)]
     balances = [balance.assess(obs["stations"][al], period, clock[k], tracks, rows,
-                               obs.get("close"), roster[al])
+                               obs.get("close"), roster[al], (obs.get("score_box") or {}).get(al), obs.get("segments"))
                 for al in ("red", "blue") for period, k in (("auto", "auto_end"), ("endgame", "end"))]
     out = {"version": VERSION, "match_key": obs["match_key"], "clock": clock, "roster": roster,
            "pieces": [p.public() for p in pieces], "balance": [b.public() for b in balances],

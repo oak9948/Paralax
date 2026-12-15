@@ -8,15 +8,16 @@ level look: enough of them in place means level, whatever robots cover the
 rest."""
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import Optional
 
 import cv2
 import numpy as np
 
+from web.chargedup import calibrate, scoring
 from web.chargedup import field as F
 from web.chargedup.nodes import VIEW
-from web.chargedup.robots import over_platform
+from web.chargedup.robots import BUMPER_Z, over_platform, robot_centre
 
 HZ = 5.0
 PATCH = (13, 9)                       # half size, pixels
@@ -36,6 +37,10 @@ ON_WALL_M = (2.75, 4.55)
 # it. 0.6 m let robots parked just beside the station count as docked (2023cur, all 130
 # quals: 0.2 m, chosen on the odd quals, docking calls +9 there and +2 on the even ones).
 ON_EDGE_M = 0.2
+# In auto the score box shows docking (8, or 12 when level) as one jump around the end of
+# auto; 9 is a high piece and a robot leaving. Endgame points are never shown.
+AUTO_JUMP_S = (-5.0, 12.0)
+LAST_OFF_S = 5.0                      # a robot clearly seen off the station this late did not get on it
 CLEAR_READ = 0.70                     # mean reader probability over a place's looks
 CLOSE_UP_S = {"auto": (0.6, 1.1, 1.6, 2.1, 2.6), "endgame": (1.0, 1.7, 2.4, 3.1, 3.8)}
 
@@ -246,7 +251,8 @@ def glimpses(rows: list, alliance: str, teams: list, t0: float, t1: float) -> di
 def elsewhere(rows: list, alliance: str, t0: float, t1: float) -> int:
     """How many of the alliance's robots the whole main view shows off its charge
     station (numbers not needed)."""
-    places = _standing([s for s in rows if s.cam == "wide" and s.alliance == alliance and t0 <= s.t <= t1])
+    places = _standing([s for s in rows if s.cam == "wide" and s.alliance == alliance and t0 <= s.t <= t1
+                        and s.box[2] - s.box[0] >= s.box[3] - s.box[1]])      # taller than wide: no bumper
     kept: list = []
     for p in sorted(places, key=lambda p: -p["looks"]):
         if p["looks"] >= 3 and not p["on"] and not any(_beside(p, q) for q in kept):
@@ -266,9 +272,9 @@ def one_in_auto(robots: dict, looks: dict) -> dict:
     return {t: (s if t == keep or t not in up else 0.0) for t, s in robots.items()}
 
 
-def assess(station: Station, period: str, t_end: float, tracks: list,
+def _assess(station: Station, period: str, t_end: float, tracks: list,
            tracker_rows: Optional[list] = None, close: Optional[list] = None,
-           teams: Optional[list] = None) -> Balance:
+           teams: Optional[list] = None, scored: bool = False) -> Balance:
     """Who is on ``station`` and whether it is level, at ``t_end`` (end of auto or
     final buzzer, video seconds). ``tracks``: scoring.link() of the corner rows;
     ``close``: CornerPass.close_ups() at CLOSE_UP_S after ``t_end``."""
@@ -315,7 +321,7 @@ def assess(station: Station, period: str, t_end: float, tracks: list,
             elif len(up) > 0 and room == 1:          # one of two: whose number shows up there?
                 team, q = _share(glimpses(close, al, missing, t_end, t_end + 5.0), missing)
                 hidden = [team] if q >= 0.8 else []
-    if period == "auto":                 # 2023cur: never two in the record; said 13 times
+    if period == "auto" and not scored:  # 2023cur: never two in the record; said 13 times
         robots = one_in_auto(robots, looks)
     out = Balance(al, period, state, sure, {t: s for t, s in robots.items() if s > 0}, hidden)
     if out.state == "unclear" and out.docked:
@@ -323,3 +329,67 @@ def assess(station: Station, period: str, t_end: float, tracks: list,
         # 85% of the time (2023cur quals, auto and endgame alike)
         out.state, out.level_assumed = "level", True
     return out
+
+
+def assess(station: Station, period: str, t_end: float, tracks: list, rows: Optional[list] = None,
+           close: Optional[list] = None, teams: Optional[list] = None, score: Optional[list] = None,
+           segments: Optional[dict] = None) -> Balance:
+    """_assess() with two more witnesses: ``score``, the alliance's score box steps, for
+    auto, and ``segments`` (the corner cameras' calibrations) for the endgame. 2023cur, all
+    130 quals: docking calls +12 (odd +9, even +3) and +18 (odd +11, even +7)."""
+    if period == "auto":
+        out = _assess(station, period, t_end, tracks, rows, close, teams, scored=bool(score))
+        return _scored_in_auto(out, t_end, tracks, score) if score else out
+    if segments:
+        tracks, off = _after_buzzer(station.alliance, t_end, tracks, segments)
+        rows = list(rows or []) + [(t_end, t, (F.LENGTH / 2, F.WIDTH / 2)) for t in off for _ in range(3)]
+    return _assess(station, period, t_end, tracks, rows, close, teams)
+
+
+def _scored_in_auto(out: Balance, t_end: float, tracks: list, score: list) -> Balance:
+    """``out`` made to fit the score box: no jump, nobody docked; a jump, exactly one robot
+    did, the one the corner camera saw on the platform in most pictures."""
+    al, n = out.alliance, {}
+    for tr in tracks:
+        if tr.rows and tr.probs and tr.rows[0].alliance == al and tr.rows[0].cam == VIEW[al]:
+            team = max(tr.probs, key=tr.probs.get)
+            if tr.probs[team] >= 0.6:
+                n.setdefault(team, set()).update(s.t for s in tr.rows if abs(s.t - t_end) <= 5.0
+                                                 and s.on_platform and over_platform(s.xy) == al)
+    n = {t: len(v) for t, v in n.items() if v}
+    up = [t for t, s in out.robots.items() if s >= 0.5]
+    if not any(AUTO_JUMP_S[0] <= t - t_end <= AUTO_JUMP_S[1] and d >= 8 and d != 9 for t, d, _total in score):
+        up = []
+    elif len(up) != 1:
+        up = sorted(up or n, key=lambda t: (n.get(t, 0), out.robots.get(t, 0.0)))[-1:]
+    out.robots = {t: max(out.robots.get(t, 0.0), 0.5) if t in up else 0.0 for t in {*out.robots, *up}}
+    if out.level_assumed and not up:
+        out.state, out.level_assumed = "unclear", False
+    elif out.state == "unclear" and up:
+        out.state, out.level_assumed = "level", True
+    return out
+
+
+def _after_buzzer(al: str, t_end: float, tracks: list, segments: dict) -> tuple:
+    """(corner tracks around the buzzer, teams last seen off the station). A half-hidden bumper
+    looks small, so the low corner camera puts robots on the platform behind it: a look that
+    lands on the platform at platform height is on it. Weakly read tracks are no robots."""
+    def settle(s):
+        q = robot_centre(calibrate.at(segments[s.cam], s.t), s.box, BUMPER_Z + F.CS_TOP_Z, reach=20.0)
+        return replace(s, xy=q, on_platform=True) if q is not None and over_platform(q, 0.0) == al else s
+
+    lo, hi = t_end + END_LOOK_S[0] - 0.5, t_end + END_LOOK_S[1]
+    keep, last = [], {}
+    for tr in tracks:
+        if not tr.rows or not tr.probs or tr.rows[0].alliance != al or tr.rows[0].cam != VIEW[al]:
+            continue
+        team = max(tr.probs, key=tr.probs.get)
+        if tr.probs[team] < 0.6:
+            continue
+        near, late = ([s for s in tr.rows if a <= s.t <= hi] for a in (lo, t_end - LAST_OFF_S))
+        clear = [np.mean([s.probs.get(team, 0.0) for s in r if s.probs] or [0.0]) >= CLEAR_READ for r in (near, late)]
+        if near and clear[0]:
+            keep.append(scoring.Track([settle(s) for s in near], tr.logp))
+        if late and clear[1] and (team not in last or late[-1].t > last[team].t):
+            last[team] = settle(late[-1])
+    return keep, [t for t, s in last.items() if not (s.on_platform and over_platform(s.xy) == al)]
