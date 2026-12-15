@@ -177,37 +177,19 @@
   {
    "alliance": "blue",
    "team": "4131",
-   "sure": 0.88,
+   "sure": 0.87,
    "piece": "cube",
    "row": "low",
    "column": 6,
    "period": "teleop",
    "points": 2,
-   "video_s": 33.83,
+   "video_s": 33.93,
    "view": "corner_right",
-   "match_s": 27.3,
+   "match_s": 27.4,
    "evidence": {
     "399": 0.3,
-    "4131": 2.15,
+    "4131": 2.01,
     "9015": 0.0
-   }
-  },
-  {
-   "alliance": "blue",
-   "team": "399",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 8,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 35.14,
-   "view": "corner_right",
-   "match_s": 28.6,
-   "evidence": {
-    "399": 6.26,
-    "4131": 0.01,
-    "9015": 0.01
    }
   },
   {
@@ -226,6 +208,24 @@
     "4788": 0.0,
     "6329": 6.89,
     "9019": 0.0
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "399",
+   "sure": 0.99,
+   "piece": "cube",
+   "row": "low",
+   "column": 8,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 41.74,
+   "view": "corner_right",
+   "match_s": 35.2,
+   "evidence": {
+    "399": 6.23,
+    "4131": 0.03,
+    "9015": 0.03
    }
   },
   {
@@ -357,18 +357,18 @@
   {
    "alliance": "blue",
    "team": "399",
-   "sure": 0.64,
+   "sure": 0.99,
    "piece": "cube",
    "row": "low",
    "column": 5,
    "period": "teleop",
    "points": 2,
-   "video_s": 67.17,
+   "video_s": 68.97,
    "view": "corner_right",
-   "match_s": 60.7,
+   "match_s": 62.5,
    "evidence": {
-    "399": 0.74,
-    "4131": 0.41,
+    "399": 7.15,
+    "4131": 0.11,
     "9015": 0.0
    }
   },
@@ -591,18 +591,18 @@
   {
    "alliance": "blue",
    "team": "399",
-   "sure": 1.0,
+   "sure": 0.96,
    "piece": "cube",
    "row": "low",
    "column": 4,
    "period": "teleop",
    "points": 2,
-   "video_s": 119.12,
+   "video_s": 122.02,
    "view": "corner_right",
-   "match_s": 112.6,
+   "match_s": 115.5,
    "evidence": {
-    "399": 0.25,
-    "4131": 0.0,
+    "399": 5.43,
+    "4131": 0.24,
     "9015": 0.0
    }
   },
@@ -727,6 +727,7 @@
    "engaged": true,
    "points": 12,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "4788": 1.0
    }
@@ -742,6 +743,7 @@
    "engaged": true,
    "points": 10,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "6329": 1.0
    }
@@ -757,6 +759,7 @@
    "engaged": true,
    "points": 12,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "9015": 1.0
    }
@@ -776,6 +779,7 @@
    "hidden": [
     "9015"
    ],
+   "level_assumed": false,
    "looks": {
     "399": 1.0,
     "4131": 1.0
@@ -1002,13 +1006,13 @@
  "corner_pictures": 2193,
  "tracker_used": false,
  "deduced_robots": 0,
- "seconds": 96.7,
+ "seconds": 96.3,
  "stages": {
-  "score box": 6.3,
-  "cameras": 19.7,
-  "robots": 62.6,
-  "grids (beside robots)": 11.6,
-  "charge stations (beside robots)": 7.1,
+  "score box": 6.4,
+  "cameras": 19.6,
+  "robots": 62.3,
+  "grids (beside robots)": 10.3,
+  "charge stations (beside robots)": 7.0,
   "waiting for grids": 0.0,
   "close-ups": 8.0
  },
@@ -1090,11 +1094,11 @@
    "mid": 1,
    "low": 5,
    "points": 19,
-   "cycle_s": 13.9,
+   "cycle_s": 15.1,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "engaged",
-   "unsure": 1
+   "unsure": 0
   },
   "4131": {
    "alliance": "blue",
