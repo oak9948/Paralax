@@ -112,17 +112,21 @@
   },
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
+   "team": "3990",
+   "sure": 1.0,
    "piece": "cube",
    "row": "low",
    "column": 9,
    "period": "teleop",
    "points": 2,
-   "video_s": 25.7,
+   "video_s": 29.7,
    "view": "corner_left",
-   "match_s": 19.2,
-   "evidence": {}
+   "match_s": 23.2,
+   "evidence": {
+    "3990": 0.35,
+    "9019": 0.0,
+    "3489": 0.0
+   }
   },
   {
    "alliance": "red",
@@ -199,6 +203,24 @@
   {
    "alliance": "blue",
    "team": "3847",
+   "sure": 0.99,
+   "piece": "cone",
+   "row": "low",
+   "column": 1,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 50.5,
+   "view": "corner_right",
+   "match_s": 44.0,
+   "evidence": {
+    "5901": 0.03,
+    "8711": 0.03,
+    "3847": 4.96
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "3847",
    "sure": 0.89,
    "piece": "cone",
    "row": "low",
@@ -259,13 +281,13 @@
    "column": 1,
    "period": "teleop",
    "points": 2,
-   "video_s": 65.9,
+   "video_s": 66.1,
    "view": "corner_left",
-   "match_s": 59.4,
+   "match_s": 59.6,
    "evidence": {
     "3990": 0.0,
     "9019": 0.0,
-    "3489": 2.54
+    "3489": 3.5
    }
   },
   {
@@ -446,38 +468,6 @@
   },
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 2,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 121.7,
-   "view": "corner_left",
-   "match_s": 115.2,
-   "evidence": {}
-  },
-  {
-   "alliance": "blue",
-   "team": "3847",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 1,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 123.7,
-   "view": "corner_right",
-   "match_s": 117.2,
-   "evidence": {
-    "5901": 0.0,
-    "8711": 0.0,
-    "3847": 0.26
-   }
-  },
-  {
-   "alliance": "red",
    "team": "3489",
    "sure": 1.0,
    "piece": "cone",
@@ -575,6 +565,7 @@
    "engaged": true,
    "points": 12,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "3990": 1.0
    }
@@ -590,6 +581,7 @@
    "engaged": true,
    "points": 10,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "3489": 1.0
    }
@@ -605,6 +597,7 @@
    "engaged": false,
    "points": 8,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "5901": 1.0
    }
@@ -620,6 +613,7 @@
    "engaged": true,
    "points": 10,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "3847": 1.0
    }
@@ -844,12 +838,12 @@
  "corner_pictures": 2867,
  "tracker_used": false,
  "deduced_robots": 2,
- "seconds": 97.4,
+ "seconds": 98.2,
  "stages": {
   "score box": 6.2,
-  "cameras": 17.4,
-  "robots": 65.8,
-  "grids (beside robots)": 10.6,
+  "cameras": 17.5,
+  "robots": 66.4,
+  "grids (beside robots)": 9.6,
   "charge stations (beside robots)": 6.5,
   "waiting for grids": 0.0,
   "close-ups": 8.0
@@ -872,16 +866,16 @@
  "teams": {
   "3990": {
    "alliance": "red",
-   "pieces": 5,
+   "pieces": 6,
    "auto": 1,
-   "teleop": 4,
+   "teleop": 5,
    "cones": 3,
-   "cubes": 2,
+   "cubes": 3,
    "high": 5,
    "mid": 0,
-   "low": 0,
-   "points": 26,
-   "cycle_s": 18.3,
+   "low": 1,
+   "points": 28,
+   "cycle_s": 16.4,
    "left_community": false,
    "auto_balance": "engaged",
    "endgame_balance": "no",
@@ -915,7 +909,7 @@
    "mid": 4,
    "low": 1,
    "points": 19,
-   "cycle_s": 16.6,
+   "cycle_s": 16.8,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -960,13 +954,13 @@
    "pieces": 5,
    "auto": 2,
    "teleop": 3,
-   "cones": 3,
-   "cubes": 2,
+   "cones": 4,
+   "cubes": 1,
    "high": 1,
    "mid": 2,
    "low": 2,
    "points": 17,
-   "cycle_s": 36.6,
+   "cycle_s": 28.5,
    "left_community": true,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -980,16 +974,16 @@
    [
     "red",
     "low",
-    2,
+    4,
     null,
     "cube"
    ],
    [
-    "red",
+    "blue",
     "low",
-    4,
-    null,
-    "cube"
+    1,
+    "cube",
+    "cone"
    ],
    [
     "blue",
@@ -1031,7 +1025,7 @@
      1
     ],
     "match_pieces": [
-     14,
+     13,
      12
     ],
     "links": [

@@ -475,13 +475,13 @@
    "column": 3,
    "period": "teleop",
    "points": 2,
-   "video_s": 112.3,
+   "video_s": 113.3,
    "view": "corner_right",
-   "match_s": 105.8,
+   "match_s": 106.8,
    "evidence": {
     "6998": 0.0,
     "115": 0.0,
-    "6329": 2.98
+    "6329": 1.57
    }
   },
   {
@@ -921,15 +921,15 @@
  "corner_pictures": 2557,
  "tracker_used": false,
  "deduced_robots": 2,
- "seconds": 120.0,
+ "seconds": 97.6,
  "stages": {
-  "score box": 7.9,
-  "cameras": 25.2,
-  "robots": 76.8,
-  "grids (beside robots)": 15.1,
-  "charge stations (beside robots)": 9.2,
+  "score box": 6.3,
+  "cameras": 17.1,
+  "robots": 66.2,
+  "grids (beside robots)": 9.6,
+  "charge stations (beside robots)": 6.4,
   "waiting for grids": 0.0,
-  "close-ups": 10.1
+  "close-ups": 8.0
  },
  "behind_station": {
   "red": [
