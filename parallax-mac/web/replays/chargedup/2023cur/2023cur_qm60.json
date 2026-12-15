@@ -838,7 +838,32 @@
  },
  "corner_pictures": 2355,
  "tracker_used": false,
- "seconds": 173.7,
+ "deduced_robots": 1,
+ "seconds": 112.5,
+ "stages": {
+  "score box": 6.3,
+  "cameras": 16.8,
+  "robots": 81.2,
+  "grids (beside robots)": 10.9,
+  "charge stations (beside robots)": 6.6,
+  "waiting for grids": 0.0,
+  "close-ups": 8.2
+ },
+ "behind_station": {
+  "red": [
+   6,
+   7,
+   8,
+   9
+  ],
+  "blue": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "set_aside": [],
  "teams": {
   "9153": {
    "alliance": "red",
@@ -1037,20 +1062,5 @@
     "left_community_right": 2
    }
   }
- },
- "behind_station": {
-  "red": [
-   6,
-   7,
-   8,
-   9
-  ],
-  "blue": [
-   1,
-   2,
-   3,
-   4
-  ]
- },
- "set_aside": []
+ }
 }
