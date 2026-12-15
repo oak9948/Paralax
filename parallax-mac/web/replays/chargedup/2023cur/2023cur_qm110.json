@@ -313,13 +313,13 @@
    "column": 1,
    "period": "teleop",
    "points": 2,
-   "video_s": 56.16,
+   "video_s": 57.56,
    "view": "corner_right",
-   "match_s": 50.9,
+   "match_s": 52.3,
    "evidence": {
     "5727": 0.0,
     "3132": 0.0,
-    "3847": 1.72
+    "3847": 1.9
    }
   },
   {
@@ -385,9 +385,9 @@
    "column": 2,
    "period": "teleop",
    "points": 2,
-   "video_s": 72.47,
+   "video_s": 72.57,
    "view": "corner_right",
-   "match_s": 67.2,
+   "match_s": 67.3,
    "evidence": {}
   },
   {
@@ -513,24 +513,6 @@
    }
   },
   {
-   "alliance": "red",
-   "team": "325",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 3,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 106.81,
-   "view": "corner_left",
-   "match_s": 101.5,
-   "evidence": {
-    "3616": 0.0,
-    "8393": 0.0,
-    "325": 0.57
-   }
-  },
-  {
    "alliance": "blue",
    "team": "5727",
    "sure": 1.0,
@@ -582,6 +564,24 @@
     "5727": 0.0,
     "3132": 0.0,
     "3847": 7.85
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "8393",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 3,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 114.82,
+   "view": "corner_left",
+   "match_s": 109.6,
+   "evidence": {
+    "3616": 0.0,
+    "8393": 5.24,
+    "325": 0.0
    }
   },
   {
@@ -647,11 +647,11 @@
    "column": 9,
    "period": "teleop",
    "points": 2,
-   "video_s": 130.53,
+   "video_s": 131.83,
    "view": "corner_right",
-   "match_s": 125.3,
+   "match_s": 126.6,
    "evidence": {
-    "5727": 3.01,
+    "5727": 1.79,
     "3132": 0.0,
     "3847": 0.0
    }
@@ -701,11 +701,11 @@
    "column": 7,
    "period": "teleop",
    "points": 2,
-   "video_s": 144.64,
+   "video_s": 144.84,
    "view": "corner_right",
-   "match_s": 139.4,
+   "match_s": 139.6,
    "evidence": {
-    "5727": 0.17,
+    "5727": 0.19,
     "3132": 0.0,
     "3847": 0.0
    }
@@ -723,6 +723,7 @@
    "engaged": true,
    "points": 12,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "3616": 1.0
    }
@@ -738,6 +739,7 @@
    "engaged": true,
    "points": 10,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "8393": 1.0
    }
@@ -753,6 +755,7 @@
    "engaged": true,
    "points": 12,
    "hidden": [],
+   "level_assumed": false,
    "looks": {
     "3847": 1.0
    }
@@ -771,6 +774,7 @@
    "hidden": [
     "3847"
    ],
+   "level_assumed": false,
    "looks": {
     "3132": 1.0
    }
@@ -1046,15 +1050,15 @@
  "corner_pictures": 2382,
  "tracker_used": false,
  "deduced_robots": 0,
- "seconds": 111.3,
+ "seconds": 97.9,
  "stages": {
-  "score box": 6.3,
-  "cameras": 21.6,
-  "robots": 74.8,
-  "grids (beside robots)": 14.7,
-  "charge stations (beside robots)": 10.5,
+  "score box": 6.2,
+  "cameras": 19.4,
+  "robots": 64.1,
+  "grids (beside robots)": 10.3,
+  "charge stations (beside robots)": 6.9,
   "waiting for grids": 0.0,
-  "close-ups": 8.6
+  "close-ups": 8.2
  },
  "behind_station": {
   "red": [
@@ -1091,16 +1095,16 @@
   },
   "8393": {
    "alliance": "red",
-   "pieces": 3,
+   "pieces": 4,
    "auto": 1,
-   "teleop": 2,
+   "teleop": 3,
    "cones": 1,
-   "cubes": 2,
+   "cubes": 3,
    "high": 2,
    "mid": 0,
-   "low": 1,
-   "points": 13,
-   "cycle_s": 50.9,
+   "low": 2,
+   "points": 15,
+   "cycle_s": 39.5,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -1108,16 +1112,16 @@
   },
   "325": {
    "alliance": "red",
-   "pieces": 11,
+   "pieces": 10,
    "auto": 2,
-   "teleop": 9,
+   "teleop": 8,
    "cones": 7,
-   "cubes": 4,
+   "cubes": 3,
    "high": 5,
    "mid": 4,
-   "low": 2,
-   "points": 43,
-   "cycle_s": 13.2,
+   "low": 1,
+   "points": 41,
+   "cycle_s": 15.3,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -1134,7 +1138,7 @@
    "mid": 4,
    "low": 3,
    "points": 40,
-   "cycle_s": 13.7,
+   "cycle_s": 14.3,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -1168,7 +1172,7 @@
    "mid": 2,
    "low": 1,
    "points": 9,
-   "cycle_s": 58.0,
+   "cycle_s": 56.6,
    "left_community": false,
    "auto_balance": "engaged",
    "endgame_balance": "engaged",
