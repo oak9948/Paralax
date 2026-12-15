@@ -737,6 +737,24 @@
    "team": "5687",
    "sure": 1.0,
    "piece": "cube",
+   "row": "low",
+   "column": 5,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 152.05,
+   "view": "corner_right",
+   "match_s": 146.0,
+   "evidence": {
+    "3749": 0.0,
+    "115": 0.0,
+    "5687": 9.08
+   }
+  },
+  {
+   "alliance": "blue",
+   "team": "5687",
+   "sure": 1.0,
+   "piece": "cube",
    "row": "mid",
    "column": 5,
    "period": "teleop",
@@ -830,7 +848,7 @@
  },
  "links": {
   "red": 5,
-  "blue": 5
+  "blue": 6
  },
  "score_box": {
   "red": [
@@ -1122,6 +1140,25 @@
     "5687": 1.92
    },
    "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  },
+  {
+   "alliance": "blue",
+   "team": "5687",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 2,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 139.64,
+   "view": "corner_right",
+   "match_s": 133.6,
+   "evidence": {
+    "3749": 0.0,
+    "115": 0.0,
+    "5687": 0.64
+   },
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
   }
  ],
  "teams": {
@@ -1212,16 +1249,16 @@
   },
   "5687": {
    "alliance": "blue",
-   "pieces": 7,
+   "pieces": 8,
    "auto": 1,
-   "teleop": 6,
+   "teleop": 7,
    "cones": 4,
-   "cubes": 3,
+   "cubes": 4,
    "high": 3,
    "mid": 3,
-   "low": 1,
-   "points": 27,
-   "cycle_s": 19.8,
+   "low": 2,
+   "points": 29,
+   "cycle_s": 19.7,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -1229,7 +1266,7 @@
   }
  },
  "official": {
-  "node_right": 50,
+  "node_right": 49,
   "node_total": 54,
   "node_wrong": [
    [
@@ -1252,6 +1289,13 @@
     4,
     "cone",
     null
+   ],
+   [
+    "blue",
+    "low",
+    5,
+    null,
+    "cube"
    ],
    [
     "blue",
@@ -1288,11 +1332,11 @@
      3
     ],
     "match_pieces": [
-     20,
+     21,
      20
     ],
     "links": [
-     5,
+     6,
      5
     ],
     "left_community_right": 0

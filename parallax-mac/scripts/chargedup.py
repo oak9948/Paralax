@@ -11,6 +11,12 @@
         Alliance when its key is set. The app does this by itself for every 2023
         match it tracks.
 
+    .venv/bin/python scripts/chargedup.py reconclude 2023cur
+        After a rule changes: every match kept in data/obs/<event>/ (score saves
+        what it saw there) is concluded again in seconds, without the video. It
+        rewrites the scored results and each tracked replay's chargedup.json (with
+        its tracker's robots).
+
     .venv/bin/python scripts/chargedup.py teams 2023cur
         Table of every team over the event's analysed matches.
 
@@ -71,6 +77,61 @@ def score(match_key: str, video: str) -> None:
           f"{o['dock_total']}, level {o['level_right']}/{o['level_total']}  -> {out.relative_to(REPO)}")
 
 
+def reconclude(event: str) -> None:
+    import pickle
+    import sqlite3
+    import cv2
+    from web.chargedup import job, match, nodes
+    d = REPO / "data" / "obs" / event
+    try:
+        from web import tba
+        official = {m["key"]: m for m in asyncio.run(tba.get_event_matches(event))}
+    except Exception as e:               # offline or no key: the copy kept with the observations
+        cached = d / "tba.json"
+        official = {m["key"]: m for m in json.loads(cached.read_text())} if cached.is_file() else {}
+        print(f"The Blue Alliance: {type(e).__name__}; " + ("using the copy in data/obs" if official else "no comparison"))
+    tracked = {}
+    db = REPO / "frc_scorer.db"
+    if db.is_file():
+        con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
+        try:
+            for rid, key, video in con.execute("SELECT id, match_key, source_video_path FROM replays "
+                                               "WHERE event_key = ? ORDER BY created_at", (event,)):
+                if (REPLAYS / str(rid) / job.FILE).is_file():
+                    tracked[key] = (REPLAYS / str(rid), video)    # the newest, as summary.results() reads
+        finally:
+            con.close()
+    tot = {"node": [0, 0], "dock": [0, 0], "level": [0, 0]}
+    done = [0, 0]
+    for p in sorted(d.glob(f"{event}_*.pkl")):
+        with open(p, "rb") as fh:
+            obs = pickle.load(fh)
+        key, off = obs["match_key"], official.get(obs["match_key"])
+        if obs.get("traces"):            # the pieces from the grid readings, with today's rules
+            obs["fills"] = nodes.fills(obs["traces"], obs["clock"]["start"])
+        res = match.conclude(dict(obs), official=off)
+        job.save(res, REPLAYS / "chargedup" / event / f"{key}.json")
+        done[0] += 1
+        for k, v in tot.items():
+            if res.get("official"):
+                v[0] += res["official"][f"{k}_right"]; v[1] += res["official"][f"{k}_total"]
+        if key in tracked:
+            folder, video = tracked[key]
+            cap = cv2.VideoCapture(str(video))
+            fps = cap.get(cv2.CAP_PROP_FPS)
+            cap.release()
+            if not fps:                  # the tracker's frames are numbered in the video's frames
+                print(f"{key}: tracked replay left as it was (cannot open {video} for its frame rate)")
+                continue
+            meta = json.loads((folder / "meta.json").read_text())
+            job.save(match.conclude(dict(obs), match.tracker_rows(meta, fps), off), folder / job.FILE)
+            done[1] += 1
+    print(f"{done[0]} matches concluded again ({done[1]} tracked replays too)")
+    if tot["node"][1]:
+        print("  ".join(f"{k} {a}/{n} ({100 * a / n:.1f}%)" for k, (a, n) in
+                        zip(("grid spots", "docked", "level"), tot.values()) if n))
+
+
 def teams(event: str) -> None:
     from web.chargedup import summary
     e = summary.event(event, REPLAYS)
@@ -100,7 +161,8 @@ def live(a) -> None:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name, args in (("calibrate", ("event", "video")), ("score", ("match_key", "video")), ("teams", ("event",))):
+    for name, args in (("calibrate", ("event", "video")), ("score", ("match_key", "video")),
+                       ("reconclude", ("event",)), ("teams", ("event",))):
         p = sub.add_parser(name)
         for a in args:
             p.add_argument(a)
@@ -118,7 +180,7 @@ def main(argv=None) -> None:
     from dotenv import load_dotenv
     load_dotenv(REPO / ".env")
     {"calibrate": lambda: calibrate(a.event, a.video), "score": lambda: score(a.match_key, a.video),
-     "teams": lambda: teams(a.event), "live": lambda: live(a)}[a.cmd]()
+     "reconclude": lambda: reconclude(a.event), "teams": lambda: teams(a.event), "live": lambda: live(a)}[a.cmd]()
 
 
 if __name__ == "__main__":

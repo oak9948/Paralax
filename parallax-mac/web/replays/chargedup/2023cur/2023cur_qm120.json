@@ -1011,6 +1011,25 @@
    "match_s": 135.1,
    "evidence": {},
    "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  },
+  {
+   "alliance": "blue",
+   "team": "6652",
+   "sure": 0.92,
+   "piece": "cube",
+   "row": "low",
+   "column": 2,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 146.65,
+   "view": "corner_right",
+   "match_s": 140.6,
+   "evidence": {
+    "6652": 1.77,
+    "302": 0.15,
+    "2370": 0.0
+   },
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
   }
  ],
  "teams": {

@@ -134,11 +134,19 @@ def test_a_node_takes_the_piece_that_was_seen_longer():
     assert [f.piece for f in nodes.fills([a, b])] == ["cube"]
 
 
-def test_a_floor_node_needs_a_longer_look():
-    a = trace("........XXXX##", "cube")
-    assert nodes.find_fill(a) is not None
+def test_a_floor_piece_seen_briefly_before_robots_hide_it_counts():
+    a = trace("........XXX#####", "cube")
     a.row = "B"
-    assert nodes.find_fill(a) is None
+    assert [f.t_filled for f in nodes.fills([a])] == [pytest.approx(8.0)]
+    assert nodes.find_fill(trace("........X#######")) is None     # under 2 s: not enough
+
+
+def test_a_floor_piece_that_comes_and_goes_is_not_counted():
+    a = trace("....XX.XX.XX.XX", "cube")
+    a.row = "B"
+    f = nodes.find_fill(a)
+    assert f is not None and f.sure < nodes.FLOOR_SURE
+    assert nodes.fills([a]) == []
 
 
 def test_colour_behind_the_grid_is_not_a_piece():

@@ -651,6 +651,24 @@
    }
   },
   {
+   "alliance": "red",
+   "team": "2370",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 8,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 127.7,
+   "view": "corner_left",
+   "match_s": 121.7,
+   "evidence": {
+    "2370": 0.7,
+    "4270": 0.0,
+    "449": 0.0
+   }
+  },
+  {
    "alliance": "blue",
    "team": "9085",
    "sure": 0.75,
@@ -1100,15 +1118,15 @@
  "teams": {
   "2370": {
    "alliance": "red",
-   "pieces": 6,
+   "pieces": 7,
    "auto": 1,
-   "teleop": 5,
+   "teleop": 6,
    "cones": 4,
-   "cubes": 2,
+   "cubes": 3,
    "high": 2,
    "mid": 3,
-   "low": 1,
-   "points": 22,
+   "low": 2,
+   "points": 24,
    "cycle_s": 17.6,
    "left_community": false,
    "auto_balance": "no",
@@ -1202,7 +1220,7 @@
   }
  },
  "official": {
-  "node_right": 51,
+  "node_right": 52,
   "node_total": 54,
   "node_wrong": [
    [
@@ -1211,13 +1229,6 @@
     1,
     null,
     "cube"
-   ],
-   [
-    "red",
-    "low",
-    8,
-    "cube",
-    null
    ],
    [
     "blue",
@@ -1239,7 +1250,7 @@
      4
     ],
     "match_pieces": [
-     24,
+     25,
      24
     ],
     "links": [

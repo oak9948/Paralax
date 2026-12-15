@@ -219,8 +219,10 @@ def watch_segments(video, segments: dict, crops: dict, t0: float, t1: float, hz:
 FILLED = {"cone": 0.45, "cube": 0.45}    # share of the patch in the piece's colour
 EMPTY_LOOK = 0.60
 FLOOR_SURE = 0.80                        # of the later looks that must agree, floor only
-MIN_FILLED_S = {"T": 2.0, "M": 2.0, "B": 7.0}   # time a piece must be seen on the node; on
-#                                          the floor robots, shadows and loose pieces pass by
+MIN_FILLED_S = {"T": 2.0, "M": 2.0, "B": 2.0}   # time a piece must be seen on the node. The
+# floor used to need 7 s (robots, shadows and loose pieces pass by), but a piece put there late is
+# soon hidden by robots; FLOOR_SURE keeps out what comes and goes (2023cur, all 130 quals: floor
+# spots wrong 262 -> 235; 2 s chosen on the odd quals, +9 on the even ones)
 
 
 @dataclass

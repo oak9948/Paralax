@@ -24,8 +24,8 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
-**The whole event** (all 130 quals): grid spots 6,724 / 7,020 (95.8%; floor spots alone 2,078 / 2,340, 88.8%), each
-robot docked or not 1,419 / 1,560 (91.0%), charge station level or not 456 / 469 (97.2%).
+**The whole event** (all 130 quals): grid spots 6,751 / 7,020 (96.2%; floor spots alone 2,105 / 2,340, 90.0%), each
+robot docked or not 1,419 / 1,560 (91.0%), charge station level or not 456 / 469 (97.2%), links 173 / 260 (66.5%).
 
 These rules came from looking at where it went wrong:
 
@@ -44,15 +44,21 @@ These rules came from looking at where it went wrong:
   (it was 10 cm either way and 14 cm sideways; a tipped cone still counts up to 10 cm either way). What turned up further
   out was mostly a tipped cone or a loose piece in front of the grid. Chosen on the odd quals; with all 130 re-scored,
   floor spots wrong 273 -> 262 (odd quals -1, even quals -10).
+- **A floor piece needs 2 seconds in view, not 7.** Most floor pieces missed had been seen, but only briefly: they
+  were put there late and robots soon hid them. The longer wait was meant for robots, shadows and loose pieces passing
+  by, and the check that later looks agree (80%) already keeps those out. Chosen on the odd quals (+18), checked on the
+  even ones (+9): floor spots wrong 262 -> 235 (missed 154 -> 109, not there 72 -> 88), links 166 -> 173 of 260.
 
-The most frequent mistakes now are floor pieces missed: red floor spots 8 and 9 (21 and 17 times, behind the red charge
-station) and blue floor spots 1 and 3 (15 and 14 times). Of the 262 floor spots wrong, 154 are pieces missed, 72
-pieces that were not there and 36 the wrong piece.
+The most frequent mistakes now: blue floor spots 1 and 3 (28 and 22 times), red floor spots 8 and 9 (19 each, behind
+the red charge station). Of the 235 floor spots wrong, 109 are pieces missed, 88 pieces that were not there and 38 the
+wrong piece; high and mid spots are wrong 34 times in all.
 
 **Trying a rule takes seconds.** `scripts/chargedup.py score` keeps what it saw in `data/obs/<event>/`, and
 `scripts/chargedup_lab.py` concludes every saved match again with the rules as they are now and compares it with The
 Blue Alliance (all 130 Curie quals in 7 s; it reproduces the scored results exactly). Matches are split once: a rule is
-chosen on one part and kept only if it also helps on the other.
+chosen on one part and kept only if it also helps on the other. Once a rule is kept, `scripts/chargedup.py reconclude
+<event>` writes every saved match's result again with it (12 s for Curie, tracked replays included), so nothing has to
+be re-scored from the video.
 
 Who scored a piece is in no official record. Checked by eye, without seeing the answer, on 24 random pieces from two
 matches (qm33, qm42): 21 of the 22 that could be judged were right. The miss was a robot reaching diagonally past a

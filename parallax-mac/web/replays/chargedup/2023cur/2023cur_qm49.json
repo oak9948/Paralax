@@ -215,6 +215,24 @@
    "evidence": {}
   },
   {
+   "alliance": "red",
+   "team": "7042",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 9,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 60.9,
+   "view": "corner_left",
+   "match_s": 53.4,
+   "evidence": {
+    "7042": 0.15,
+    "840": 0.0,
+    "333": 0.0
+   }
+  },
+  {
    "alliance": "blue",
    "team": "9016",
    "sure": 1.0,
@@ -395,6 +413,24 @@
    }
   },
   {
+   "alliance": "red",
+   "team": "333",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 8,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 120.9,
+   "view": "corner_left",
+   "match_s": 113.4,
+   "evidence": {
+    "7042": 0.0,
+    "840": 0.0,
+    "333": 3.63
+   }
+  },
+  {
    "alliance": "blue",
    "team": "9016",
    "sure": 1.0,
@@ -558,7 +594,7 @@
   "2945": false
  },
  "links": {
-  "red": 2,
+  "red": 3,
   "blue": 5
  },
  "score_box": {
@@ -781,15 +817,15 @@
  "teams": {
   "7042": {
    "alliance": "red",
-   "pieces": 1,
+   "pieces": 2,
    "auto": 1,
-   "teleop": 0,
-   "cones": 0,
+   "teleop": 1,
+   "cones": 1,
    "cubes": 1,
    "high": 1,
    "mid": 0,
-   "low": 0,
-   "points": 6,
+   "low": 1,
+   "points": 8,
    "cycle_s": null,
    "left_community": false,
    "auto_balance": "no",
@@ -815,16 +851,16 @@
   },
   "333": {
    "alliance": "red",
-   "pieces": 4,
+   "pieces": 5,
    "auto": 1,
-   "teleop": 3,
+   "teleop": 4,
    "cones": 2,
-   "cubes": 2,
+   "cubes": 3,
    "high": 3,
    "mid": 1,
-   "low": 0,
-   "points": 19,
-   "cycle_s": 44.3,
+   "low": 1,
+   "points": 21,
+   "cycle_s": 33.5,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -883,24 +919,9 @@
   }
  },
  "official": {
-  "node_right": 52,
+  "node_right": 54,
   "node_total": 54,
-  "node_wrong": [
-   [
-    "red",
-    "low",
-    8,
-    "cube",
-    null
-   ],
-   [
-    "red",
-    "low",
-    9,
-    "cone",
-    null
-   ]
-  ],
+  "node_wrong": [],
   "dock_right": 12,
   "dock_total": 12,
   "dock_wrong": [],
@@ -913,11 +934,11 @@
      3
     ],
     "match_pieces": [
-     9,
+     11,
      11
     ],
     "links": [
-     2,
+     3,
      3
     ],
     "left_community_right": 0

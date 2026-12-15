@@ -641,6 +641,42 @@
     "9016": 0.0,
     "4010": 0.0
    }
+  },
+  {
+   "alliance": "red",
+   "team": "302",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 9,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 138.1,
+   "view": "corner_left",
+   "match_s": 132.1,
+   "evidence": {
+    "302": 2.0,
+    "7021": 0.0,
+    "2199": 0.0
+   }
+  },
+  {
+   "alliance": "red",
+   "team": "2199",
+   "sure": 1.0,
+   "piece": "cone",
+   "row": "low",
+   "column": 7,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 141.5,
+   "view": "corner_left",
+   "match_s": 135.5,
+   "evidence": {
+    "302": 0.0,
+    "7021": 0.0,
+    "2199": 3.17
+   }
   }
  ],
  "balance": [
@@ -961,20 +997,55 @@
    4
   ]
  },
- "set_aside": [],
+ "set_aside": [
+  {
+   "alliance": "blue",
+   "team": "6995",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 1,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 137.1,
+   "view": "corner_right",
+   "match_s": 131.1,
+   "evidence": {
+    "6995": 0.16,
+    "9016": 0.0,
+    "4010": 0.0
+   },
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  },
+  {
+   "alliance": "blue",
+   "team": null,
+   "sure": 0.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 2,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 145.7,
+   "view": "corner_right",
+   "match_s": 139.7,
+   "evidence": {},
+   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
+  }
+ ],
  "teams": {
   "302": {
    "alliance": "red",
-   "pieces": 5,
+   "pieces": 6,
    "auto": 1,
-   "teleop": 4,
-   "cones": 4,
+   "teleop": 5,
+   "cones": 5,
    "cubes": 1,
    "high": 2,
    "mid": 3,
-   "low": 0,
-   "points": 20,
-   "cycle_s": 23.8,
+   "low": 1,
+   "points": 22,
+   "cycle_s": 23.5,
    "left_community": false,
    "auto_balance": "docked",
    "endgame_balance": "engaged",
@@ -999,16 +1070,16 @@
   },
   "2199": {
    "alliance": "red",
-   "pieces": 5,
+   "pieces": 6,
    "auto": 1,
-   "teleop": 4,
-   "cones": 3,
+   "teleop": 5,
+   "cones": 4,
    "cubes": 2,
    "high": 2,
    "mid": 3,
-   "low": 0,
-   "points": 20,
-   "cycle_s": 21.4,
+   "low": 1,
+   "points": 22,
+   "cycle_s": 24.1,
    "left_community": false,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -1073,9 +1144,9 @@
    [
     "red",
     "low",
-    9,
-    "cone",
-    null
+    7,
+    null,
+    "cone"
    ],
    [
     "blue",
@@ -1111,7 +1182,7 @@
      3
     ],
     "match_pieces": [
-     17,
+     19,
      18
     ],
     "links": [
