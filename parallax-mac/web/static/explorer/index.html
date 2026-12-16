@@ -65,7 +65,7 @@ const ic={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1
 const svg=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
 const ROWS=['high','mid','low'],cap=s=>s[0].toUpperCase()+s.slice(1),pc=(a,b)=>b?Math.round(100*a/b)+'%':'–',clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 let D,E,route=['home'],focus=null,sortBy=null,db=null,checks={},timer=0;
-const link=(...p)=>'#'+[E.year,...p].join('-'),M=n=>E.matches.find(m=>m.n==n),R=t=>E.teams.find(x=>x.team==t),is23=()=>E.year===2023;
+const eid=e=>D.events.find(x=>x.year===e.year)===e?e.year:e.key,link=(...p)=>'#'+[eid(E),...p].join('-'),M=n=>E.matches.find(m=>m.n==n),R=t=>E.teams.find(x=>x.team==t),is23=()=>E.year===2023;
 const team=t=>`<a class="${t===D.team?'us':''}" href="${link('robot',t)}">${esc(t)}</a>`;
 const alliances=m=>['red','blue'].map(a=>`<div class="al"><b><span class="dot ${a[0]}"></span>${cap(a)}</b><span>${m[a].map(team).join(' · ')}</span></div>`).join('');
 const meter=(label,a,b,txt)=>`<div class="m"><span>${label}</span><b>${txt||a+' of '+b}</b><i style="order:${innerWidth>820?-1:0};${innerWidth>820?'grid-column:2;grid-row:1':''}"><u style="width:${b?100*a/b:0}%"></u></i></div>`;
@@ -189,11 +189,11 @@ function piece(m,i){const p=m.pieces[i],w=m.wrong.find(x=>x[0]===p.al&&x[1]===p.
   for(const b of $('dlg').querySelectorAll('[data-say]'))b.onclick=async()=>{const v={said:p.team||'',is:b.dataset.say,at:new Date().toISOString()},k=id(m,p),old=checks[k];checks[k]=v;piece(m,i);try{await db.doc('checks/'+k).set(v)}catch{old?checks[k]=old:delete checks[k];piece(m,i);$('said').textContent="That didn't save. Try again."}}}
 
 const V={home,matches,match,robots,robot,accuracy,compare};
-function draw(keep){clearInterval(timer);timer=0;const[v,a]=route;$('events').innerHTML=D.events.map(e=>`<a class="pill" href="#${e.year}-home"${e===E?' aria-current="true"':''}>${e.year} ${esc(e.name.replace(' Division',''))}</a>`).join('');
+function draw(keep){clearInterval(timer);timer=0;const[v,a]=route;$('events').innerHTML=D.events.map(e=>`<a class="pill" href="#${eid(e)}-home"${e===E?' aria-current="true"':''}>${e.year} ${esc(e.name.replace(' Division',''))}</a>`).join('');
   const cur={match:'matches',robot:'robots'}[v]||v;$('nav').innerHTML=['home','matches','robots','accuracy','compare'].map(k=>`<a href="${link(k)}"${k===cur?' aria-current="page"':''}>${svg(k)}${cap(k)}</a>`).join('');
   $('view').innerHTML=(V[v]||home)(a);charts();if(!keep){$('main').scrollTop=0;scrollTo(0,0)}}
 function charts(){const[v,a]=route;if($('line'))drawLine();if($('field')){drawField();$('time').oninput=drawField;$('play').onclick=()=>{if(timer){clearInterval(timer);timer=0;$('play').textContent='Play';return}$('play').textContent='Pause';timer=setInterval(()=>{const t=$('time');t.value=+t.value>=+t.max?0:+t.value+1;drawField()},200)}}if($('cols')){drawCols(a);drawStrips(a)}if($('heatmap'))drawHeat(a)}
-function go(){const p=location.hash.slice(1).split('-'),e=D.events.find(e=>e.year==p[0]);E=e||E||D.events[0];const r=e&&V[p[1]]?p.slice(1):['home'];if(r.join()!==route.join()||e)focus=null;route=r;$('hits').hidden=true;draw()}
+function go(){const p=location.hash.slice(1).split('-'),e=D.events.find(e=>eid(e)==p[0]);E=e||E||D.events[0];const r=e&&V[p[1]]?p.slice(1):['home'];if(r.join()!==route.join()||e)focus=null;route=r;$('hits').hidden=true;draw()}
 $('view').onclick=e=>{const q=e.target.closest('[data-cell]');if(q)return showCell(q.dataset.cell);const b=e.target.closest('[data-focus],[data-sort],[data-piece]');if(!b)return;const d=b.dataset;
   if(d.focus){focus=focus===d.focus?null:d.focus;const t=$('time')?.value,y=$('main').scrollTop,w=scrollY;draw(true);$('main').scrollTop=y;scrollTo(0,w);if(t&&$('time')){$('time').value=t;drawField()}}else if(d.sort){sortBy=d.sort;draw(true)}else piece(M(d.m||route[1]),+d.piece)};
 $('view').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-cell]')){e.preventDefault();showCell(e.target.dataset.cell)}if((e.key==='Enter'||e.key===' ')&&e.target.matches('circle[data-piece]')){e.preventDefault();piece(M(e.target.dataset.m),+e.target.dataset.piece)}};

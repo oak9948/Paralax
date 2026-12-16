@@ -199,6 +199,9 @@ def pictures(event: str, match: dict) -> bool:
     return True
 
 
+TUNED = {**TUNED, "2023cur": {*TUNED.get("2023cur", ()), *(f"qm{n}" for n in range(1, 131, 2))}}   # rules are chosen on the odd quals
+
+
 def event_2023(event: str, tba_matches: dict, with_pictures: bool) -> dict:
     from web.chargedup import summary
     got = summary.results(event, REPLAYS)
