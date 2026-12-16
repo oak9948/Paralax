@@ -188,6 +188,9 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
     segs["main"] = [calibrate.Segment(0.0, 1e9, bases["main"], 0)]   # no tag is big enough to decode there
     done("cameras")
     log(f"[chargedup] grid tags decoded: {tags}")
+    blind = {cam for cam, v in tags.items() if not any(v)}       # turned away from its grid (2023gal qm34)
+    for cam in sorted(blind):
+        log(f"[chargedup] {cam} never saw a grid tag: its grid is watched in the main view")
     if any(len(v) > 1 for v in tags.values()):
         log("[chargedup] a corner camera was knocked during the match: calibrated before and after")
 
@@ -195,7 +198,8 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
 
     def grids_and_stations():            # the processor's work, while the robot pass keeps the GPU busy
         a = time.time()
-        side_s["traces"] = nodes.watch_segments(video, segs, crops, t0, clock["end"] + 2)
+        side_s["traces"] = nodes.watch_segments(video, {c: s for c, s in segs.items() if c not in blind}, crops, t0,
+                                                clock["end"] + 2)
         fl = nodes.fills(side_s["traces"], clock["start"])
         b = time.time()
         st = balance.watch_segments(video, segs, crops, masks, looks, t0, t1)
@@ -207,6 +211,7 @@ def observe(match_key: str, video, roster: dict, device: Optional[str] = None,
         log("[chargedup] watching the grids and charge stations; reading robots in the corner views")
         cp = corner_pass or robots.CornerPass(device)
         seen = cp.run(video, segs, crops, roster, t0, t1, masks=masks)
+        seen = [s for s in seen if s.cam not in blind]           # where its robots are is not known
         done("robots")
         fills, stations = side.result()
     traces = side_s.pop("traces")

@@ -29,6 +29,7 @@ BAND_TOP_Z = {"M": 26.125 * F.IN, "T": 45.875 * F.IN}    # white bands on the co
 TAG_SCALE = 3                         # the tags are ~20 px: upsample before decoding
 TAG_MIN_MARGIN = 40.0
 MIN_TAGS = 2
+MOVED_M = 2.0                         # a corner camera further off than this is a wrong solution
 MOVE_PX, MOVE_LOOKS = 3.0, 3          # the cameras sway by a pixel or two
 
 
@@ -254,7 +255,8 @@ def repose(cal: CameraCalibration, tags: dict) -> tuple:
     lens = dict(f=cal.K[0, 0], cx=cal.K[0, 2], cy=cal.K[1, 2], k1=cal.D[0], k2=cal.D[1])
     new = solve(tag_points(tags), lens, (cal.rvec, cal.tvec), cal.image_size, fit_lens=False)
     moved = float(np.linalg.norm(camera_xyz(new) - camera_xyz(cal)))
-    return (new, len(tags)) if new.rms_error < 2.0 and moved < 0.6 else (cal, len(tags))
+    far = MOVED_M if len(tags) > MIN_TAGS else 0.6      # three tags leave no doubt: 2023gal's red camera
+    return (new, len(tags)) if new.rms_error < 2.0 and moved < far else (cal, len(tags))     # stood 0.7 m off from qual 73
 
 
 # ------------------------------------------------------- main camera re-aimed

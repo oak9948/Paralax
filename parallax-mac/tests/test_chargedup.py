@@ -534,3 +534,14 @@ def test_in_auto_the_score_box_says_whether_a_robot_docked():
     b = lambda: B.Balance("blue", "auto", "level", 1.0, {"1": 0.9, "2": 0.6})
     assert B._scored_in_auto(b(), 20.0, [], [(22.0, 12, 30)]).docked == ["1"]
     assert B._scored_in_auto(b(), 20.0, [], [(12.0, 12, 30), (21.0, 6, 36)]).docked == []
+
+
+def test_a_corner_camera_that_was_moved_far_is_followed_when_three_tags_say_so():
+    near = C._look_at([8.4, 8.3, 0.75], [15.7, 2.5, 0.6])
+    far = C._look_at([8.55, 7.55, 0.75], [15.7, 2.5, 0.6])
+    K, D = np.array([[1130, 0, 465], [0, 1130, 250], [0, 0, 1.0]]), np.zeros(5)
+    cal = lambda p: CameraCalibration(K=K, D=D, rvec=p[0].reshape(3, 1), tvec=p[1].reshape(3, 1), image_size=(931, 446),
+                                      field_season=C.LAYOUT, mode="pinhole", rms_error=0.0)
+    see = lambda ids: {i: cv2.projectPoints(F.tag_corners(i, C._tags()[i]["t"]), far[0], far[1], K, D)[0].reshape(-1, 2) for i in ids}
+    assert np.allclose(C.camera_xyz(C.repose(cal(near), see((1, 2, 3)))[0]), [8.55, 7.55, 0.75], atol=0.05)
+    assert C.camera_xyz(C.repose(cal(near), see((1, 2)))[0])[1] == pytest.approx(8.3)     # two tags: not sure enough
