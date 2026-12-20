@@ -454,8 +454,8 @@
   },
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "1868",
+   "sure": 1.0,
    "piece": "cone",
    "row": "high",
    "column": 3,
@@ -464,7 +464,11 @@
    "video_s": 92.7,
    "view": "corner_right",
    "match_s": 86.7,
-   "evidence": {}
+   "evidence": {
+    "6652": 0.0,
+    "1868": 0.11,
+    "2791": 0.0
+   }
   },
   {
    "alliance": "red",
@@ -586,8 +590,8 @@
   },
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
+   "team": "5687",
+   "sure": 1.0,
    "piece": "cube",
    "row": "low",
    "column": 5,
@@ -596,7 +600,11 @@
    "video_s": 115.1,
    "view": "corner_left",
    "match_s": 109.1,
-   "evidence": {}
+   "evidence": {
+    "8046": 0.0,
+    "5687": 2.45,
+    "1771": 0.0
+   }
   },
   {
    "alliance": "blue",
@@ -708,8 +716,8 @@
   },
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
+   "team": "5687",
+   "sure": 1.0,
    "piece": "cone",
    "row": "mid",
    "column": 7,
@@ -718,7 +726,11 @@
    "video_s": 141.3,
    "view": "corner_left",
    "match_s": 135.3,
-   "evidence": {}
+   "evidence": {
+    "8046": 0.0,
+    "5687": 0.07,
+    "1771": 0.0
+   }
   },
   {
    "alliance": "red",
@@ -1108,16 +1120,16 @@
   },
   "5687": {
    "alliance": "red",
-   "pieces": 7,
+   "pieces": 9,
    "auto": 1,
-   "teleop": 6,
-   "cones": 5,
-   "cubes": 2,
+   "teleop": 8,
+   "cones": 6,
+   "cubes": 3,
    "high": 3,
-   "mid": 3,
-   "low": 1,
-   "points": 27,
-   "cycle_s": 16.8,
+   "mid": 4,
+   "low": 2,
+   "points": 32,
+   "cycle_s": 16.2,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
@@ -1159,16 +1171,16 @@
   },
   "1868": {
    "alliance": "blue",
-   "pieces": 7,
+   "pieces": 8,
    "auto": 2,
-   "teleop": 5,
-   "cones": 5,
+   "teleop": 6,
+   "cones": 6,
    "cubes": 2,
-   "high": 6,
+   "high": 7,
    "mid": 1,
    "low": 0,
-   "points": 35,
-   "cycle_s": 18.8,
+   "points": 40,
+   "cycle_s": 18.9,
    "left_community": true,
    "auto_balance": "no",
    "endgame_balance": "no",

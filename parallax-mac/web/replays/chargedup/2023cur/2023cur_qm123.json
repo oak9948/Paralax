@@ -112,8 +112,8 @@
   },
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
+   "team": "6995",
+   "sure": 1.0,
    "piece": "cone",
    "row": "high",
    "column": 3,
@@ -125,7 +125,7 @@
    "evidence": {
     "5940": 0.0,
     "818": 0.0,
-    "6995": 0.02
+    "6995": 0.63
    }
   },
   {
@@ -252,8 +252,8 @@
   },
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "5901",
+   "sure": 0.79,
    "piece": "cone",
    "row": "high",
    "column": 3,
@@ -262,7 +262,11 @@
    "video_s": 60.06,
    "view": "corner_right",
    "match_s": 53.1,
-   "evidence": {}
+   "evidence": {
+    "6586": 0.01,
+    "9219": 0.01,
+    "5901": 0.08
+   }
   },
   {
    "alliance": "red",
@@ -935,15 +939,15 @@
   },
   "6995": {
    "alliance": "red",
-   "pieces": 4,
-   "auto": 0,
+   "pieces": 5,
+   "auto": 1,
    "teleop": 4,
-   "cones": 4,
+   "cones": 5,
    "cubes": 0,
-   "high": 2,
+   "high": 3,
    "mid": 1,
    "low": 1,
-   "points": 15,
+   "points": 21,
    "cycle_s": 25.5,
    "left_community": true,
    "auto_balance": "no",
@@ -986,16 +990,16 @@
   },
   "5901": {
    "alliance": "blue",
-   "pieces": 7,
+   "pieces": 8,
    "auto": 1,
-   "teleop": 6,
-   "cones": 4,
+   "teleop": 7,
+   "cones": 5,
    "cubes": 3,
-   "high": 6,
+   "high": 7,
    "mid": 0,
    "low": 1,
-   "points": 33,
-   "cycle_s": 15.5,
+   "points": 38,
+   "cycle_s": 14.3,
    "left_community": null,
    "auto_balance": "engaged",
    "endgame_balance": "no",

@@ -180,8 +180,8 @@
   },
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "3341",
+   "sure": 0.92,
    "piece": "cube",
    "row": "low",
    "column": 5,
@@ -190,7 +190,11 @@
    "video_s": 32.73,
    "view": "corner_right",
    "match_s": 25.7,
-   "evidence": {}
+   "evidence": {
+    "4392": 0.0,
+    "5414": 0.03,
+    "3341": 0.37
+   }
   },
   {
    "alliance": "red",
@@ -554,8 +558,8 @@
   },
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
+   "team": "7220",
+   "sure": 0.91,
    "piece": "cone",
    "row": "mid",
    "column": 7,
@@ -564,7 +568,11 @@
    "video_s": 147.05,
    "view": "corner_left",
    "match_s": 140.0,
-   "evidence": {}
+   "evidence": {
+    "7220": 0.5,
+    "2199": 0.02,
+    "3008": 0.02
+   }
   },
   {
    "alliance": "red",
@@ -888,16 +896,16 @@
  "teams": {
   "7220": {
    "alliance": "red",
-   "pieces": 3,
+   "pieces": 4,
    "auto": 0,
-   "teleop": 3,
-   "cones": 2,
+   "teleop": 4,
+   "cones": 3,
    "cubes": 1,
    "high": 1,
-   "mid": 2,
+   "mid": 3,
    "low": 0,
-   "points": 11,
-   "cycle_s": 40.1,
+   "points": 14,
+   "cycle_s": 32.1,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -973,16 +981,16 @@
   },
   "3341": {
    "alliance": "blue",
-   "pieces": 3,
+   "pieces": 4,
    "auto": 0,
-   "teleop": 3,
+   "teleop": 4,
    "cones": 0,
-   "cubes": 3,
+   "cubes": 4,
    "high": 1,
    "mid": 0,
-   "low": 2,
-   "points": 9,
-   "cycle_s": 15.4,
+   "low": 3,
+   "points": 11,
+   "cycle_s": 14.7,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",

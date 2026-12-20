@@ -58,8 +58,8 @@
   },
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "9219",
+   "sure": 0.91,
    "piece": "cube",
    "row": "mid",
    "column": 2,
@@ -68,7 +68,11 @@
    "video_s": 7.7,
    "view": "corner_right",
    "match_s": 0.7,
-   "evidence": {}
+   "evidence": {
+    "818": 0.02,
+    "9219": 0.41,
+    "333": 0.02
+   }
   },
   {
    "alliance": "red",
@@ -1030,8 +1034,8 @@
  "set_aside": [
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "9219",
+   "sure": 1.0,
    "piece": "cube",
    "row": "low",
    "column": 3,
@@ -1040,7 +1044,11 @@
    "video_s": 148.7,
    "view": "corner_right",
    "match_s": 141.7,
-   "evidence": {},
+   "evidence": {
+    "818": 0.0,
+    "9219": 0.15,
+    "333": 0.0
+   },
    "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
   }
  ],
@@ -1119,15 +1127,15 @@
   },
   "9219": {
    "alliance": "blue",
-   "pieces": 0,
-   "auto": 0,
+   "pieces": 1,
+   "auto": 1,
    "teleop": 0,
    "cones": 0,
-   "cubes": 0,
+   "cubes": 1,
    "high": 0,
-   "mid": 0,
+   "mid": 1,
    "low": 0,
-   "points": 0,
+   "points": 4,
    "cycle_s": null,
    "left_community": null,
    "auto_balance": "no",

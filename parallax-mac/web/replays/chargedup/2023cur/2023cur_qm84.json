@@ -112,8 +112,8 @@
   },
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
+   "team": "7021",
+   "sure": 1.0,
    "piece": "cube",
    "row": "low",
    "column": 6,
@@ -122,7 +122,11 @@
    "video_s": 25.73,
    "view": "corner_left",
    "match_s": 18.2,
-   "evidence": {}
+   "evidence": {
+    "7021": 0.35,
+    "6998": 0.0,
+    "9219": 0.0
+   }
   },
   {
    "alliance": "red",
@@ -865,8 +869,8 @@
   },
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "6348",
+   "sure": 0.96,
    "piece": "cube",
    "row": "low",
    "column": 1,
@@ -877,7 +881,7 @@
    "match_s": 140.7,
    "evidence": {
     "649": 0.0,
-    "6348": 0.03,
+    "6348": 0.09,
     "7565": 0.0
    },
    "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
@@ -897,16 +901,16 @@
  "teams": {
   "7021": {
    "alliance": "red",
-   "pieces": 8,
+   "pieces": 9,
    "auto": 1,
-   "teleop": 7,
+   "teleop": 8,
    "cones": 4,
-   "cubes": 4,
+   "cubes": 5,
    "high": 7,
    "mid": 0,
-   "low": 1,
-   "points": 38,
-   "cycle_s": 15.5,
+   "low": 2,
+   "points": 40,
+   "cycle_s": 15.4,
    "left_community": null,
    "auto_balance": "docked",
    "endgame_balance": "engaged",

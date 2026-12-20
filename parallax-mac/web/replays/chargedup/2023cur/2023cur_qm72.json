@@ -238,8 +238,8 @@
   },
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "3310",
+   "sure": 1.0,
    "piece": "cube",
    "row": "low",
    "column": 3,
@@ -248,7 +248,11 @@
    "video_s": 42.14,
    "view": "corner_right",
    "match_s": 36.1,
-   "evidence": {}
+   "evidence": {
+    "3990": 0.0,
+    "3310": 1.77,
+    "6998": 0.0
+   }
   },
   {
    "alliance": "blue",
@@ -1119,16 +1123,16 @@
   },
   "3310": {
    "alliance": "blue",
-   "pieces": 10,
+   "pieces": 11,
    "auto": 2,
-   "teleop": 8,
+   "teleop": 9,
    "cones": 7,
-   "cubes": 3,
+   "cubes": 4,
    "high": 4,
    "mid": 3,
-   "low": 3,
-   "points": 37,
-   "cycle_s": 13.8,
+   "low": 4,
+   "points": 39,
+   "cycle_s": 13.6,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",

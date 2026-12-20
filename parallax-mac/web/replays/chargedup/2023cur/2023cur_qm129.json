@@ -1057,8 +1057,8 @@
  "set_aside": [
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "6647",
+   "sure": 1.0,
    "piece": "cube",
    "row": "low",
    "column": 1,
@@ -1067,7 +1067,11 @@
    "video_s": 139.84,
    "view": "corner_right",
    "match_s": 134.8,
-   "evidence": {},
+   "evidence": {
+    "115": 0.0,
+    "180": 0.0,
+    "6647": 0.55
+   },
    "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
   }
  ],

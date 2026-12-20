@@ -126,8 +126,8 @@
   },
   {
    "alliance": "blue",
-   "team": null,
-   "sure": 0.0,
+   "team": "1708",
+   "sure": 1.0,
    "piece": "cube",
    "row": "low",
    "column": 6,
@@ -138,7 +138,7 @@
    "match_s": 9.2,
    "evidence": {
     "2714": 0.0,
-    "1708": 0.05,
+    "1708": 0.83,
     "968": 0.0
    }
   },
@@ -284,8 +284,8 @@
   },
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
+   "team": "7197",
+   "sure": 1.0,
    "piece": "cone",
    "row": "low",
    "column": 4,
@@ -294,7 +294,11 @@
    "video_s": 57.9,
    "view": "corner_left",
    "match_s": 50.4,
-   "evidence": {}
+   "evidence": {
+    "5010": 0.0,
+    "7197": 0.28,
+    "4451": 0.0
+   }
   },
   {
    "alliance": "blue",
@@ -406,8 +410,8 @@
   },
   {
    "alliance": "red",
-   "team": null,
-   "sure": 0.0,
+   "team": "5010",
+   "sure": 0.53,
    "piece": "cone",
    "row": "high",
    "column": 7,
@@ -416,7 +420,11 @@
    "video_s": 86.8,
    "view": "corner_left",
    "match_s": 79.3,
-   "evidence": {}
+   "evidence": {
+    "5010": 0.07,
+    "7197": 0.03,
+    "4451": 0.03
+   }
   },
   {
    "alliance": "blue",
@@ -1124,33 +1132,33 @@
  "teams": {
   "5010": {
    "alliance": "red",
-   "pieces": 9,
+   "pieces": 10,
    "auto": 1,
-   "teleop": 8,
-   "cones": 7,
+   "teleop": 9,
+   "cones": 8,
    "cubes": 2,
-   "high": 3,
+   "high": 4,
    "mid": 4,
    "low": 2,
-   "points": 32,
-   "cycle_s": 16.5,
+   "points": 37,
+   "cycle_s": 17.2,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
-   "unsure": 0
+   "unsure": 1
   },
   "7197": {
    "alliance": "red",
-   "pieces": 4,
+   "pieces": 5,
    "auto": 2,
-   "teleop": 2,
-   "cones": 4,
+   "teleop": 3,
+   "cones": 5,
    "cubes": 0,
    "high": 0,
    "mid": 0,
-   "low": 4,
-   "points": 10,
-   "cycle_s": 65.6,
+   "low": 5,
+   "points": 12,
+   "cycle_s": 45.3,
    "left_community": true,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -1192,15 +1200,15 @@
   },
   "1708": {
    "alliance": "blue",
-   "pieces": 4,
-   "auto": 1,
+   "pieces": 5,
+   "auto": 2,
    "teleop": 3,
    "cones": 0,
-   "cubes": 4,
+   "cubes": 5,
    "high": 1,
    "mid": 1,
-   "low": 2,
-   "points": 13,
+   "low": 3,
+   "points": 16,
    "cycle_s": 38.3,
    "left_community": true,
    "auto_balance": "no",

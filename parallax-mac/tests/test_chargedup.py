@@ -545,3 +545,14 @@ def test_a_corner_camera_that_was_moved_far_is_followed_when_three_tags_say_so()
     see = lambda ids: {i: cv2.projectPoints(F.tag_corners(i, C._tags()[i]["t"]), far[0], far[1], K, D)[0].reshape(-1, 2) for i in ids}
     assert np.allclose(C.camera_xyz(C.repose(cal(near), see((1, 2, 3)))[0]), [8.55, 7.55, 0.75], atol=0.05)
     assert C.camera_xyz(C.repose(cal(near), see((1, 2)))[0])[1] == pytest.approx(8.3)     # two tags: not sure enough
+
+
+def test_a_piece_with_nobody_close_by_goes_to_the_robot_that_was_there_a_little_earlier():
+    fill = nodes.Fill("blue", "T", 4, "cube", 60.0, 59.5, 60.2, 50, 1.0)
+    y = F.node_y(4)
+    early = scoring.Track()
+    for k in range(8):                       # 5 s before the cube showed, half a metre to the side
+        early.add(seen(55.0 + 0.2 * k, (1.6, y + 0.5), SURE))
+    assert scoring._who(fill, [early])[0] is None
+    assert scoring.who(fill, [early])[0] == "1"
+    assert scoring.who(fill, [])[0] is None

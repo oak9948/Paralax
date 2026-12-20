@@ -14,6 +14,10 @@ BEFORE_S, AFTER_S = 3.0, 0.4          # looks at who is there: around the fill's
 REACH_Y_M = 0.40                      # sideways offset (1 sigma) of a robot scoring on a node
 REACH_WALL_M = (1.0, 3.0)             # robot centre, distance from the alliance wall
 SURE_SHARE = 0.75                     # of the evidence for the best team
+# Nobody near the node then: look wider, from 6 s before to 2 s after, 0.6 m to the side and
+# 3.5 m out. Checked against BREAD's own scouting of 2023 Curie: pieces given to the right
+# robot 88.3% -> 90.1% on the odd quals, where it was chosen, 85.5% -> 89.4% on the even ones.
+WIDE = (6.0, 2.0, 0.60, 3.5)
 
 
 @dataclass
@@ -90,7 +94,7 @@ class Score:
 UNNAMED = "?"                         # evidence for a robot nobody could name
 
 
-def who(f: Fill, tracks: list, tracker_rows: Optional[list] = None, teams: Optional[list] = None) -> tuple:
+def _who(f: Fill, tracks: list, tracker_rows: Optional[list] = None, teams: Optional[list] = None) -> tuple:
     """(team or None, share, {team: weight}, pictures). ``tracks``: link().
     ``tracker_rows``: match.tracker_rows() of the main tracker, used when the
     corner view saw nobody there. A robot it could not name counts as evidence
@@ -144,6 +148,21 @@ def who(f: Fill, tracks: list, tracker_rows: Optional[list] = None, teams: Optio
         return None, 0.0, ev, n
     share = ev[best] / tot
     return (best if share >= 0.5 else None), float(share), ev, n
+
+
+def who(f: Fill, tracks: list, tracker_rows: Optional[list] = None, teams: Optional[list] = None) -> tuple:
+    """_who(), and when it names nobody, _who() looking further around the node (WIDE)."""
+    got = _who(f, tracks, tracker_rows, teams)
+    if got[0] is not None:
+        return got
+    global BEFORE_S, AFTER_S, REACH_Y_M, REACH_WALL_M
+    keep = BEFORE_S, AFTER_S, REACH_Y_M, REACH_WALL_M
+    BEFORE_S, AFTER_S, REACH_Y_M, REACH_WALL_M = WIDE[0], WIDE[1], WIDE[2], (REACH_WALL_M[0], WIDE[3])
+    try:
+        wide = _who(f, tracks, tracker_rows, teams)
+    finally:
+        BEFORE_S, AFTER_S, REACH_Y_M, REACH_WALL_M = keep
+    return wide if wide[0] is not None else got
 
 
 def links(nodes: set) -> int:
