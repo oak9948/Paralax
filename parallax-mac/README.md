@@ -18,7 +18,7 @@ training.
 > [docs/CHARGED-UP-2023.md](docs/CHARGED-UP-2023.md). Browse the results by match and robot at `/explorer`.
 
 > **BREAD's AI scout**: how Parallax compares with Akash Rangaswamy's tracker, and how often it gives a piece to the
-> right robot against BREAD's own scouting (recall 91.3%, precision 93.5%): [docs/BREAD-AI-SCOUT.md](docs/BREAD-AI-SCOUT.md).
+> right robot against BREAD's own scouting (recall 94.1%, precision 94.7%): [docs/BREAD-AI-SCOUT.md](docs/BREAD-AI-SCOUT.md).
 
 Built by FRC Team 2102 (Team Paradox) during the 2026 REBUILT season. It's a
 work in progress: detection, location and identity work well; per-robot

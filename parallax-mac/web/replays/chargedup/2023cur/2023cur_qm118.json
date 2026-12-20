@@ -112,7 +112,7 @@
   },
   {
    "alliance": "blue",
-   "team": null,
+   "team": "4131",
    "sure": 0.0,
    "piece": "cube",
    "row": "mid",
@@ -180,8 +180,8 @@
   },
   {
    "alliance": "blue",
-   "team": "4131",
-   "sure": 0.87,
+   "team": "399",
+   "sure": 0.13,
    "piece": "cube",
    "row": "low",
    "column": 6,
@@ -378,8 +378,8 @@
   },
   {
    "alliance": "blue",
-   "team": "399",
-   "sure": 0.94,
+   "team": "4131",
+   "sure": 0.03,
    "piece": "cube",
    "row": "low",
    "column": 9,
@@ -1101,24 +1101,24 @@
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
-   "unsure": 0
+   "unsure": 1.0
   },
   "4131": {
    "alliance": "blue",
-   "pieces": 8,
-   "auto": 1,
+   "pieces": 9,
+   "auto": 2,
    "teleop": 7,
    "cones": 5,
-   "cubes": 3,
+   "cubes": 4,
    "high": 7,
-   "mid": 0,
+   "mid": 1,
    "low": 1,
-   "points": 38,
-   "cycle_s": 17.7,
+   "points": 42,
+   "cycle_s": 17.3,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
-   "unsure": 0
+   "unsure": 2.0
   },
   "9015": {
    "alliance": "blue",

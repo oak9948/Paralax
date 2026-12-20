@@ -27,7 +27,7 @@ does about the same things, and what would bring the two together.
 | Robots | 6 robots, whole match, paths, position estimated while hidden | 6 robots, whole match, paths; hidden robots carried through occlusions |
 | Names | bumper numbers, plus the broadcast's side cameras | bumper numbers; for 2023 read in the two corner cameras, plus process of elimination |
 | Pieces, alliance-wide | about 1% off (2026 fuel) | 2023 grid spots right: 97.1% on Curie (130 quals), 97.3% on Galileo (17 quals) |
-| Pieces, per robot | about 10% off; nearest robot; Q20: 97% | 2023 Curie against BREAD's own scouting: recall 91.3%, precision 93.5% (see below) |
+| Pieces, per robot | about 10% off; nearest robot; Q20: 97% | 2023 Curie against BREAD's own scouting: recall 94.1%, precision 94.7% (see below) |
 | Games | 2026 REBUILT; REEFSCAPE and CHARGED UP pieces started | 2026 REBUILT (2102's), 2023 CHARGED UP (this copy); 2102 added REEFSCAPE coral since |
 | Speed | ~20 min a match on a 1080 Ti, near real time on a 4080 | 2023 scoring ~100 s a match on a Mac mini M4; full tracking ~8 min a match |
 | Cameras | broadcast; two 4K tripod cameras planned | broadcast only; works out cameras that were re-aimed, moved or turned away, and videos that skip |
@@ -45,23 +45,32 @@ the scouts saw; **precision**, over every piece Parallax gave a robot. Recall al
 the pieces nobody was seen scoring to a random robot of the alliance raises it as much as a good rule does. Precision
 and the mean miss per robot-match (both ways) show the difference.
 
-As the explorer shows it (with the main tracker's robots in the 89 matches it has tracked): **recall 91.3%, precision
-93.5%**, mean miss 0.88 pieces a robot-match; 85.5% also with the right type, row and period. 25 of 1,411 pieces went
-to no robot.
+As the explorer shows it (with the main tracker's robots in the 89 matches it has tracked): **recall 94.1%, precision
+94.7%**, mean miss 0.65 pieces a robot-match; 88.9% also with the right type, row and period. Every piece goes to a
+robot.
 
-The change follows Akash's rule: a piece goes to the robot that was there. When nobody stood at the node while the piece
-appeared, Parallax now looks wider (6 s before to 2 s after, 0.6 m to the side, 3.5 m out) instead of leaving it
-unnamed. Corner cameras alone, chosen on the odd quals, checked on the even ones:
+Three rules decide it after the corner cameras' evidence, each chosen on the odd quals and checked on the even ones
+(corner cameras alone below):
+
+1. Akash's rule, a piece goes to the robot that was there: when nobody stood at the node while the piece appeared,
+   look wider (6 s before to 2 s after, 0.6 m to the side, 3.5 m out).
+2. One piece at a time: a 2023 robot holds one game piece, so two pieces credited to one robot less than 4 s apart are
+   one too many; the one with less evidence goes to a teammate (the one with evidence there, else the one that could
+   have been at the node).
+3. A piece nobody was seen scoring goes to the teammate that could most easily have been at the node, driving 3 m/s
+   between where it was seen; a robot not seen at all then (most often the one whose number nobody could read) first.
 
 | | recall (odd / even) | precision (odd / even) | miss a robot-match (odd / even) |
 |---|---|---|---|
 | before | 88.3% / 85.5% | 96.0% / 94.0% | 0.92 / 1.12 |
-| the wider look | 90.1% / 89.4% | 94.5% / 92.1% | 0.90 / 1.03 |
-| control: those pieces to a random robot | ~91.5% / ~89.9% | ~92.7% / ~89.6% | ~0.94 / ~1.16 |
+| rule 1 | 90.1% / 89.4% | 94.5% / 92.1% | 0.90 / 1.03 |
+| rules 1-3 | 93.1% / 94.1% | 94.3% / 93.8% | 0.74 / 0.68 |
+| control: rule 1, 2 and those pieces to a random robot | ~92.7% / ~93.6% | ~94.0% / ~93.4% | ~0.80 / ~0.74 |
 
-A real but small gain: 2 to 4 more pieces in 100 credited right for 1.5 to 2 points of precision, and a smaller miss,
-where a random guess has the same recall but less precision and a larger miss. What is left is spread over many teams, a
-little worse in auto (84%) than in teleop (88%).
+Recall alone flatters naming every piece: giving the unnamed pieces to a random robot raises it about as much as rule 1
+does. Precision and the miss (both ways) tell them apart: rules 1-3 beat the random control on all three, on both halves.
+Rule 2 is the clearest gain (alone: precision 95.4% / 95.3%, miss 0.81 / 0.68). Found by an agent working against the
+scouts with a random control; values around the chosen ones gain alike (one piece: 3-6 s; speed: 1.5-6 m/s).
 
 ## What would bring his code in
 
@@ -69,11 +78,14 @@ little worse in auto (84%) than in teleop (88%).
   Vasista's public accounts were searched). A repository invite or a copy would do; also the retrained detector's
   weights and the side-camera calibration.
 - The same matches run through both: his results for Cow Palace Q11 and Q20 (paths, pieces, who scored), and Parallax
-  run on those videos, to compare robot by robot. His per-robot "10%" and Parallax's 91.3% / 93.5% are on different games and
+  run on those videos, to compare robot by robot. His per-robot "10%" and Parallax's 94.1% / 94.7% are on different games and
   different checks.
 - For the tripod cameras: Parallax would need a way to calibrate a camera in the stands from the field and to line its
   video up with the broadcast (the score box clock on one, a light or sound on both). None of that exists yet.
-- For the collision checker: robot sizes. Measured from the corner cameras, the narrowest and widest bumper outlines
-  did not match BREAD's own 2023 robot (0.85 x 0.88 m with bumpers, from its code): a box often holds one face of the
-  bumper. Sizes need a better measure, and more robots of known size to check it on, before an auto collision check
-  can be trusted.
+- For the collision checker: robot sizes. Two ways were tried on Curie's corner cameras and neither is good enough.
+  The widths of a robot's bumper boxes over a match: a box often holds only one face of the bumper. The boxes of a
+  robot squared up to the grid while it scores, whose heading is then known: the cameras see the grid from 26 to 52
+  degrees only, too narrow to tell length from width, though their sum is right (BREAD's 2023 robot: 1.72 m against
+  1.73 m from its code). As one square-equivalent size, BREAD's robot comes out at 0.84 m (0.85 x 0.88 m with
+  bumpers), but some others at 0.44-0.53 m, which no 2023 robot is. Pit scouting's measurements would be the safer
+  source of sizes; Parallax has the auto paths a collision check needs.

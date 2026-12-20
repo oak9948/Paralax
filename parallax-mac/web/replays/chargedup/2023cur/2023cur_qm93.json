@@ -112,8 +112,8 @@
   },
   {
    "alliance": "red",
-   "team": "2637",
-   "sure": 1.0,
+   "team": "8426",
+   "sure": 0.0,
    "piece": "cube",
    "row": "low",
    "column": 8,
@@ -310,8 +310,8 @@
   },
   {
    "alliance": "blue",
-   "team": "1403",
-   "sure": 0.87,
+   "team": "4003",
+   "sure": 0.07,
    "piece": "cube",
    "row": "low",
    "column": 9,
@@ -364,8 +364,8 @@
   },
   {
    "alliance": "red",
-   "team": "8426",
-   "sure": 1.0,
+   "team": "2637",
+   "sure": 0.0,
    "piece": "cube",
    "row": "low",
    "column": 2,
@@ -634,8 +634,8 @@
   },
   {
    "alliance": "blue",
-   "team": "4003",
-   "sure": 0.55,
+   "team": "1403",
+   "sure": 0.44,
    "piece": "cube",
    "row": "mid",
    "column": 2,
@@ -1019,8 +1019,8 @@
  "set_aside": [
   {
    "alliance": "blue",
-   "team": "4788",
-   "sure": 0.51,
+   "team": "4003",
+   "sure": 0.12,
    "piece": "cube",
    "row": "low",
    "column": 2,
@@ -1038,8 +1038,8 @@
   },
   {
    "alliance": "blue",
-   "team": "4788",
-   "sure": 0.51,
+   "team": "1403",
+   "sure": 0.37,
    "piece": "cube",
    "row": "low",
    "column": 3,
@@ -1057,8 +1057,8 @@
   },
   {
    "alliance": "blue",
-   "team": "4788",
-   "sure": 1.0,
+   "team": "1403",
+   "sure": 0.0,
    "piece": "cube",
    "row": "low",
    "column": 4,
@@ -1098,11 +1098,11 @@
    "mid": 0,
    "low": 6,
    "points": 12,
-   "cycle_s": 10.1,
+   "cycle_s": 15.7,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
-   "unsure": 0
+   "unsure": 1.0
   },
   "8426": {
    "alliance": "red",
@@ -1119,7 +1119,7 @@
    "left_community": null,
    "auto_balance": "engaged",
    "endgame_balance": "engaged",
-   "unsure": 0
+   "unsure": 1.0
   },
   "6652": {
    "alliance": "red",
@@ -1163,14 +1163,14 @@
    "cones": 4,
    "cubes": 5,
    "high": 4,
-   "mid": 4,
-   "low": 1,
-   "points": 36,
-   "cycle_s": 18.7,
+   "mid": 3,
+   "low": 2,
+   "points": 35,
+   "cycle_s": 17.2,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
-   "unsure": 2
+   "unsure": 2.0
   },
   "1403": {
    "alliance": "blue",
@@ -1180,14 +1180,14 @@
    "cones": 6,
    "cubes": 1,
    "high": 4,
-   "mid": 2,
-   "low": 1,
-   "points": 29,
-   "cycle_s": 16.7,
+   "mid": 3,
+   "low": 0,
+   "points": 30,
+   "cycle_s": 16.9,
    "left_community": null,
    "auto_balance": "engaged",
    "endgame_balance": "engaged",
-   "unsure": 0
+   "unsure": 1.0
   }
  },
  "official": {

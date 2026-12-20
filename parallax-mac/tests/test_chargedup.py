@@ -556,3 +556,26 @@ def test_a_piece_with_nobody_close_by_goes_to_the_robot_that_was_there_a_little_
     assert scoring._who(fill, [early])[0] is None
     assert scoring.who(fill, [early])[0] == "1"
     assert scoring.who(fill, [])[0] is None
+
+
+def test_a_robot_scores_one_piece_at_a_time_so_the_doubtful_second_goes_to_a_teammate():
+    fill = lambda col, t: nodes.Fill("blue", "T", col, "cone", t, t - 0.5, t + 0.2, 50, 1.0)
+    sure = scoring.Score(fill(0, 10.0), "teleop", 0.0, 5, "1", 1.0, {"1": 3.0}, 5)
+    doubtful = scoring.Score(fill(2, 12.0), "teleop", 0.0, 5, "1", 0.7, {"1": 1.0, "2": 0.5}, 3)
+    scoring.one_at_a_time([sure, doubtful], {"blue": ["1", "2", "3"]}, {})
+    assert (sure.team, doubtful.team) == ("1", "2")
+
+
+def test_a_piece_nobody_was_seen_scoring_goes_to_the_robot_that_could_have_been_there():
+    f = nodes.Fill("blue", "M", 3, "cone", 50.0, 49.0, 50.5, 50, 1.0)
+    piece = scoring.Score(f, "teleop", 0.0, 3, None, 0.0, {}, 0)
+    at_node = (F.GRID_DEPTH + F.ROBOT_HALF_M, F.node_y(3))
+    seen = {"1": np.array([[47.0, 11.0, 2.0], [53.0, 11.5, 2.0]]),
+            "2": np.array([[46.0, at_node[0] + 1.0, at_node[1]], [54.0, at_node[0] + 1.5, at_node[1]]]),
+            "3": np.array([[47.0, 12.0, 6.0], [53.0, 12.5, 6.0]])}
+    scoring.nobody_seen([piece], {"blue": ["1", "2", "3"]}, seen)
+    assert piece.team == "2"
+    piece.team = None                         # a robot never seen then could have been anywhere: the
+    del seen["1"]                             # one whose number nobody could read, most often
+    scoring.nobody_seen([piece], {"blue": ["1", "2", "3"]}, seen)
+    assert piece.team == "1"

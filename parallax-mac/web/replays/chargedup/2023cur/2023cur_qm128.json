@@ -1005,7 +1005,7 @@
  "set_aside": [
   {
    "alliance": "blue",
-   "team": null,
+   "team": "449",
    "sure": 0.0,
    "piece": "cube",
    "row": "low",
@@ -1020,7 +1020,7 @@
   },
   {
    "alliance": "blue",
-   "team": null,
+   "team": "449",
    "sure": 0.0,
    "piece": "cube",
    "row": "low",

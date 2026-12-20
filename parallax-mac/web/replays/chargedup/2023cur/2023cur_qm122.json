@@ -76,8 +76,8 @@
   },
   {
    "alliance": "blue",
-   "team": "3284",
-   "sure": 0.93,
+   "team": "5414",
+   "sure": 0.02,
    "piece": "cube",
    "row": "low",
    "column": 2,
@@ -112,7 +112,7 @@
   },
   {
    "alliance": "blue",
-   "team": null,
+   "team": "3284",
    "sure": 0.0,
    "piece": "cube",
    "row": "low",
@@ -126,7 +126,7 @@
   },
   {
    "alliance": "red",
-   "team": null,
+   "team": "2791",
    "sure": 0.0,
    "piece": "cube",
    "row": "low",
@@ -266,8 +266,8 @@
   },
   {
    "alliance": "red",
-   "team": "4766",
-   "sure": 0.66,
+   "team": "2791",
+   "sure": 0.21,
    "piece": "cube",
    "row": "low",
    "column": 1,
@@ -887,37 +887,37 @@
  "teams": {
   "4766": {
    "alliance": "red",
-   "pieces": 6,
+   "pieces": 5,
    "auto": 0,
-   "teleop": 6,
+   "teleop": 5,
    "cones": 0,
-   "cubes": 6,
+   "cubes": 5,
    "high": 3,
    "mid": 0,
-   "low": 3,
-   "points": 21,
-   "cycle_s": 16.4,
+   "low": 2,
+   "points": 19,
+   "cycle_s": 25.2,
    "left_community": true,
    "auto_balance": "engaged",
    "endgame_balance": "engaged",
-   "unsure": 1
+   "unsure": 0
   },
   "2791": {
    "alliance": "red",
-   "pieces": 3,
+   "pieces": 5,
    "auto": 1,
-   "teleop": 2,
+   "teleop": 4,
    "cones": 3,
-   "cubes": 0,
+   "cubes": 2,
    "high": 3,
    "mid": 0,
-   "low": 0,
-   "points": 16,
-   "cycle_s": 99.1,
+   "low": 2,
+   "points": 20,
+   "cycle_s": 29.0,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "no",
-   "unsure": 0
+   "unsure": 2.0
   },
   "6998": {
    "alliance": "red",
@@ -938,20 +938,20 @@
   },
   "5414": {
    "alliance": "blue",
-   "pieces": 8,
-   "auto": 0,
+   "pieces": 9,
+   "auto": 1,
    "teleop": 8,
    "cones": 4,
-   "cubes": 4,
+   "cubes": 5,
    "high": 3,
    "mid": 5,
-   "low": 0,
-   "points": 30,
+   "low": 1,
+   "points": 33,
    "cycle_s": 14.2,
    "left_community": null,
    "auto_balance": "engaged",
    "endgame_balance": "no",
-   "unsure": 0
+   "unsure": 1.0
   },
   "3284": {
    "alliance": "blue",
@@ -968,7 +968,7 @@
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
-   "unsure": 0
+   "unsure": 1
   },
   "7042": {
    "alliance": "blue",
