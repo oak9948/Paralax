@@ -11,9 +11,12 @@ so a robot is judged only where its alliance's scouts add up to what The Blue Al
 recorded: in every row and piece type (--agree rows), or in number (--agree count, the
 default: scouts often put a piece in the wrong row, rarely miss one).
 
-Pieces credited right: for each robot, piece type, row and period, the smaller of the
-two counts, summed, over all pieces the scouts saw. The sheet holds people's names,
-so keep it out of the repository."""
+Per robot, the smaller of the scouts' count and Parallax's is the pieces it got right.
+Recall: those over every piece the scouts saw. Precision: over every piece Parallax gave
+a robot. Recall alone rewards naming every piece: giving the pieces nobody was seen
+scoring to a random robot of the alliance raises it as much as a good rule does, and
+lowers precision. The mean miss per robot counts both ways. The sheet holds people's
+names, so keep it out of the repository."""
 from __future__ import annotations
 
 import argparse
@@ -156,10 +159,12 @@ def main(argv=None) -> None:
         return
     print(f"pieces scored by these alliances: {t['alliance_pieces']}; Parallax named a robot for {t['ours_named']} "
           f"and left {t['ours_unnamed']} unnamed")
-    print(f"credited to the right robot (type, row and period): {t['right']}/{t['scouted']} = {t['right'] / t['scouted']:.1%}")
-    print(f"right number of pieces per robot, any row:          {t['right_count']}/{t['scouted']} = {t['right_count'] / t['scouted']:.1%}")
-    print(f"robots with exactly the scouts' count: {t['exact_robot']}/{n} = {t['exact_robot'] / n:.1%}; "
-          f"mean miss {t['abs_err'] / n:.2f} pieces a robot-match")
+    named = t["ours_named"]
+    print(f"recall, pieces credited to the right robot:      {t['right_count']}/{t['scouted']} = {t['right_count'] / t['scouted']:.1%}")
+    print(f"precision, pieces it credited that were right:   {t['right_count']}/{named} = {t['right_count'] / max(1, named):.1%}")
+    print(f"recall with the right type, row and period too:  {t['right']}/{t['scouted']} = {t['right'] / t['scouted']:.1%}")
+    print(f"mean miss {t['abs_err'] / n:.2f} pieces a robot-match; robots with exactly the scouts' count: "
+          f"{t['exact_robot']}/{n} = {t['exact_robot'] / n:.1%}")
     if a.by_team:
         for tm, v in sorted(team_t.items(), key=lambda kv: kv[1]["right"] / max(1, kv[1]["scouted"])):
             if v["scouted"]:

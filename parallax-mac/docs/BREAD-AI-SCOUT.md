@@ -27,7 +27,7 @@ does about the same things, and what would bring the two together.
 | Robots | 6 robots, whole match, paths, position estimated while hidden | 6 robots, whole match, paths; hidden robots carried through occlusions |
 | Names | bumper numbers, plus the broadcast's side cameras | bumper numbers; for 2023 read in the two corner cameras, plus process of elimination |
 | Pieces, alliance-wide | about 1% off (2026 fuel) | 2023 grid spots right: 97.1% on Curie (130 quals), 97.3% on Galileo (17 quals) |
-| Pieces, per robot | about 10% off; nearest robot; Q20: 97% | 2023 Curie against BREAD's own scouting: 91.1% to the right robot (see below) |
+| Pieces, per robot | about 10% off; nearest robot; Q20: 97% | 2023 Curie against BREAD's own scouting: recall 91.3%, precision 93.5% (see below) |
 | Games | 2026 REBUILT; REEFSCAPE and CHARGED UP pieces started | 2026 REBUILT (2102's), 2023 CHARGED UP (this copy); 2102 added REEFSCAPE coral since |
 | Speed | ~20 min a match on a 1080 Ti, near real time on a 4080 | 2023 scoring ~100 s a match on a Mac mini M4; full tracking ~8 min a match |
 | Cameras | broadcast; two 4K tripod cameras planned | broadcast only; works out cameras that were re-aimed, moved or turned away, and videos that skip |
@@ -40,20 +40,28 @@ Houston Championship (sheet "ARCHIVE 2023 Champs- Scouting Spreadsheet - Match P
 judges alliances whose scouts add up to what The Blue Alliance recorded (81 alliances, 243 robot-matches, 1,411 pieces;
 the sheet itself stays off GitHub: it has scouts' names).
 
-| Pieces given to the right robot | corner cameras only, before | corner cameras only, now | as the explorer shows it |
-|---|---|---|---|
-| right count per robot, any row | 87.0% | 89.8% | 91.1% |
-| same, where the scouts were right on every row too (43 alliances) | 86.7% | 89.0% | 90.5% |
-| right type, row and period too | 81.6% | 84.1% | 85.4% |
-| pieces left unnamed | 112 | 47 | 25 |
+Per robot, the smaller of the scouts' count and Parallax's is what it got right. **Recall** is that over every piece
+the scouts saw; **precision**, over every piece Parallax gave a robot. Recall alone flatters naming every piece: giving
+the pieces nobody was seen scoring to a random robot of the alliance raises it as much as a good rule does. Precision
+and the mean miss per robot-match (both ways) show the difference.
 
-"As the explorer shows it" uses the main tracker's robots too, in the 89 matches it has tracked so far; the other
-columns use the corner cameras alone, in all of them.
+As the explorer shows it (with the main tracker's robots in the 89 matches it has tracked): **recall 91.3%, precision
+93.5%**, mean miss 0.88 pieces a robot-match; 85.5% also with the right type, row and period. 25 of 1,411 pieces went
+to no robot.
 
 The change follows Akash's rule: a piece goes to the robot that was there. When nobody stood at the node while the piece
 appeared, Parallax now looks wider (6 s before to 2 s after, 0.6 m to the side, 3.5 m out) instead of leaving it
-unnamed. Chosen on the odd quals (88.3% -> 90.1%), checked on the even ones (85.5% -> 89.4%). What is left is spread
-over many teams, a little worse in auto (84%) than in teleop (88%).
+unnamed. Corner cameras alone, chosen on the odd quals, checked on the even ones:
+
+| | recall (odd / even) | precision (odd / even) | miss a robot-match (odd / even) |
+|---|---|---|---|
+| before | 88.3% / 85.5% | 96.0% / 94.0% | 0.92 / 1.12 |
+| the wider look | 90.1% / 89.4% | 94.5% / 92.1% | 0.90 / 1.03 |
+| control: those pieces to a random robot | ~91.5% / ~89.9% | ~92.7% / ~89.6% | ~0.94 / ~1.16 |
+
+A real but small gain: 2 to 4 more pieces in 100 credited right for 1.5 to 2 points of precision, and a smaller miss,
+where a random guess has the same recall but less precision and a larger miss. What is left is spread over many teams, a
+little worse in auto (84%) than in teleop (88%).
 
 ## What would bring his code in
 
@@ -61,7 +69,7 @@ over many teams, a little worse in auto (84%) than in teleop (88%).
   Vasista's public accounts were searched). A repository invite or a copy would do; also the retrained detector's
   weights and the side-camera calibration.
 - The same matches run through both: his results for Cow Palace Q11 and Q20 (paths, pieces, who scored), and Parallax
-  run on those videos, to compare robot by robot. His per-robot "10%" and Parallax's 91.1% are on different games and
+  run on those videos, to compare robot by robot. His per-robot "10%" and Parallax's 91.3% / 93.5% are on different games and
   different checks.
 - For the tripod cameras: Parallax would need a way to calibrate a camera in the stands from the field and to line its
   video up with the broadcast (the score box clock on one, a light or sound on both). None of that exists yet.

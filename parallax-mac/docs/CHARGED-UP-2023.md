@@ -57,8 +57,10 @@ These rules came from looking at where it went wrong:
 - Docking in auto follows the score box (one jump of 8 or 12 points, or nobody docked): +9 odd, +3 even. After the
   buzzer, a robot that lands on the platform at platform height is on it, and weakly read tracks are ignored: +11 odd,
   +7 even. Docking 1,441 -> 1,471. Endgame points are never shown on the score box.
-- Who scored: against BREAD's own scouting of Curie, 91.1% of pieces go to the right robot (89.8% from the corner cameras alone; 87.0% before a piece with
-  nobody close by went to the robot there a little earlier). How it was measured: [BREAD-AI-SCOUT.md](BREAD-AI-SCOUT.md).
+- Who scored: against BREAD's own scouting of Curie, 91.3% of pieces are credited to the right robot (recall) and
+  93.5% of the pieces it credits are right (precision). A piece with nobody close by now goes to the robot there a
+  little earlier: a small gain over leaving it unnamed, and better than a random guess. How it was measured:
+  [BREAD-AI-SCOUT.md](BREAD-AI-SCOUT.md).
 - **A station that cannot be read but has robots docked counts as level** (`level_assumed` in the result): chosen on 10
   matches; over all 130, charge station level or not 449 -> 456 of 469 (odd quals +3, even quals +4).
 - **A standing floor piece must rest on the spot:** on it or up to 10 cm toward the alliance wall, at most 7 cm sideways

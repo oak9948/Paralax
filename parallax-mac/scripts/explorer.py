@@ -221,7 +221,7 @@ def event_2023(event: str, tba_matches: dict, with_pictures: bool) -> dict:
         sys.path.insert(0, str(REPO / "scripts"))
         import chargedup_scouts
         t, _teams = chargedup_scouts.compare(event, sheet)
-        body["scouts"] = {"right": t["right_count"], "pieces": t["scouted"], "robots": t["robot_matches_checked"],
+        body["scouts"] = {"right": t["right_count"], "pieces": t["scouted"], "named": t["ours_named"], "robots": t["robot_matches_checked"],
                           "alliances": t["robot_matches_checked"] // 3, "unnamed": t["ours_unnamed"]}
     return {**body, "untouched": [f"qm{m['n']}" for m in out if f"qm{m['n']}" not in TUNED.get(event, ())]}
 
