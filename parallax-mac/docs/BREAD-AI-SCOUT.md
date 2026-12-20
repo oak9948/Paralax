@@ -61,7 +61,7 @@ over many teams, a little worse in auto (84%) than in teleop (88%).
   Vasista's public accounts were searched). A repository invite or a copy would do; also the retrained detector's
   weights and the side-camera calibration.
 - The same matches run through both: his results for Cow Palace Q11 and Q20 (paths, pieces, who scored), and Parallax
-  run on those videos, to compare robot by robot. His per-robot "10%" and Parallax's 89.8% are on different games and
+  run on those videos, to compare robot by robot. His per-robot "10%" and Parallax's 91.1% are on different games and
   different checks.
 - For the tripod cameras: Parallax would need a way to calibrate a camera in the stands from the field and to line its
   video up with the broadcast (the score box clock on one, a light or sound on both). None of that exists yet.
