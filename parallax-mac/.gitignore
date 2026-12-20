@@ -241,3 +241,6 @@ data/blender_assets/
 
 # Hugging Face publish staging (scripts/hf_publish.py)
 data/hf_publish/
+
+# chargedup_queue.py: its log and the tracker jobs' output
+data/queue/
