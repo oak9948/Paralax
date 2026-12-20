@@ -72,6 +72,22 @@ does. Precision and the miss (both ways) tell them apart: rules 1-3 beat the ran
 Rule 2 is the clearest gain (alone: precision 95.4% / 95.3%, miss 0.81 / 0.68). Found by an agent working against the
 scouts with a random control; values around the chosen ones gain alike (one piece: 3-6 s; speed: 1.5-6 m/s).
 
+## Low-quality video
+
+Maxwell found Akash's tracker weaker on low-quality livestreams. The same test on Parallax: three Curie quals made worse
+the way a weak stream is (scaled down, compressed hard, scaled back to 1080p so the cameras' calibration still fits),
+then scored as usual.
+
+| | 1080p as uploaded | 720p at 1.5 Mbit/s | 480p at 0.7 Mbit/s |
+|---|---|---|---|
+| grid spots right | 155/162 | 144/162 | 150/162 |
+| docking calls right | 35/36 | 35/36 | 30/36 |
+| level | 11/11 | 11/11 | 11/11 |
+
+Weaker indeed, but unevenly: compression washes the purple out of floor cubes (qual 45 at 720p lost five), and at 480p
+bumper numbers are harder to read, which costs docking calls. The grid tags still decode (two of three at 480p), so the
+cameras stay calibrated. Three matches only: a direction, not a measurement.
+
 ## What would bring his code in
 
 - The code: it is in no repository this computer's GitHub account can see (BREAD5940's public repos, Akash's and
