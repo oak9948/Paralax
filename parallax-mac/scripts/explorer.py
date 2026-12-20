@@ -202,6 +202,11 @@ def pictures(event: str, match: dict) -> bool:
 TUNED = {**TUNED, "2023cur": {*TUNED.get("2023cur", ()), *(f"qm{n}" for n in range(1, 131, 2))}}   # rules are chosen on the odd quals
 
 
+# A team's own hand scouting of an event, to check who scored each piece (chargedup_scouts.py).
+# Local only: the sheets hold people's names.
+SCOUTING = {"2023cur": REPO / "data" / "scouting" / "2023cmp_bread.csv"}
+
+
 def event_2023(event: str, tba_matches: dict, with_pictures: bool) -> dict:
     from web.chargedup import summary
     got = summary.results(event, REPLAYS)
@@ -210,7 +215,15 @@ def event_2023(event: str, tba_matches: dict, with_pictures: bool) -> dict:
         pic = OUT / f"{m['key']}.webp"
         m["pics"] = pictures(event, m) if with_pictures else pic.is_file()
         print(f"  {m['key']}: {len(m['pieces'])} pieces{', pictures' if m['pics'] else ''}", flush=True)
-    return {"matches": out, "teams": summary.teams(got), "untouched": [f"qm{m['n']}" for m in out if f"qm{m['n']}" not in TUNED.get(event, ())]}
+    body = {"matches": out, "teams": summary.teams(got)}
+    sheet = SCOUTING.get(event)
+    if sheet and sheet.is_file():                  # the sheet stays here; only the totals go in data.json
+        sys.path.insert(0, str(REPO / "scripts"))
+        import chargedup_scouts
+        t, _teams = chargedup_scouts.compare(event, sheet)
+        body["scouts"] = {"right": t["right_count"], "pieces": t["scouted"], "robots": t["robot_matches_checked"],
+                          "alliances": t["robot_matches_checked"] // 3, "unnamed": t["ours_unnamed"]}
+    return {**body, "untouched": [f"qm{m['n']}" for m in out if f"qm{m['n']}" not in TUNED.get(event, ())]}
 
 
 def event_2026(event: str, tba_matches: dict) -> dict:

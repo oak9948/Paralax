@@ -94,14 +94,9 @@ def alliance_counts(sb: dict) -> Counter:
     return c
 
 
-def main(argv=None) -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("event")
-    ap.add_argument("csv", type=Path)
-    ap.add_argument("--by-team", action="store_true")
-    ap.add_argument("--agree", choices=("count", "rows"), default="count")
-    a = ap.parse_args(argv)
-    sc, (per, res), off = scouted(a.csv), ours(a.event), official(a.event)
+def compare(event: str, sheet: Path, agree: str = "count") -> tuple:
+    """(totals, per team) of Parallax against the scouting sheet: see the module's doc."""
+    sc, (per, res), off = scouted(sheet), ours(event), official(event)
     t = Counter()
     team_t: dict = defaultdict(Counter)
     for n, r in sorted(res.items()):
@@ -119,7 +114,7 @@ def main(argv=None) -> None:
                 for (period, piece, row), k in got[tm][0]["pieces"].items():
                     total[piece, row] += k
             want = alliance_counts(m["score_breakdown"][al])
-            if (total != want) if a.agree == "rows" else (sum(total.values()) != sum(want.values())):
+            if (total != want) if agree == "rows" else (sum(total.values()) != sum(want.values())):
                 t["scouts_disagree_with_tba"] += len(teams)
                 continue
             t["robot_matches_checked"] += len(teams)
@@ -142,6 +137,17 @@ def main(argv=None) -> None:
                 team_t[tm]["right"] += right
                 team_t[tm]["matches"] += 1
                 team_t[tm]["abs_err"] += abs(sum(s.values()) - sum(o.values()))
+    return t, team_t
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("event")
+    ap.add_argument("csv", type=Path)
+    ap.add_argument("--by-team", action="store_true")
+    ap.add_argument("--agree", choices=("count", "rows"), default="count")
+    a = ap.parse_args(argv)
+    t, team_t = compare(a.event, a.csv, a.agree)
     n = t["robot_matches_checked"]
     print(f"robot-matches: {t['robot_matches']} with results; {n} checked "
           f"({t['scouts_disagree_with_tba']} left out: the scouts' alliance total differs from The Blue Alliance; "
