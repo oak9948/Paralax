@@ -244,3 +244,5 @@ data/hf_publish/
 
 # chargedup_queue.py: its log and the tracker jobs' output
 data/queue/
+# team scouting sheets: they hold people's names
+data/scouting/
