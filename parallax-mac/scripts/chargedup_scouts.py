@@ -62,10 +62,12 @@ def scouted(path: Path) -> dict:
 
 
 def ours(event: str) -> dict:
-    """{(match number, team): Counter}, {match number: result}."""
+    """{(match number, team): Counter}, {match number: result}: the results the explorer
+    shows (summary.results)."""
+    sys.path.insert(0, str(REPO))
+    from web.chargedup import summary              # a tracked match's result, with its tracker's robots, when there is one
     per, res = {}, {}
-    for f in sorted((REPO / "web" / "replays" / "chargedup" / event).glob(f"{event}_qm*.json")):
-        r = json.loads(f.read_text())
+    for r in summary.results(event, REPO / "web" / "replays"):
         n = int(r["match_key"].split("_qm")[1])
         res[n] = r
         for al, teams in r["roster"].items():

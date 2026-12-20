@@ -27,7 +27,7 @@ does about the same things, and what would bring the two together.
 | Robots | 6 robots, whole match, paths, position estimated while hidden | 6 robots, whole match, paths; hidden robots carried through occlusions |
 | Names | bumper numbers, plus the broadcast's side cameras | bumper numbers; for 2023 read in the two corner cameras, plus process of elimination |
 | Pieces, alliance-wide | about 1% off (2026 fuel) | 2023 grid spots right: 97.1% on Curie (130 quals), 97.3% on Galileo (17 quals) |
-| Pieces, per robot | about 10% off; nearest robot; Q20: 97% | 2023 Curie against BREAD's own scouting: 89.8% to the right robot (see below) |
+| Pieces, per robot | about 10% off; nearest robot; Q20: 97% | 2023 Curie against BREAD's own scouting: 91.1% to the right robot (see below) |
 | Games | 2026 REBUILT; REEFSCAPE and CHARGED UP pieces started | 2026 REBUILT (2102's), 2023 CHARGED UP (this copy); 2102 added REEFSCAPE coral since |
 | Speed | ~20 min a match on a 1080 Ti, near real time on a 4080 | 2023 scoring ~100 s a match on a Mac mini M4; full tracking ~8 min a match |
 | Cameras | broadcast; two 4K tripod cameras planned | broadcast only; works out cameras that were re-aimed, moved or turned away, and videos that skip |
@@ -40,12 +40,15 @@ Houston Championship (sheet "ARCHIVE 2023 Champs- Scouting Spreadsheet - Match P
 judges alliances whose scouts add up to what The Blue Alliance recorded (81 alliances, 243 robot-matches, 1,411 pieces;
 the sheet itself stays off GitHub: it has scouts' names).
 
-| Pieces given to the right robot | before | now |
-|---|---|---|
-| right count per robot, any row | 87.0% | 89.8% |
-| same, where the scouts were right on every row too (43 alliances) | 86.7% | 89.0% |
-| right type, row and period too | 81.6% | 84.1% |
-| pieces left unnamed | 112 | 47 |
+| Pieces given to the right robot | corner cameras only, before | corner cameras only, now | as the explorer shows it |
+|---|---|---|---|
+| right count per robot, any row | 87.0% | 89.8% | 91.1% |
+| same, where the scouts were right on every row too (43 alliances) | 86.7% | 89.0% | 90.5% |
+| right type, row and period too | 81.6% | 84.1% | 85.4% |
+| pieces left unnamed | 112 | 47 | 25 |
+
+"As the explorer shows it" uses the main tracker's robots too, in the 89 matches it has tracked so far; the other
+columns use the corner cameras alone, in all of them.
 
 The change follows Akash's rule: a piece goes to the robot that was there. When nobody stood at the node while the piece
 appeared, Parallax now looks wider (6 s before to 2 s after, 0.6 m to the side, 3.5 m out) instead of leaving it
