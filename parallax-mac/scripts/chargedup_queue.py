@@ -124,7 +124,8 @@ def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("event")
     ap.add_argument("--matches", nargs="*", type=int, help="qual numbers, in this order (default: all, spread)")
-    ap.add_argument("--track", help="an event whose downloaded quals are tracked in between")
+    ap.add_argument("--track", help="events, joined by commas, whose downloaded quals are tracked in between")
+    ap.add_argument("--no-download", action="store_true", help="use only the videos already here")
     ap.add_argument("--videos", type=Path, default=REPO / "data" / "videos")
     ap.add_argument("--stop-at", help="local time HH:MM to end by, e.g. 05:45")
     a = ap.parse_args(argv)
@@ -158,7 +159,7 @@ def main(argv=None) -> None:
         left = [q for q in todo if not scored(a.event, q)]
         have = lambda q: (REPO / "data" / "videos" / f"{a.event}_qm{q}.mp4").exists()
         want = [q for q in left if not have(q)]
-        if want and time.time() >= next_try:
+        if want and time.time() >= next_try and not a.no_download:
             q = next((q for q in want if q not in refused), want[0])
             dest = a.videos / f"{a.event}_qm{q}.mp4"
             dest.parent.mkdir(parents=True, exist_ok=True)
@@ -181,14 +182,17 @@ def main(argv=None) -> None:
             line = next((x for x in out.stdout.splitlines() if x.startswith("official")), out.stderr.strip()[-200:])
             log(a.event, f"qm{q} scored in {time.time() - t:.0f} s: {line.split('  ->')[0]}")
             continue
-        if a.track and free_mb() >= MIN_TRACK_MB and left_min() >= TRACK_MIN:
+        nxt = None
+        if a.track:
             done = tracked()
-            nxt = next((n for n in range(1, 200) if f"{a.track}_qm{n}" not in done
-                        and (REPO / "data" / "videos" / f"{a.track}_qm{n}.mp4").exists()), None)
-            if nxt:
-                log(a.event, f"{a.track}_qm{nxt} tracked: {track(a.track, f'{a.track}_qm{nxt}')}")
+            nxt = next(((ev, n) for ev in a.track.split(",") for n in range(1, 200) if f"{ev}_qm{n}" not in done
+                        and (REPO / "data" / "videos" / f"{ev}_qm{n}.mp4").exists()
+                        and (REPO / "data" / "obs" / ev / f"{ev}_qm{n}.pkl").exists()), None)
+            if nxt and free_mb() >= MIN_TRACK_MB and left_min() >= TRACK_MIN:
+                ev, n = nxt
+                log(a.event, f"{ev}_qm{n} tracked: {track(ev, f'{ev}_qm{n}')}")
                 continue
-        if not left:
+        if not left or (a.no_download and not ready and not nxt):
             log(a.event, "all done")
             break
         time.sleep(60)
