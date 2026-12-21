@@ -126,6 +126,7 @@ def main(argv=None) -> None:
     ap.add_argument("--matches", nargs="*", type=int, help="qual numbers, in this order (default: all, spread)")
     ap.add_argument("--track", help="events, joined by commas, whose downloaded quals are tracked in between")
     ap.add_argument("--no-download", action="store_true", help="use only the videos already here")
+    ap.add_argument("--offload", type=Path, help="after each tracked match, move its replay video there (scripts/mac/offload.py)")
     ap.add_argument("--videos", type=Path, default=REPO / "data" / "videos")
     ap.add_argument("--stop-at", help="local time HH:MM to end by, e.g. 05:45")
     a = ap.parse_args(argv)
@@ -191,6 +192,8 @@ def main(argv=None) -> None:
             if nxt and free_mb() >= MIN_TRACK_MB and left_min() >= TRACK_MIN:
                 ev, n = nxt
                 log(a.event, f"{ev}_qm{n} tracked: {track(ev, f'{ev}_qm{n}')}")
+                if a.offload:
+                    subprocess.run([PY, "scripts/mac/offload.py", str(a.offload)], cwd=REPO, capture_output=True)
                 continue
         if not left or (a.no_download and not ready and not nxt):
             log(a.event, "all done")
