@@ -779,14 +779,12 @@
    "sure": 1.0,
    "docked": [
     "3526",
-    "818",
-    "1756"
+    "818"
    ],
    "engaged": true,
-   "points": 30,
+   "points": 20,
    "hidden": [
-    "818",
-    "1756"
+    "818"
    ],
    "level_assumed": false,
    "looks": {
@@ -1174,7 +1172,7 @@
    "cycle_s": 9.5,
    "left_community": null,
    "auto_balance": "no",
-   "endgame_balance": "engaged",
+   "endgame_balance": "no",
    "unsure": 1
   },
   "3526": {
@@ -1272,16 +1270,9 @@
     null
    ]
   ],
-  "dock_right": 11,
+  "dock_right": 12,
   "dock_total": 12,
-  "dock_wrong": [
-   [
-    "red",
-    "endgame",
-    "1756",
-    "not docked"
-   ]
-  ],
+  "dock_wrong": [],
   "level_right": 4,
   "level_total": 4,
   "alliances": {

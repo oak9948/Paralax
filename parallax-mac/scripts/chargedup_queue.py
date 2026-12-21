@@ -12,8 +12,9 @@ Each round it does one thing, in this order:
 2. scores a downloaded match that has no result yet (scripts/chargedup.py score);
 3. otherwise tracks the next untracked match of --track: the app is started fresh for it
    and stopped after, so its memory goes back.
-It stops when free disk falls under MIN_FREE_MB, when data/queue/STOP exists, or when
-everything is done. Log: data/queue/<event>.log. Videos go to --videos (an external
+It stops when free disk falls under MIN_FREE_MB, when data/queue/STOP exists, at
+--stop-at (local time; no tracking starts in the last TRACK_MIN of it, no scoring in the
+last SCORE_MIN), or when everything is done. Log: data/queue/<event>.log. Videos go to --videos (an external
 drive, say) with a link in data/videos."""
 from __future__ import annotations
 
@@ -32,6 +33,7 @@ REPO = Path(__file__).resolve().parent.parent
 PY = str(REPO / ".venv" / "bin" / "python")
 QUEUE = REPO / "data" / "queue"
 PACE_S, HOLD_S = 240, 1800
+TRACK_MIN, SCORE_MIN = 15, 8          # minutes a tracking or scoring job needs before --stop-at
 MIN_FREE_MB, MIN_TRACK_MB = 2500, 5500
 TRACK_CFG = {"sam3_track_fps": 3, "selective_corner_budget_frac": 0.1, "selective_sam_budget_frac": 0.1,
              "corner_per_match_calib": False, "corner_drop_on_fail": False, "calib_auto_on_move": False}
@@ -124,6 +126,7 @@ def main(argv=None) -> None:
     ap.add_argument("--matches", nargs="*", type=int, help="qual numbers, in this order (default: all, spread)")
     ap.add_argument("--track", help="an event whose downloaded quals are tracked in between")
     ap.add_argument("--videos", type=Path, default=REPO / "data" / "videos")
+    ap.add_argument("--stop-at", help="local time HH:MM to end by, e.g. 05:45")
     a = ap.parse_args(argv)
     QUEUE.mkdir(parents=True, exist_ok=True)
     (QUEUE / "STOP").unlink(missing_ok=True)
@@ -131,7 +134,21 @@ def main(argv=None) -> None:
     todo = [q for q in (a.matches or spread(sorted(keys))) if q in keys]
     log(a.event, f"queue: {len(todo)} quals of {a.event}" + (f", tracking {a.track} between" if a.track else ""))
     next_try, refused = 0.0, []
+
+    def left_min() -> float:
+        """Minutes until --stop-at (the next one), or infinity."""
+        if not a.stop_at:
+            return float("inf")
+        h, m = map(int, a.stop_at.split(":"))
+        now = time.localtime()
+        d = (h * 60 + m) - (now.tm_hour * 60 + now.tm_min + now.tm_sec / 60)
+        return d if d >= 0 else d + 24 * 60
+    if a.stop_at:
+        log(a.event, f"ends by {a.stop_at} ({left_min():.0f} min from now)")
     while True:
+        if left_min() < 1:
+            log(a.event, f"{a.stop_at}: ending")
+            break
         if (QUEUE / "STOP").exists():
             log(a.event, "STOP file: ending")
             break
@@ -157,14 +174,14 @@ def main(argv=None) -> None:
                 log(a.event, f"qm{q} refused: {why}")
                 next_try, refused = time.time() + HOLD_S, refused + [q]
         ready = [q for q in left if have(q)]
-        if ready:
+        if ready and left_min() >= SCORE_MIN:
             q, t = ready[0], time.time()
             out = subprocess.run([PY, "scripts/chargedup.py", "score", f"{a.event}_qm{q}", f"data/videos/{a.event}_qm{q}.mp4"],
                                  cwd=REPO, capture_output=True, text=True)
             line = next((x for x in out.stdout.splitlines() if x.startswith("official")), out.stderr.strip()[-200:])
             log(a.event, f"qm{q} scored in {time.time() - t:.0f} s: {line.split('  ->')[0]}")
             continue
-        if a.track and free_mb() >= MIN_TRACK_MB:
+        if a.track and free_mb() >= MIN_TRACK_MB and left_min() >= TRACK_MIN:
             done = tracked()
             nxt = next((n for n in range(1, 200) if f"{a.track}_qm{n}" not in done
                         and (REPO / "data" / "videos" / f"{a.track}_qm{n}.mp4").exists()), None)

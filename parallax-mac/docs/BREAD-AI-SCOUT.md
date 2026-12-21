@@ -26,7 +26,7 @@ does about the same things, and what would bring the two together.
 |---|---|---|
 | Robots | 6 robots, whole match, paths, position estimated while hidden | 6 robots, whole match, paths; hidden robots carried through occlusions |
 | Names | bumper numbers, plus the broadcast's side cameras | bumper numbers; for 2023 read in the two corner cameras, plus process of elimination |
-| Pieces, alliance-wide | about 1% off (2026 fuel) | 2023 grid spots right: 97.1% on Curie (130 quals), 97.3% on Galileo (17 quals) |
+| Pieces, alliance-wide | about 1% off (2026 fuel) | 2023 grid spots right: 97.1% on Curie (130 quals), 97.4% on Galileo (19 quals) |
 | Pieces, per robot | about 10% off; nearest robot; Q20: 97% | 2023 Curie against BREAD's own scouting: recall 94.1%, precision 94.7% (see below) |
 | Games | 2026 REBUILT; REEFSCAPE and CHARGED UP pieces started | 2026 REBUILT (2102's), 2023 CHARGED UP (this copy); 2102 added REEFSCAPE coral since |
 | Speed | ~20 min a match on a 1080 Ti, near real time on a 4080 | 2023 scoring ~100 s a match on a Mac mini M4; full tracking ~8 min a match |

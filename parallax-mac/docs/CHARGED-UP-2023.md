@@ -26,7 +26,7 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
 **The whole event** (all 130 quals): grid spots 6,816 / 7,020 (97.1%; floor spots alone 2,166 / 2,340, 92.6%), each
-robot docked or not 1,471 / 1,560 (94.3%), charge station level or not 456 / 469 (97.2%), links 208 / 260 (80.0%).
+robot docked or not 1,474 / 1,560 (94.5%), charge station level or not 456 / 469 (97.2%), links 208 / 260 (80.0%).
 
 These rules came from looking at where it went wrong:
 
@@ -57,6 +57,9 @@ These rules came from looking at where it went wrong:
 - Docking in auto follows the score box (one jump of 8 or 12 points, or nobody docked): +9 odd, +3 even. After the
   buzzer, a robot that lands on the platform at platform height is on it, and weakly read tracks are ignored: +11 odd,
   +7 even. Docking 1,441 -> 1,471. Endgame points are never shown on the score box.
+- After the buzzer, a robot nobody sees that the corner camera last saw (in the match's last 15 s) more than half a
+  robot outside its community is not hidden on the station: +2 odd, +1 even, 0 on Galileo. Its other half, "last seen on
+  the platform, so hidden there", gained 4 and 4 on Curie but lost 2 of 2 on Galileo, so it is left out.
 - Who scored: against BREAD's own scouting of Curie, 94.1% of pieces are credited to the right robot (recall) and
   94.7% of the pieces it credits are right (precision); 87.0% recall before, with the corner cameras' evidence alone. Three
   rules after it: a wider look when nobody stood at the node, one piece at a time per robot, and a piece nobody was seen

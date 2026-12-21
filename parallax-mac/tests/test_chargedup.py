@@ -579,3 +579,10 @@ def test_a_piece_nobody_was_seen_scoring_goes_to_the_robot_that_could_have_been_
     del seen["1"]                             # one whose number nobody could read, most often
     scoring.nobody_seen([piece], {"blue": ["1", "2", "3"]}, seen)
     assert piece.team == "1"
+
+
+def test_a_robot_last_seen_far_out_in_the_field_is_not_hidden_on_the_station():
+    on_station = (F.to_field("blue", (F.CS_X[0] + F.CS_X[1]) / 2), (F.CS_Y[0] + F.CS_Y[1]) / 2)
+    assert not B._outside("blue", on_station)
+    assert B._outside("blue", (F.LENGTH / 2, 4.0))                      # midfield
+    assert not B._outside("red", (F.to_field("red", 2.0), 1.0))          # by its own grid

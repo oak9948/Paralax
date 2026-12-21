@@ -41,6 +41,13 @@ ON_EDGE_M = 0.2
 # auto; 9 is a high piece and a robot leaving. Endgame points are never shown.
 AUTO_JUMP_S = (-5.0, 12.0)
 LAST_OFF_S = 5.0                      # a robot clearly seen off the station this late did not get on it
+# A robot nobody sees after the buzzer, last seen by the corner camera in the match's last
+# LAST_SEEN_S more than half a robot outside its community, is not hidden on the station:
+# that camera cannot see the far field, so "seen nowhere" does not put it there. Chosen on the
+# 2023cur odd quals (+2), checked on the even ones (+1) and on 2023gal (0). The other half,
+# "last seen on the platform, so hidden there", gained on 2023cur (+4, +4) but lost 2 of 2 on
+# 2023gal, so it is left out.
+LAST_SEEN_S = 15.0
 CLEAR_READ = 0.70                     # mean reader probability over a place's looks
 CLOSE_UP_S = {"auto": (0.6, 1.1, 1.6, 2.1, 2.6), "endgame": (1.0, 1.7, 2.4, 3.1, 3.8)}
 
@@ -274,10 +281,11 @@ def one_in_auto(robots: dict, looks: dict) -> dict:
 
 def _assess(station: Station, period: str, t_end: float, tracks: list,
            tracker_rows: Optional[list] = None, close: Optional[list] = None,
-           teams: Optional[list] = None, scored: bool = False) -> Balance:
+           teams: Optional[list] = None, scored: bool = False, last: Optional[dict] = None) -> Balance:
     """Who is on ``station`` and whether it is level, at ``t_end`` (end of auto or
     final buzzer, video seconds). ``tracks``: scoring.link() of the corner rows;
-    ``close``: CornerPass.close_ups() at CLOSE_UP_S after ``t_end``."""
+    ``close``: CornerPass.close_ups() at CLOSE_UP_S after ``t_end``; ``last``: team ->
+    its last corner look before the buzzer (robots.Seen), see LAST_SEEN_S."""
     al = station.alliance
     lo, hi = (t_end + s for s in (AUTO_LOOK_S if period == "auto" else END_LOOK_S))
     state, sure = station.state(lo, hi)
@@ -321,6 +329,8 @@ def _assess(station: Station, period: str, t_end: float, tracks: list,
             elif len(up) > 0 and room == 1:          # one of two: whose number shows up there?
                 team, q = _share(glimpses(close, al, missing, t_end, t_end + 5.0), missing)
                 hidden = [team] if q >= 0.8 else []
+            if last is not None:                     # last seen far out in the field: not on it (LAST_SEEN_S)
+                hidden = [t for t in hidden if last.get(t) is None or not _outside(al, last[t].xy)]
     if period == "auto" and not scored:  # 2023cur: never two in the record; said 13 times
         robots = one_in_auto(robots, looks)
     out = Balance(al, period, state, sure, {t: s for t, s in robots.items() if s > 0}, hidden)
@@ -333,17 +343,42 @@ def _assess(station: Station, period: str, t_end: float, tracks: list,
 
 def assess(station: Station, period: str, t_end: float, tracks: list, rows: Optional[list] = None,
            close: Optional[list] = None, teams: Optional[list] = None, score: Optional[list] = None,
-           segments: Optional[dict] = None) -> Balance:
+           segments: Optional[dict] = None, last_from: Optional[float] = None) -> Balance:
     """_assess() with two more witnesses: ``score``, the alliance's score box steps, for
     auto, and ``segments`` (the corner cameras' calibrations) for the endgame. 2023cur, all
-    130 quals: docking calls +12 (odd +9, even +3) and +18 (odd +11, even +7)."""
+    130 quals: docking calls +12 (odd +9, even +3) and +18 (odd +11, even +7). ``last_from``:
+    the video second LAST_SEEN_S before the end of the match (later where the video skips)."""
     if period == "auto":
         out = _assess(station, period, t_end, tracks, rows, close, teams, scored=bool(score))
         return _scored_in_auto(out, t_end, tracks, score) if score else out
+    seen = {t: _last_look(station.alliance, t_end - LAST_SEEN_S if last_from is None else last_from, t_end, tracks, t)
+            for t in teams or ()}
     if segments:
         tracks, off = _after_buzzer(station.alliance, t_end, tracks, segments)
         rows = list(rows or []) + [(t_end, t, (F.LENGTH / 2, F.WIDTH / 2)) for t in off for _ in range(3)]
-    return _assess(station, period, t_end, tracks, rows, close, teams)
+    return _assess(station, period, t_end, tracks, rows, close, teams, last=seen)
+
+
+def _last_look(al: str, since: float, t_end: float, tracks: list, team: str):
+    """The team's last corner look between ``since`` and just after ``t_end``, or None."""
+    best = None
+    for tr in tracks:
+        if not tr.rows or not tr.probs or tr.rows[0].alliance != al or tr.rows[0].cam != VIEW[al]:
+            continue
+        p = tr.probs
+        if max(p, key=p.get) != team or p[team] < 0.6:
+            continue
+        pre = [s for s in tr.rows if since <= s.t <= t_end + 0.5]
+        if pre and (best is None or pre[-1].t > best.t):
+            best = pre[-1]
+    return best
+
+
+def _outside(al: str, xy) -> bool:
+    """More than half a robot outside the alliance's community."""
+    wall, y, m = F.from_wall(al, xy[0]), xy[1], F.ROBOT_HALF_M
+    inner, outer = F.COMMUNITY_X
+    return not ((wall <= outer + m and y <= F.CS_Y[1] + m) or (wall <= inner + m and y <= F.COMMUNITY_Y + m))
 
 
 def _scored_in_auto(out: Balance, t_end: float, tracks: list, score: list) -> Balance:
