@@ -195,8 +195,8 @@ full-field camera only the robots are tracked.
 
 ## Limits
 
-- Curie is tested on all 130 quals; Galileo (`2023gal`) on 14 so far, spread over the
-  event: grid 736/756 (97.4%), docked 159/168 (94.6%), level 45/49. Its cameras, not the rules, needed work: a corner
+- Curie is tested on all 130 quals; Galileo (`2023gal`) on 19 so far, spread over the
+  event: grid 999/1026 (97.4%), docked 213/228 (93.4%), level 63/68. Its cameras, not the rules, needed work: a corner
   camera that stood 0.7 m off from qual 73 was first refused, and in qual 34 one looked away from its grid (that grid is
   now watched in the main view).
 - Some official videos skip the last seconds of a match. The end is then where the clock reaches 0; what happened in
