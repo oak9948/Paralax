@@ -490,6 +490,24 @@
   },
   {
    "alliance": "blue",
+   "team": "6998",
+   "sure": 1.0,
+   "piece": "cube",
+   "row": "low",
+   "column": 1,
+   "period": "teleop",
+   "points": 2,
+   "video_s": 135.24,
+   "view": "corner_right",
+   "match_s": 130.2,
+   "evidence": {
+    "7565": 0.0,
+    "9015": 0.0,
+    "6998": 0.8
+   }
+  },
+  {
+   "alliance": "blue",
    "team": "7565",
    "sure": 0.99,
    "piece": "cube",
@@ -588,7 +606,7 @@
  },
  "links": {
   "red": 3,
-  "blue": 3
+  "blue": 4
  },
  "score_box": {
   "red": [
@@ -806,27 +824,7 @@
    4
   ]
  },
- "set_aside": [
-  {
-   "alliance": "blue",
-   "team": "6998",
-   "sure": 1.0,
-   "piece": "cube",
-   "row": "low",
-   "column": 1,
-   "period": "teleop",
-   "points": 2,
-   "video_s": 135.24,
-   "view": "corner_right",
-   "match_s": 130.2,
-   "evidence": {
-    "7565": 0.0,
-    "9015": 0.0,
-    "6998": 0.8
-   },
-   "reason": "more likely a robot on the charge station than a piece: endgame, a floor spot the station hides from the corner camera, the colour of the alliance's bumpers, and no score box jump"
-  }
- ],
+ "set_aside": [],
  "by_score_box": {
   "added": [],
   "dropped": []
@@ -919,16 +917,16 @@
   },
   "6998": {
    "alliance": "blue",
-   "pieces": 2,
+   "pieces": 3,
    "auto": 0,
-   "teleop": 2,
+   "teleop": 3,
    "cones": 1,
-   "cubes": 1,
+   "cubes": 2,
    "high": 0,
    "mid": 0,
-   "low": 2,
-   "points": 4,
-   "cycle_s": 45.5,
+   "low": 3,
+   "points": 6,
+   "cycle_s": 49.8,
    "left_community": null,
    "auto_balance": "no",
    "endgame_balance": "engaged",
@@ -936,7 +934,7 @@
   }
  },
  "official": {
-  "node_right": 52,
+  "node_right": 53,
   "node_total": 54,
   "node_wrong": [
    [
@@ -944,13 +942,6 @@
     "high",
     9,
     "cone",
-    null
-   ],
-   [
-    "blue",
-    "low",
-    1,
-    "cube",
     null
    ]
   ],
@@ -982,11 +973,11 @@
      3
     ],
     "match_pieces": [
-     14,
+     15,
      15
     ],
     "links": [
-     3,
+     4,
      4
     ],
     "left_community_right": 0,

@@ -122,3 +122,21 @@ def settle(fills, score_box, clock, spots):
                 col = N.tba_column(al, p[1]); t = max(w[i] - 2.0, clock["start"])
                 out.append(N.Fill(al, "B", col, spots[al, col][0], t, p[2], t, 0.0, 0.0, N.VIEW[al]))
     return sorted(out, key=lambda f: f.t)
+
+
+def paid(fills, score_box, clock, spots) -> set:
+    """{(alliance, TBA column)} of floor pieces that were seen and that the score clearly paid
+    for: the best story pays them and every story that does not costs C / 2 more."""
+    out = set()
+    for al in ("red", "blue"):
+        box = (score_box or {}).get(al) or []
+        if not box:
+            continue
+        P, res = stories(al, fills, box, clock, spots)
+        c, E, _w = res[0]
+        for i, p in enumerate(P):
+            if p[0] or p[5] or i not in E:
+                continue
+            if min((r[0] for r in res if (i in r[1]) != (i in E)), default=1e9) - c >= C / 2:
+                out.add((al, p[1] + 1))
+    return out

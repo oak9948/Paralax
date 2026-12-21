@@ -464,6 +464,13 @@ def test_a_robot_on_the_charge_station_is_not_a_cube(kw, set_aside):
     assert scorecheck.lookalikes(station_case(**kw)) == ([0] if set_aside else [])
 
 
+def test_a_cube_the_score_clearly_paid_for_is_no_bumper():
+    case = station_case()
+    assert scorecheck.lookalikes(case) == [0]
+    case["paid_floor"] = [["blue", 2]]           # ledger.paid(): put down while hidden, paid later
+    assert scorecheck.lookalikes(case) == []
+
+
 def test_revise_sets_aside_once_and_adds_up_again():
     res = result()
     extra = station_case()["pieces"][0]

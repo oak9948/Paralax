@@ -239,8 +239,11 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
     tracks = copy.deepcopy(tracks)           # obs stays as it was seen
     deduced = deduce.name_tracks(tracks, rows, roster)
     fills, spot = obs["fills"], lambda f: [f.alliance, F.ROW_NAMES[f.row], nodes.tba_column(f.alliance, f.col) + 1, f.piece]
+    paid_floor: set = set()
     if obs.get("traces"):
-        fills = ledger.settle(fills, obs.get("score_box"), clock, ledger.dark(obs["traces"], clock))
+        dark = ledger.dark(obs["traces"], clock)
+        paid_floor = ledger.paid(fills, obs.get("score_box"), clock, dark)
+        fills = ledger.settle(fills, obs.get("score_box"), clock, dark)
     paid = {"added": [spot(f) for f in fills if f not in obs["fills"]],
             "dropped": [spot(f) for f in obs["fills"] if f not in fills]}
     pieces = scoring.score_pieces(fills, tracks, clock["start"], clock["teleop"], rows, roster)
@@ -249,7 +252,7 @@ def conclude(obs: dict, rows: Optional[list] = None, official: Optional[dict] = 
     behind, set_aside = obs.get("behind_station") or {}, []
     if any(behind.values()):
         draft = {"pieces": [p.public() for p in pieces], "clock": clock, "score_box": obs["score_box"],
-                 "behind_station": behind}
+                 "behind_station": behind, "paid_floor": sorted(paid_floor)}
         drop = set(scorecheck.lookalikes(draft))
         set_aside = [dict(draft["pieces"][i], reason=SET_ASIDE) for i in sorted(drop)]
         pieces = [p for i, p in enumerate(pieces) if i not in drop]

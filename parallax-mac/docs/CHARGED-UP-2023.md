@@ -25,8 +25,8 @@ tracker, by comparing with The Blue Alliance's official record. The record is ne
 
 The first column (qm20, qm45, qm86, qm110) is the fair one: the other matches were used to find and fix mistakes.
 
-**The whole event** (all 130 quals): grid spots 6,816 / 7,020 (97.1%; floor spots alone 2,166 / 2,340, 92.6%), each
-robot docked or not 1,474 / 1,560 (94.5%), charge station level or not 456 / 469 (97.2%), links 208 / 260 (80.0%).
+**The whole event** (all 130 quals): grid spots 6,823 / 7,020 (97.2%; floor spots alone 2,173 / 2,340, 92.9%), each
+robot docked or not 1,474 / 1,560 (94.5%), charge station level or not 456 / 469 (97.2%), links 214 / 260 (82.3%).
 
 These rules came from looking at where it went wrong:
 
@@ -60,6 +60,8 @@ These rules came from looking at where it went wrong:
 - After the buzzer, a robot nobody sees that the corner camera last saw (in the match's last 15 s) more than half a
   robot outside its community is not hidden on the station: +2 odd, +1 even, 0 on Galileo. Its other half, "last seen on
   the platform, so hidden there", gained 4 and 4 on Curie but lost 2 of 2 on Galileo, so it is left out.
+- A cube on a floor spot the station hides that the score clearly paid for (`ledger.paid`) is no bumper, even when no
+  score jump follows it at once (a cube put down while hidden): floor +3 odd, +4 even, +1 on Galileo; no new number.
 - Who scored: against BREAD's own scouting of Curie, 94.1% of pieces are credited to the right robot (recall) and
   94.7% of the pieces it credits are right (precision); 87.0% recall before, with the corner cameras' evidence alone. Three
   rules after it: a wider look when nobody stood at the node, one piece at a time per robot, and a piece nobody was seen
@@ -196,7 +198,7 @@ full-field camera only the robots are tracked.
 ## Limits
 
 - Curie is tested on all 130 quals; Galileo (`2023gal`) on 19 so far, spread over the
-  event: grid 999/1026 (97.4%), docked 213/228 (93.4%), level 63/68. Its cameras, not the rules, needed work: a corner
+  event: grid 1000/1026 (97.5%), docked 213/228 (93.4%), level 63/68. Its cameras, not the rules, needed work: a corner
   camera that stood 0.7 m off from qual 73 was first refused, and in qual 34 one looked away from its grid (that grid is
   now watched in the main view).
 - Some official videos skip the last seconds of a match. The end is then where the clock reaches 0; what happened in

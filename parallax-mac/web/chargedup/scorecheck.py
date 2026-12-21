@@ -62,13 +62,18 @@ def lookalikes(res: dict) -> list:
     than a piece: on a floor spot the station's robots hide from the corner camera
     (res["behind_station"]: {alliance: [TBA columns]}), of the colour the
     alliance's bumpers can pass for, first seen in the endgame, and with no score
-    box jump for it. 2023cur, 128 quals: of 63 such pieces 50 were not there."""
+    box jump for it. 2023cur, 128 quals: of 63 such pieces 50 were not there. A bumper never
+    earns points, so a cube the score clearly paid for stays (res["paid_floor"]: ledger.paid()):
+    the jump check misses a cube put down while hidden. 2023cur floor +3 on the odd quals,
+    where it was chosen, +4 on the even ones; 2023gal +1."""
     behind = res.get("behind_station") or {}
     if not any(behind.values()):
         return []
     ok = {i for al in match_check(res).values() for i in al["confirmed"]}
     endgame = video_second(res["clock"], ENDGAME_S)
+    paid = {tuple(x) for x in res.get("paid_floor") or ()}
     return [i for i, p in enumerate(res["pieces"])
             if p["row"] == "low" and p["column"] in behind.get(p["alliance"], ())
             and p["piece"] in LOOKALIKE.get(p["alliance"], ())
-            and p["video_s"] >= endgame and i not in ok]
+            and p["video_s"] >= endgame and i not in ok
+            and (p["alliance"], p["column"]) not in paid]
